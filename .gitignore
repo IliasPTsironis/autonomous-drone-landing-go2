@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+.vscode/
+*.log.tmp
+# αποτελέσματα που γράφει ο προσομοιωτής δίπλα στον κώδικα: μετακινούνται στο results/ όταν οριστικοποιηθούν
+/drone_sim/s[0-9]*_*.json
+/drone_sim/s[0-9]*_*.log
+/drone_sim/s[0-9]*_summary.txt
+/drone_sim/recs
+/drone_sim/recs_s22
+/drone_sim/*.mp4

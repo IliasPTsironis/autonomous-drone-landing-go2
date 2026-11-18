@@ -1,0 +1,11 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.patch -text
+*.npz binary
+*.npy binary
+*.pt binary
+*.onnx binary
+*.step -text
+*.3mf binary
+policy_* binary
