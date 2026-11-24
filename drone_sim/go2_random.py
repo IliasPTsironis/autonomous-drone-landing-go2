@@ -7,6 +7,7 @@ border it turns back towards the centre. While walking the back sways a bit
 and the terrain may add a slow tilt (the level-back policy keeps it < 15 deg).
 """
 import numpy as np
+from sim_scene import ground_height
 
 
 def quat_from_rpy(roll, pitch, yaw):
@@ -21,7 +22,8 @@ def quat_from_rpy(roll, pitch, yaw):
 
 class RandomGO2:
     def __init__(self, rng, arena=5.0, v_max=0.3, wz_max=0.6, tilt_max_deg=5.0,
-                 stop_prob=0.2, hold=(1.5, 4.0), tau=0.4, start=None):
+                 stop_prob=0.2, hold=(1.5, 4.0), tau=0.4, start=None,
+                 residual_tilt=0.3):
         self.rng = rng
         self.half = arena / 2
         self.v_max, self.wz_max = v_max, wz_max
@@ -35,6 +37,9 @@ class RandomGO2:
         self.t_next = 0.0
         self.phase = 0.0
         self.terrain = np.zeros(2)       # slow roll / pitch from terrain
+        self.ground = ground_height(*self.pos)   # smoothed ground under the body
+        self.stair_tilt = np.zeros(2)            # residual tilt on stairs (level policy)
+        self.residual = residual_tilt
         self.terrain_target = np.zeros(2)
         self.t = 0.0
 
@@ -74,15 +79,27 @@ class RandomGO2:
         speed = np.linalg.norm(self.v_body) + 0.2 * abs(self.wz)
         moving = min(1.0, speed / 0.05)
         self.phase += 2 * np.pi * 2.0 * dt * moving   # 2 Hz trot
+        # Body height follows the ground under the four feet; the level-back
+        # policy cancels most of the stair slope, `residual` of it remains.
+        c, s = np.cos(self.yaw), np.sin(self.yaw)
+        L, W = 0.19, 0.09
+        g = {k: ground_height(self.pos[0] + c * dx - s * dy, self.pos[1] + s * dx + c * dy)
+             for k, (dx, dy) in {"FL": (L, W), "FR": (L, -W), "RL": (-L, W), "RR": (-L, -W)}.items()}
+        g_mean = np.mean(list(g.values()))
+        self.ground += min(1.0, dt / 0.25) * (g_mean - self.ground)
+        pitch = -np.arctan2(0.5 * (g["FL"] + g["FR"] - g["RL"] - g["RR"]), 2 * L)
+        roll = np.arctan2(0.5 * (g["FL"] + g["RL"] - g["FR"] - g["RR"]), 2 * W)
+        target = self.residual * np.array([roll, pitch])
+        self.stair_tilt += min(1.0, dt / 0.2) * (target - self.stair_tilt)
         self.v_world = v_world
         return self.pose(moving)
 
     def pose(self, moving=0.0):
         sway_r = moving * np.deg2rad(2.0) * np.sin(self.phase)
         sway_p = moving * np.deg2rad(1.5) * np.sin(2 * self.phase)
-        roll = self.terrain[0] + sway_r
-        pitch = self.terrain[1] + sway_p
-        z = 0.27 + moving * 0.008 * np.sin(2 * self.phase)
+        roll = self.terrain[0] + self.stair_tilt[0] + sway_r
+        pitch = self.terrain[1] + self.stair_tilt[1] + sway_p
+        z = self.ground + 0.27 + moving * 0.008 * np.sin(2 * self.phase)
         quat = quat_from_rpy(roll, pitch, self.yaw)
         # Visual trot: diagonal pairs FL+RR and FR+RL in opposite phase.
         legs = np.array([0, 0.9, -1.8] * 4, float)
