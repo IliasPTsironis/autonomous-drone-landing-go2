@@ -1,0 +1,12 @@
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: NEEDS EXTENSION: falling back to kms_swrast
+500/4000  visible so far 33%
+1000/4000  visible so far 35%
+1500/4000  visible so far 36%
+2000/4000  visible so far 37%
+2500/4000  visible so far 37%
+3000/4000  visible so far 37%
+3500/4000  visible so far 37%
+4000/4000  visible so far 37%
+saved data/rec_7.npz: 4000 images, 1488 with the robot visible
