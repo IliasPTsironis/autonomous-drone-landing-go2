@@ -26,9 +26,10 @@ def _job(a):
         _REC = run_sim.load_recording(args.go2_recording)
     if _DET is None and args.detector:
         _DET = run_sim.Detector(args.detector)
-    if _MODEL is None:
-        _MODEL = run_sim.build_model(args.menagerie, arena=args.arena, cam_tilt_deg=args.cam_tilt,
-                                     boxes=None if _REC is None else _REC["boxes"])
+    if args.terrain == "pyramid" and args.go2_mode == "nature":
+        args.go2_mode = "route"
+    _MODEL = run_sim.build_model(args.menagerie, arena=args.arena, cam_tilt_deg=args.cam_tilt,
+                                 boxes=run_sim.terrain_boxes(args, seed, _REC))
     args = argparse.Namespace(**{**vars(args), "estimator": kind})
     res, _ = run_sim.run_episode(_MODEL, args, seed, detector=_DET, rec=_REC)
     return res

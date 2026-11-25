@@ -30,14 +30,24 @@ ARUCO_DICT = cv2.aruco.DICT_4X4_50
 CAM_W, CAM_H = 324, 244
 CAM_FOVY = 71.0
 CAM_OFFSET = np.array([0.035, 0.0, -0.01])   # front edge
-CAM_TILT_DEG = 20.0          # camera pitched forward from straight down
+CAM_TILT_DEG = 25.0          # camera pitched forward from straight down
 
 # --- Stairs: a stepped pyramid, steps on all 4 sides ---
-# 3 steps of 12 cm (30 cm deep) up to a 0.9 x 0.9 m top at 36 cm.
+# 3 steps of 10 cm (30 cm deep) up to a 0.9 x 0.9 m top at 30 cm.
 # Each entry: (centre x, centre y, half x, half y, top z).
-STEP_H, STEP_D, TOP_HALF = 0.12, 0.30, 0.45
+STEP_H, STEP_D, TOP_HALF = 0.10, 0.30, 0.45
 STAIRS = [(0.0, 0.0, TOP_HALF + STEP_D * (2 - k), TOP_HALF + STEP_D * (2 - k), STEP_H * (k + 1))
           for k in range(3)]
+
+
+def load_terrain(path, env):
+    """Terrain from a .npy of nature_terrain.py (or levelXX.npy): rows
+    (centre x, centre y, half x, half y, top z) for build_model(boxes=...)."""
+    a = np.load(path)
+    env = int(env) % len(a)
+    r = a[env]
+    r = r[r[:, 2] < 50]                       # used boxes
+    return np.stack([r[:, 0], r[:, 1], r[:, 7], r[:, 8], r[:, 2] + r[:, 9]], 1)
 
 
 def ground_height(x, y):

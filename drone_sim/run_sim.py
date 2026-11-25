@@ -1,7 +1,8 @@
-"""drone_sim v3: the pick-up scenario. The Crazyflie (Flow deck + AI deck)
-takes off from the GO2, flies a task, returns, finds the robot that walked
-away meanwhile (on a stepped pyramid) and lands on it. No Lighthouse, no
-communication with the robot.
+"""drone_sim v4 (25/11/2026). The Crazyflie (Flow deck + AI deck) takes off
+from the GO2, flies around freely for a random time while the GO2 walks its
+route of checkpoints over the stairs, then climbs to 2.3 m, turns around
+itself until the neural detector finds the GO2, approaches it and lands on it
+while it moves. No Lighthouse, no communication with the robot.
 
 Examples
   python run_sim.py --video landing.mp4 --plot landing.png
@@ -78,8 +79,13 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     if rec is not None:
         go2 = ReplayGO2(rec, rng)          # the trained policy, recorded with real physics
     else:
+        half = args.arena / 2 - 1.0
+        start_xy = None
+        while start_xy is None or np.all(np.abs(start_xy) < 1.6):      # start on flat ground
+            start_xy = rng.uniform(-half, half, 2)
         go2 = RandomGO2(rng, arena=args.arena, v_max=args.go2_speed, tilt_max_deg=args.go2_tilt,
-                        residual_tilt=args.residual_tilt)
+                        residual_tilt=args.residual_tilt, mode=args.go2_mode,
+                        max_angle_deg=args.max_angle, start=start_xy)
     go2.t_next = 2.0                       # the robot waits while the drone takes off
     pos0, quat0, legs0, _ = go2.pose()
     io.set_go2(pos0, quat0, legs0)
@@ -89,8 +95,11 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     drone = SimDrone(rng, [pad0[0], pad0[1], pad0[2] + CF_BOTTOM])
     est = make_estimator(args.estimator, [0.0, 0.0, CF_BOTTOM])
     flow = FlowDeck(rng)
-    wp = pick_waypoint(rng, args.arena, start, args.task_dist)
-    mission = LandingMission(waypoint=wp - start, cruise_h=args.cruise_h)
+    lim = args.arena / 2 - 0.7
+    free_time = float(rng.uniform(*args.free_time))
+    # Heights in the odometry frame are measured from the take-off pad.
+    mission = LandingMission(free_time=free_time, bounds=[-lim - start, lim - start], rng=rng,
+                             cruise_h=args.cruise_h, scan_h=args.scan_h - pad0[2])
 
     vid_r, writer, free = None, None, None
     if video:
@@ -99,7 +108,7 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
         writer = imageio.get_writer(video, fps=25, quality=7, macro_block_size=8)
         free = mujoco.MjvCamera()
         free.type = mujoco.mjtCamera.mjCAMERA_FREE
-        free.distance, free.elevation, free.azimuth = 3.3, -30, 90
+        free.distance, free.elevation, free.azimuth = 5.0, -35, 90
         free.lookat[:] = [0, 0, 0.4]
 
     pending = []
@@ -144,7 +153,7 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                 p_odom, yaw = det.to_frame(p_cv, R_cv, cam_p_est, cam_R)
                 sigma = (0.004 + 0.008 * p_cv[2]) if which == "big" else (0.003 + 0.02 * p_cv[2])
                 pending.append((t + LATENCY, t, (*p_odom, yaw), sigma))
-            elif detector is not None and mission.state in ("RETURN", "SCAN", "SPIRAL", "APPROACH", "REACQUIRE"):
+            elif detector is not None and mission.state in ("SCAN", "APPROACH", "REACQUIRE"):
                 hit = detector(gray)
                 if hit is not None:
                     _, cam_R = io.cam_pose()
@@ -163,7 +172,7 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             arrived_c = [(tc, p) for (ta, tc, p) in pending_c if ta <= t]
             pending_c = [x for x in pending_c if x[0] > t]
             v_cmd, yaw_rate = mission.step(t, est_pos, drone.yaw, arrived, DT, arrived_c)
-            if mission.state == "SCAN" and prev_state == "RETURN":
+            if mission.state == "SCAN" and prev_state == "FREE":
                 res["robot_dist_at_scan"] = round(float(np.linalg.norm(pad_p[:2] - drone.pos[:2])), 2)
             # Tell the estimator whether the Flow deck is looking at the robot.
             if mission.kf.ready and t - mission.t_last_meas < 1.0:
@@ -262,6 +271,8 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             if "t_land" in res:
                 res["detect_to_land_s"] = round(res["t_land"] - mission.t_first_seen, 2)
     res["n_lost"] = mission.n_lost
+    res["free_time_s"] = round(mission.free_time, 1)
+    res["full_turns_without_robot"] = mission.n_scans
     if mission.t_first_coarse is not None:
         res["t_first_detector"] = round(mission.t_first_coarse, 2)
     if "det_err_m" in res:
@@ -293,7 +304,7 @@ def plot_log(log, path):
     ax[0].set_aspect("equal"); ax[0].legend(); ax[0].set_title("Top view (m)")
     ax[1].plot(t, d[:, 2], "C0", label="drone z (true)")
     ax[1].plot(t, e[:, 2], "C3--", label="drone z (estimated)")
-    colors = {"TAKEOFF": "0.9", "OUTBOUND": "C9", "RETURN": "C8", "SCAN": "C2", "SPIRAL": "C5", "APPROACH": "C6", "TRACK": "C1", "BLIND": "C3", "REACQUIRE": "C4", "LANDED": "C7"}
+    colors = {"TAKEOFF": "0.9", "FREE": "C9", "SCAN": "C2", "APPROACH": "C6", "TRACK": "C1", "BLIND": "C3", "REACQUIRE": "C4", "LANDED": "C7"}
     for i in range(len(t) - 1):
         ax[1].axvspan(t[i], t[i + 1], color=colors[log["state"][i]], alpha=0.15, lw=0)
     for s, c in colors.items():
@@ -315,13 +326,22 @@ def make_parser():
     ap.add_argument("--go2-tilt", type=float, default=2.0, help="slow random back tilt (deg)")
     ap.add_argument("--residual-tilt", type=float, default=0.3,
                     help="share of the stair slope the level policy does NOT cancel")
-    ap.add_argument("--cruise-h", type=float, default=1.0, help="cruise height above the take-off pad (m)")
-    ap.add_argument("--task-dist", type=float, default=3.0, help="how far the drone flies away (m)")
-    ap.add_argument("--cam-tilt", type=float, default=20.0, help="AI-deck camera pitch forward (deg)")
+    ap.add_argument("--cruise-h", type=float, default=1.0, help="height above the take-off pad in the FREE phase (m)")
+    ap.add_argument("--free-time", type=float, nargs=2, default=[15.0, 40.0],
+                    help="the FREE phase lasts a random time in this range (s)")
+    ap.add_argument("--scan-h", type=float, default=2.3, help="scan height above the floor (m)")
+    ap.add_argument("--cam-tilt", type=float, default=25.0, help="AI-deck camera pitch forward from straight down (deg)")
+    ap.add_argument("--go2-mode", choices=["nature", "route", "random"], default="nature",
+                    help="nature: checkpoints on the rough terrain; route: legs over the single pyramid")
+    ap.add_argument("--terrain", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "nature10.npy"),
+                    help="rough terrain .npy (terrain/nature_terrain.py); 'pyramid' for the single pyramid")
+    ap.add_argument("--terrain-env", type=int, default=-1,
+                    help="which terrain of the .npy; -1 = a different one every episode (seed)")
+    ap.add_argument("--max-angle", type=float, default=45.0, help="route: max angle to the step face (deg)")
     ap.add_argument("--go2-recording", default=None,
                     help="recording .npz from record_go2.py: replay the trained GO2 policy (and its terrain)")
     ap.add_argument("--detector", default=None, help="detector.pt from train_detector.py (long-range GO2 detection)")
-    ap.add_argument("--max-time", type=float, default=120.0)
+    ap.add_argument("--max-time", type=float, default=180.0)
     ap.add_argument("--json", default=None)
     return ap
 
@@ -343,15 +363,27 @@ def summarize(results):
         print(f"  max height-estimate error: median {np.median(z):.1f} cm, worst {np.max(z):.1f} cm")
 
 
+def terrain_boxes(args, seed, rec=None):
+    """Terrain rows for build_model: the recording's, the rough terrain, or the pyramid."""
+    if rec is not None:
+        return rec["boxes"]
+    if args.terrain and args.terrain != "pyramid":
+        from sim_scene import load_terrain
+        return load_terrain(args.terrain, args.terrain_env if args.terrain_env >= 0 else seed)
+    return None
+
+
 def main():
     args = make_parser().parse_args()
+    if args.terrain == "pyramid" and args.go2_mode == "nature":
+        args.go2_mode = "route"
     rec = load_recording(args.go2_recording)
-    model = build_model(args.menagerie, arena=args.arena, cam_tilt_deg=args.cam_tilt,
-                        boxes=None if rec is None else rec["boxes"])
     detector = Detector(args.detector) if args.detector else None
     results = []
     for k in range(args.episodes):
         t0 = time.time()
+        model = build_model(args.menagerie, arena=args.arena, cam_tilt_deg=args.cam_tilt,
+                            boxes=terrain_boxes(args, args.seed + k, rec))
         res, log = run_episode(model, args, args.seed + k, video=args.video if k == 0 else None,
                                detector=detector, rec=rec)
         if k == 0 and args.plot:

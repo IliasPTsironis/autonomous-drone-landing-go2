@@ -20,11 +20,102 @@ def quat_from_rpy(roll, pitch, yaw):
                      cr * cp * sy - sr * sp * cy])
 
 
+class RouteCommand:
+    """Route of checkpoints A -> B -> C ... as in record_go2.py --scenario route:
+    every leg crosses the pyramid (up one face, down the opposite one) on a
+    straight line turned by a random angle up to +-max_angle from the normal of
+    the face, so the steps are often met at an angle. Constant speed along a
+    leg, no U-turns on the steps. Once it starts walking it NEVER stops (the
+    drone must land on a moving robot): no stops between legs, and turns are
+    walked as arcs with at least min_fwd of the leg speed."""
+
+    def __init__(self, rng, v_max, wz_max, arena, max_angle_deg=45.0, run_up=2.0, run_out=1.6,
+                 stop_prob=0.0, top=(0.0, 0.0), min_fwd=0.35):
+        self.rng, self.v_max, self.wz_max = rng, v_max, wz_max
+        self.lim = arena / 2 - 0.5
+        self.max_angle, self.run_up, self.run_out = np.deg2rad(max_angle_deg), run_up, run_out
+        self.stop_prob, self.top, self.min_fwd = stop_prob, np.asarray(top, float), min_fwd
+        self.queue, self.goal, self.speed, self.t_stop_end = [], None, 0.0, -1.0
+        self.legs, self.angles = 0, []
+        self.clear = 1.05 + 0.35          # pyramid half-size + robot half-length
+
+    def _plan(self, pos, yaw):
+        best = None
+        for _ in range(300):
+            normal = np.eye(2)[self.rng.integers(2)] * self.rng.choice([-1.0, 1.0])
+            dlt = self.rng.uniform(-self.max_angle, self.max_angle)
+            c, s = np.cos(dlt), np.sin(dlt)
+            u = np.array([c * normal[0] - s * normal[1], s * normal[0] + c * normal[1]])
+            off = self.rng.uniform(-0.25, 0.25) * np.array([-u[1], u[0]])   # not always through the very top
+            start, end = self.top + off - self.run_up * u, self.top + off + self.run_out * u
+            if not (np.all(np.abs(start) < self.lim) and np.all(np.abs(end) < self.lim)):
+                continue
+            # Walk to the start of the leg on flat ground only (turning there is
+            # fine); never go back over the pyramid or turn round on the steps.
+            path = pos + np.linspace(0, 1, 25)[:, None] * (start - pos)
+            if np.any(np.all(np.abs(path - self.top) < self.clear, axis=1)):
+                continue
+            best = (start, end, dlt)
+            break
+        if best is None:                                         # nothing ahead: a flat leg to a free spot
+            self.queue = [self.rng.uniform(-self.lim, self.lim, 2)]
+        else:
+            self.queue = [best[0], best[1]]
+            self.angles.append(float(np.rad2deg(best[2])))
+        self.speed = self.rng.uniform(0.75, 1.0) * self.v_max
+
+    def __call__(self, t, pos, yaw):
+        if t < self.t_stop_end:
+            return np.zeros(3)
+        if self.goal is None or np.linalg.norm(self.goal - pos) < 0.3:
+            if self.goal is not None and not self.queue:          # a leg is finished
+                self.legs += 1
+                if self.rng.random() < self.stop_prob:
+                    self.t_stop_end = t + self.rng.uniform(1.0, 3.0)
+            if not self.queue:
+                self._plan(pos, yaw)
+            self.goal = self.queue.pop(0)
+        e = self.goal - pos
+        err = np.angle(np.exp(1j * (np.arctan2(e[1], e[0]) - yaw)))
+        wz = float(np.clip(2.0 * err, -self.wz_max, self.wz_max))
+        return np.array([self.speed * max(self.min_fwd, max(0.0, np.cos(err)) ** 2), 0.0, wz])
+
+
+class NatureRouteCommand:
+    """Checkpoints A -> B -> C ... on the random rough terrain (nature): each
+    next checkpoint 2-3.5 m away, at most +-100 deg from the heading (no
+    U-turns), inside the rough area. Constant speed per leg, never stops,
+    turns walked as arcs (as record_go2.py --scenario nature)."""
+
+    def __init__(self, rng, v_max, wz_max, area=2.8, min_fwd=0.35):
+        self.rng, self.v_max, self.wz_max, self.area, self.min_fwd = rng, v_max, wz_max, area, min_fwd
+        self.goal, self.speed, self.legs, self.angles = None, 0.0, 0, []
+
+    def __call__(self, t, pos, yaw):
+        if self.goal is None or np.linalg.norm(self.goal - pos) < 0.3:
+            self.legs += self.goal is not None
+            self.goal = self.rng.uniform(-1.0, 1.0, 2)
+            for _ in range(200):
+                a = yaw + np.deg2rad(self.rng.uniform(-100, 100))
+                g = pos + self.rng.uniform(2.0, 3.5) * np.array([np.cos(a), np.sin(a)])
+                if np.all(np.abs(g) < self.area):
+                    self.goal = g
+                    break
+            self.speed = self.rng.uniform(0.75, 1.0) * self.v_max
+        e = self.goal - pos
+        err = np.angle(np.exp(1j * (np.arctan2(e[1], e[0]) - yaw)))
+        wz = float(np.clip(2.0 * err, -self.wz_max, self.wz_max))
+        return np.array([self.speed * max(self.min_fwd, max(0.0, np.cos(err)) ** 2), 0.0, wz])
+
+
 class RandomGO2:
     def __init__(self, rng, arena=5.0, v_max=0.3, wz_max=0.6, tilt_max_deg=5.0,
                  stop_prob=0.2, hold=(1.5, 4.0), tau=0.4, start=None,
-                 residual_tilt=0.3):
+                 residual_tilt=0.3, mode="random", max_angle_deg=45.0):
         self.rng = rng
+        self.mode = mode
+        self.route = RouteCommand(rng, v_max, wz_max, arena, max_angle_deg) if mode == "route" else \
+            NatureRouteCommand(rng, v_max, wz_max) if mode == "nature" else None
         self.half = arena / 2
         self.v_max, self.wz_max = v_max, wz_max
         self.tilt_max = np.deg2rad(tilt_max_deg)
@@ -55,6 +146,9 @@ class RandomGO2:
 
     def step(self, dt):
         self.t += dt
+        if self.route is not None:
+            cmd = self.route(self.t, self.pos, self.yaw) if self.t >= self.t_next else np.zeros(3)
+            return self._move(cmd, dt)
         if self.t >= self.t_next:
             self._new_command()
         cmd = self.cmd.copy()
@@ -66,6 +160,9 @@ class RandomGO2:
             cmd[2] = np.clip(2.0 * err, -self.wz_max, self.wz_max)
             cmd[0] = max(cmd[0], 0.5 * self.v_max) if abs(err) < 1.0 else 0.05
             cmd[1] = 0.0
+        return self._move(cmd, dt)
+
+    def _move(self, cmd, dt):
         a = dt / self.tau
         self.v_body += a * (cmd[:2] - self.v_body)
         self.wz += a * (cmd[2] - self.wz)

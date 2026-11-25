@@ -119,7 +119,7 @@ def evaluate(net, x, lab, thr=0.5, bs=256):
     by_dist = {}
     for d, l in zip(dets, lab):
         if l[0] > 0.5:
-            bucket = min(int(l[5]), 5)
+            bucket = min(int(l[5]), 7)
             hit = d is not None and abs(d[1] - l[1]) * 160 < 12 and abs(d[2] - l[2]) * 120 < 12
             by_dist.setdefault(bucket, []).append(hit)
             if hit:
