@@ -16,22 +16,41 @@ import run_sim
 
 _MODEL = None
 _DET = None
-_REC = None
+_REC = {}
+
+
+def recording_files(spec):
+    """--go2-recording may be one file, a comma-separated list or a glob ('recs/fastf_n10_e*.npz').
+    Episode i uses file i % N, so N recordings x k seeds cover every terrain k times."""
+    import glob
+    if not spec:
+        return []
+    if any(c in spec for c in "*?["):
+        return sorted(glob.glob(spec))
+    return [f for f in spec.split(",") if f]
 
 
 def _job(a):
     global _MODEL, _DET, _REC
     args, seed, kind = a
-    if _REC is None and args.go2_recording:
-        _REC = run_sim.load_recording(args.go2_recording)
+    files = recording_files(args.go2_recording)
+    rec = None
+    if files:
+        f = files[(seed - args.first_seed) % len(files)]
+        if f not in _REC:
+            _REC[f] = run_sim.load_recording(f)
+        rec = _REC[f]
     if _DET is None and args.detector:
         _DET = run_sim.Detector(args.detector)
     if args.terrain == "pyramid" and args.go2_mode == "nature":
         args.go2_mode = "route"
     _MODEL = run_sim.build_model(args.menagerie, arena=args.arena, cam_tilt_deg=args.cam_tilt,
-                                 boxes=run_sim.terrain_boxes(args, seed, _REC))
+                                 boxes=run_sim.terrain_boxes(args, seed, rec))
     args = argparse.Namespace(**{**vars(args), "estimator": kind})
-    res, _ = run_sim.run_episode(_MODEL, args, seed, detector=_DET, rec=_REC)
+    res, _ = run_sim.run_episode(_MODEL, args, seed, detector=_DET, rec=rec)
+    if files:
+        res["go2_rec"] = os.path.basename(f)
+        res["detector"] = os.path.basename(args.detector) if args.detector else None
     return res
 
 

@@ -76,8 +76,10 @@ class EKF:
 
 class IMMTracker:
     def __init__(self, q_steady=(0.02, 0.01, 0.02), q_man=(0.6, 0.3, 0.8),
-                 p_stay=(0.98, 0.90), gate=5.0):
-        self.models = [EKF(q_steady), EKF(q_man)]
+                 p_stay=(0.98, 0.90), gate=5.0, q_scale=1.0):
+        # q_scale: common factor on both models' process noise (step 7 calibration, T1)
+        self.q_scale = float(q_scale)
+        self.models = [EKF(np.asarray(q_steady) * q_scale), EKF(np.asarray(q_man) * q_scale)]
         self.mu = np.array([0.8, 0.2])
         p0, p1 = p_stay
         self.PI = np.array([[p0, 1 - p0], [1 - p1, p1]])
@@ -159,6 +161,21 @@ class IMMTracker:
         c, sn = np.cos(s[2]), np.sin(s[2])
         v = np.array([s[3] * c - s[4] * sn, s[3] * sn + s[4] * c])
         return np.array([s[0], s[1], self.z]), v
+
+    def predict_pos_cov(self, t_future, max_horizon=1.5):
+        """2x2 covariance of the pad position predicted to t_future (mixture of the
+        two models, moment-matched). It grows with the time since the last camera
+        measurement, which is what the step-8 guidance gates on."""
+        import copy
+        dt = float(np.clip(t_future - self.t, 0.0, max_horizon))
+        xs, Ps = [], []
+        for M in self.models:
+            m = copy.deepcopy(M)
+            if dt > 0:
+                m.predict(dt)
+            xs.append(m.s[:2]); Ps.append(m.P[:2, :2])
+        xb = sum(mu * x for mu, x in zip(self.mu, xs))
+        return sum(mu * (P + np.outer(x - xb, x - xb)) for mu, x, P in zip(self.mu, xs, Ps))
 
     @property
     def x(self):

@@ -1,0 +1,25 @@
+diff --git a/bindings/cffirmware.i b/bindings/cffirmware.i
+index d4ae77c..7947f25 100755
+--- a/bindings/cffirmware.i
++++ b/bindings/cffirmware.i
+@@ -53,6 +53,8 @@
+ 
+ 
+ %inline %{
++extern void positionControllerSetThrustBase(uint16_t value);
++extern uint16_t positionControllerGetThrustBase(void);
+ struct poly4d* piecewise_get(struct piecewise_traj *pp, int i)
+ {
+     return &pp->pieces[i];
+diff --git a/src/modules/src/controller/position_controller_pid.c b/src/modules/src/controller/position_controller_pid.c
+index ab87fdf..388c3c5 100644
+--- a/src/modules/src/controller/position_controller_pid.c
++++ b/src/modules/src/controller/position_controller_pid.c
+@@ -601,3 +601,7 @@ PARAM_ADD(PARAM_FLOAT | PARAM_PERSISTENT, yVelMax, &yVelMax)
+ PARAM_ADD(PARAM_FLOAT | PARAM_PERSISTENT, zVelMax,  &zVelMax)
+ 
+ PARAM_GROUP_STOP(posCtlPid)
++
++// --- drone_sim addition: same effect as setting the param posCtlPid.thrustBase over cflib ---
++void positionControllerSetThrustBase(uint16_t value) { this.thrustBase = value; }
++uint16_t positionControllerGetThrustBase(void) { return this.thrustBase; }

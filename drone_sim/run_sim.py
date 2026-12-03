@@ -25,7 +25,7 @@ from go2_random import RandomGO2
 from go2_replay import ReplayGO2
 from mission import LandingMission
 from sensors import FlowDeck
-from sim_scene import CAM_H, CAM_OFFSET, CAM_W, PAD_SIZE, SceneIO, build_model, ground_height
+from sim_scene import CAM_FOVY, CAM_H, CAM_OFFSET, CAM_W, PAD_SIZE, SceneIO, build_model, ground_height
 from vision import PadDetector, degrade
 
 DT = 0.01            # simulation step = Flow deck rate (100 Hz)
@@ -92,14 +92,26 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     io.forward()
     pad0, _ = io.pad_pose()
     start = pad0[:2].copy()                # odometry origin = take-off point on the robot
-    drone = SimDrone(rng, [pad0[0], pad0[1], pad0[2] + CF_BOTTOM])
+    cf_mode = args.dynamics == "cf"
+    if cf_mode:
+        # physics + real firmware: the drone rests on the pad (feet 1.6 cm below its centre)
+        import sim_scene
+        from dyn_drone import DynDrone
+        drone = DynDrone(rng, [pad0[0], pad0[1], pad0[2] + 0.0165], seed=seed,
+                         boxes=list(sim_scene.STAIRS), pad_half=PAD_SIZE / 2, wind_sigma=args.wind,
+                         randomise=not args.no_randomise)
+        drone.carrier.update(0.0, pad0, io.pad_pose()[1])
+        res_cf = {"mass_g": round(1e3 * drone.params.mass, 1)}
+    else:
+        drone = SimDrone(rng, [pad0[0], pad0[1], pad0[2] + CF_BOTTOM])
     est = make_estimator(args.estimator, [0.0, 0.0, CF_BOTTOM])
     flow = FlowDeck(rng)
     lim = args.arena / 2 - 0.7
     free_time = float(rng.uniform(*args.free_time))
     # Heights in the odometry frame are measured from the take-off pad.
     mission = LandingMission(free_time=free_time, bounds=[-lim - start, lim - start], rng=rng,
-                             cruise_h=args.cruise_h, scan_h=args.scan_h - pad0[2])
+                             cruise_h=args.cruise_h, scan_h=args.scan_h - pad0[2],
+                             guidance=args.guidance, imm_q_scale=args.imm_q_scale)
 
     vid_r, writer, free = None, None, None
     if video:
@@ -113,8 +125,21 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
 
     pending = []
     pending_c = []          # detector hits waiting for the latency
+    realistic_cam = args.camera == "realistic"
+    if realistic_cam:
+        # step 3: AI deck exposure/blur/noise + WiFi streaming with random latency and drops
+        from camera_model import CameraParams, ImageDegrader, StreamParams, StreamPipeline
+        cam_rng = np.random.default_rng(seed + 4243)
+        pipe = StreamPipeline(StreamParams(transfer_s=args.cam_transfer), cam_rng)
+        degr = ImageDegrader(CameraParams(fovy_deg=CAM_FOVY, exposure_s=args.cam_exposure), cam_rng)
+    last_yaw_rate = 0.0
     log = {k: [] for k in ("t", "robot", "kf", "drone", "est", "state", "pred_err", "z_err")}
-    res = {"seed": int(seed), "estimator": args.estimator, "result": "timeout"}
+    res = {"seed": int(seed), "estimator": args.estimator, "result": "timeout", "dynamics": args.dynamics}
+    if cf_mode:
+        res.update(res_cf)
+    t_cut = None
+    prev_state, last_diag = None, None
+    trace = []
     t, t_cam, t_vid, t_end = 0.0, 0.0, 0.0, None
     last_img, last_corners, tilt, rel_on_pad = None, None, 0.0, None
     pad_p, pad_R = io.pad_pose()
@@ -124,14 +149,22 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     while t < args.max_time:
         # 1) world
         pos, quat, legs, tilt = go2.step(DT)
-        landed = res["result"] == "landed"
-        if landed:
+        if getattr(go2, "ended", False):
+            # The recording ran out (the GO2 fell in record_go2.py): a landing
+            # after this moment would be on a fallen / frozen robot.
+            if res["result"] != "landed":
+                res.update(result="go2_fell" if go2.fell else "recording_end", t_land=round(t, 2))
+            break
+        landed = res.get("touchdown", False) if cf_mode else res["result"] == "landed"
+        if landed and not cf_mode:
             pad_p, pad_R = io.pad_pose()
             drone.pos = pad_p + pad_R @ rel_on_pad
             drone.acc[:] = 0
         io.set_go2(pos, quat, legs)
         io.set_drone(drone.pos, drone.quat())
         io.forward()
+        if cf_mode:
+            drone.carrier.update(t, *io.pad_pose())
 
         # 2) Flow deck + IMU -> drone's own estimate (odometry frame)
         if not landed:
@@ -139,12 +172,26 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             est_pos, v_est = est.step(drone.imu_acc(), meas, drone.R(), DT)
 
         # 3) AI deck frame
-        if t >= t_cam and not landed:
-            t_cam += 1.0 / CAM_FPS
+        cam_due = (t >= t_cam) if not realistic_cam else (not landed and pipe.tick(t))
+        dropped = False
+        if cam_due and realistic_cam:
+            _, t_arr, dropped = pipe._pending
+            res["frames"] = res.get("frames", 0) + 1
+            res["frames_dropped"] = res.get("frames_dropped", 0) + int(dropped)
+        if cam_due and not landed and not dropped:
+            if not realistic_cam:
+                t_cam += 1.0 / CAM_FPS
+                t_arr = t + LATENCY
             cam_r.update_scene(io.d, camera="cf_aideck")
             for f in (mujoco.mjtRndFlag.mjRND_SHADOW, mujoco.mjtRndFlag.mjRND_REFLECTION, mujoco.mjtRndFlag.mjRND_SKYBOX):
                 cam_r.scene.flags[f] = 0
-            gray = degrade(cam_r.render(), rng)
+            if realistic_cam:
+                w_b = drone.plant.phys.state()["omega"] if cf_mode else np.array([0.0, 0.0, last_yaw_rate])
+                _, cam_Rw = io.cam_pose()
+                w_cv = np.diag([1.0, -1.0, -1.0]) @ (cam_Rw.T @ (drone.R() @ w_b))   # MuJoCo -> OpenCV camera frame
+                gray = degr(cam_r.render(), w_cv)
+            else:
+                gray = degrade(cam_r.render(), rng)
             corners, p_cv, R_cv, which = det.detect(gray)
             last_img, last_corners = gray, corners
             if p_cv is not None:
@@ -152,14 +199,14 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                 cam_p_est = est_pos + drone.R() @ CAM_OFFSET   # position from odometry
                 p_odom, yaw = det.to_frame(p_cv, R_cv, cam_p_est, cam_R)
                 sigma = (0.004 + 0.008 * p_cv[2]) if which == "big" else (0.003 + 0.02 * p_cv[2])
-                pending.append((t + LATENCY, t, (*p_odom, yaw), sigma))
+                pending.append((t_arr, t, (*p_odom, yaw), sigma))
             elif detector is not None and mission.state in ("SCAN", "APPROACH", "REACQUIRE"):
                 hit = detector(gray)
                 if hit is not None:
                     _, cam_R = io.cam_pose()
                     cam_p_est = est_pos + drone.R() @ CAM_OFFSET
                     p_odom = cam_p_est + cam_R @ (np.diag([1.0, -1.0, -1.0]) @ hit[0])
-                    pending_c.append((t + LATENCY, t, p_odom[:2]))
+                    pending_c.append((t_arr, t, p_odom[:2]))
                     res["detector_hits"] = res.get("detector_hits", 0) + 1
                     true_xy = io.pad_pose()[0][:2] - drone.pos[:2] + est_pos[:2]
                     res.setdefault("det_err_m", []).append(round(float(np.linalg.norm(p_odom[:2] - true_xy)), 2))
@@ -172,10 +219,16 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             arrived_c = [(tc, p) for (ta, tc, p) in pending_c if ta <= t]
             pending_c = [x for x in pending_c if x[0] > t]
             v_cmd, yaw_rate = mission.step(t, est_pos, drone.yaw, arrived, DT, arrived_c)
+            last_yaw_rate = yaw_rate
             if mission.state == "SCAN" and prev_state == "FREE":
                 res["robot_dist_at_scan"] = round(float(np.linalg.norm(pad_p[:2] - drone.pos[:2])), 2)
             # Tell the estimator whether the Flow deck is looking at the robot.
-            if mission.kf.ready and t - mission.t_last_meas < 1.0:
+            # (fix 02/12) close above the pad the camera is out for ~1 s by geometry; the old 1.0 s
+            # window then declared "not over the robot" right before touchdown and switched the
+            # velocity loop from robot-relative to absolute. Keep the hint while the ToF still sees
+            # a surface less than 0.5 m below in the landing states.
+            near_pad = mission.state in ("TRACK", "BLIND", "GOAROUND") and est.height_above_surface() < 0.5
+            if mission.kf.ready and t - mission.t_last_meas < (2.5 if near_pad else 1.0):
                 pr, v_r = mission.kf.predict(t)
                 over = np.max(np.abs(pr[:2] - est_pos[:2])) < PAD_SIZE / 2 + 0.03
                 est.robot_hint(over, v_r)
@@ -191,6 +244,10 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                 drone.step(v_ctrl, v_meas, DT, yaw_rate)
             else:
                 drone.step(v_cmd, v_est, DT, yaw_rate)
+        elif cf_mode:
+            if t_cut is not None and t >= t_cut:
+                drone.stop_motors()          # send_stop_setpoint after the touchdown is detected
+            drone.idle(DT)                   # the physics goes on: does it stay on the walking robot?
 
         pad_p, pad_R = io.pad_pose()
         if not landed:
@@ -202,8 +259,67 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             rel_true = pad_p[:2] - drone.pos[:2]
             log["pred_err"].append(float(np.linalg.norm(rel_est - rel_true)))
 
+        # diagnostics of the final descent: believed vs true pad-relative position
+        if not landed and mission.kf.ready and mission.state in ("TRACK", "BLIND"):
+            pr_d, _ = mission.kf.predict(t)
+            e_bel = pr_d[:2] - est_pos[:2]
+            e_true = pad_p[:2] - drone.pos[:2]
+            h_true = float(drone.pos[2] - pad_p[2])
+            if mission.state == "BLIND" and prev_state != "BLIND":
+                res.setdefault("blind_entries", []).append(dict(
+                    h_cm=round(100 * h_true, 1), lost_s=round(t - mission.t_last_meas, 2),
+                    err_bel_cm=round(100 * float(np.linalg.norm(e_bel)), 1),
+                    err_true_cm=round(100 * float(np.linalg.norm(e_true)), 1),
+                    bel_minus_true_cm=round(100 * float(np.linalg.norm(e_bel - e_true)), 1)))
+            last_diag = (e_bel, e_true, h_true, t - mission.t_last_meas)
+            if args.trace:
+                v_rel_true = (drone.vel[:2] - np.asarray(go2.v_world)[:2])
+                trace.append([t, h_true, *e_bel, *e_true, *est.v_rel, *v_rel_true,
+                              float(meas["flow_px"] is not None), float(est.over_robot),
+                              float(meas["on_robot"]), ["TRACK", "BLIND"].index(mission.state)])
+        prev_state = mission.state
+
         # 5) touchdown?
-        if not landed and res["result"] == "timeout" and mission.state in ("TRACK", "BLIND"):
+        if cf_mode:
+            c = drone.contact()
+            rel = pad_R.T @ (drone.pos - pad_p)
+            if not landed and res["result"] == "timeout":
+                if c["on_pad"] and mission.state in ("TRACK", "BLIND") \
+                        and not mission.confirm_touchdown(t, est_pos):
+                    pass                              # v5: off-centre contact -> go around, motors stay on
+                elif c["on_pad"] and mission.state in ("TRACK", "BLIND"):
+                    v_rel = drone.vel - drone.carrier.v
+                    ok = max(abs(rel[0]), abs(rel[1])) < SUCCESS_XY
+                    res.update(result="landed" if ok else "missed_pad", touchdown=True, t_land=round(t, 2),
+                               offset_cm=round(100 * float(np.hypot(rel[0], rel[1])), 1),
+                               rel_speed_xy=round(float(np.linalg.norm(v_rel[:2])), 3),
+                               vz=round(float(v_rel[2]), 3), robot_tilt_deg=round(float(tilt), 1),
+                               robot_speed=round(float(np.linalg.norm(go2.v_world)), 2),
+                               robot_ground=round(float(go2.ground), 2),
+                               drone_tilt_deg=round(float(np.degrees(np.arccos(np.clip(drone.R()[2, 2], -1, 1)))), 1))
+                    t_cut = t + args.cut_delay
+                    t_end = t + args.hold_time
+                    # diagnostics: where the guidance thought it was when the feet touched
+                    pr_td, _ = mission.kf.predict(t) if mission.kf.ready else (np.full(3, np.nan), None)
+                    if last_diag is not None:
+                        res["td_bel_minus_true_cm"] = round(100 * float(np.linalg.norm(last_diag[0] - last_diag[1])), 1)
+                    res.update(td_state=mission.state, td_since_meas_s=round(t - mission.t_last_meas, 2),
+                               td_err_believed_cm=round(100 * float(np.linalg.norm(pr_td[:2] - est_pos[:2])), 1),
+                               td_rel_xy_pad_cm=[round(100 * float(rel[0]), 1), round(100 * float(rel[1]), 1)])
+                elif c["on_pad"] and mission.state not in ("TAKEOFF",) and t > 3.0:
+                    res["pad_bumps"] = res.get("pad_bumps", 0) + 1
+                elif c["on_floor"] and mission.state != "TAKEOFF":
+                    res.update(result="hit_ground", t_land=round(t, 2))
+                    break
+            elif landed:
+                off = max(abs(rel[0]), abs(rel[1])) > PAD_SIZE / 2 or c["on_floor"]
+                if off:
+                    res.update(stayed_on_pad=False, t_slid=round(t - res["t_land"], 2))
+                    if res["result"] == "landed":
+                        res["result"] = "slid_off"
+                    break
+                res["slip_cm"] = round(100 * float(np.hypot(rel[0], rel[1])) - res["offset_cm"], 1)
+        elif not landed and res["result"] == "timeout" and mission.state in ("TRACK", "BLIND"):
             rel = pad_R.T @ (drone.pos - pad_p)
             if rel[2] - CF_BOTTOM <= 0.0 and abs(rel[0]) < PAD_SIZE / 2 + 0.05 and abs(rel[1]) < PAD_SIZE / 2 + 0.05:
                 v_rel = drone.vel - np.r_[go2.v_world, 0.0]
@@ -263,6 +379,10 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
 
     if writer is not None:
         writer.close()
+    if args.trace:
+        np.save(args.trace, np.array(trace))
+    if cf_mode and res.get("touchdown") and "stayed_on_pad" not in res:
+        res["stayed_on_pad"] = t_end is not None and t >= t_end - 1e-6
     res["t_first_seen"] = None if mission.t_first_seen is None else round(mission.t_first_seen, 2)
     if mission.t_search_start is not None:
         res["t_search_start"] = round(mission.t_search_start, 2)
@@ -271,6 +391,12 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             if "t_land" in res:
                 res["detect_to_land_s"] = round(res["t_land"] - mission.t_first_seen, 2)
     res["n_lost"] = mission.n_lost
+    res["n_commit_lost"] = mission.n_commit_lost
+    res["guidance"] = args.guidance
+    if args.guidance == "v5":
+        res["go_arounds"] = mission.n_goaround
+        res["gate_hold_s"] = round(mission.n_gate_holds * DT, 1)
+        res["align_timeouts"] = mission.n_align_timeouts
     res["free_time_s"] = round(mission.free_time, 1)
     res["full_turns_without_robot"] = mission.n_scans
     if mission.t_first_coarse is not None:
@@ -340,8 +466,28 @@ def make_parser():
     ap.add_argument("--max-angle", type=float, default=45.0, help="route: max angle to the step face (deg)")
     ap.add_argument("--go2-recording", default=None,
                     help="recording .npz from record_go2.py: replay the trained GO2 policy (and its terrain)")
-    ap.add_argument("--detector", default=None, help="detector.pt from train_detector.py (long-range GO2 detection)")
+    _det = os.path.join(os.path.dirname(os.path.abspath(__file__)), "detector_v3.pt")
+    ap.add_argument("--detector", default=_det if os.path.exists(_det) else None,
+                    help="CNN detector for long-range GO2 detection (default: detector_v3.pt next to this script)")
+    ap.add_argument("--no-detector", dest="detector", action="store_const", const=None, default=argparse.SUPPRESS,
+                    help="ArUco only, no CNN (ablation)")
     ap.add_argument("--max-time", type=float, default=180.0)
+    ap.add_argument("--dynamics", choices=["kin", "cf"], default="kin",
+                    help="kin: old kinematic drone; cf: MuJoCo physics + real Crazyflie firmware (drone_dyn)")
+    ap.add_argument("--wind", type=float, default=0.3, help="cf: std of the gusts (m/s)")
+    ap.add_argument("--trace", default=None, help="debug: save the final-approach trace (.npy)")
+    ap.add_argument("--imm-q-scale", type=float, default=1.0,
+                    help="step 7: factor on the IMM process noise (T1: 0.1-0.2 = consistent covariance)")
+    ap.add_argument("--guidance", choices=["v4", "v5"], default="v5",
+                    help="v5 (step 8): align at ~14 cm with the Flow deck, drop only when centred < 2 cm for 0.1 s; "
+                         "confirm the contact (< 4.5 cm) before cutting the motors, else go around. v4 = old guidance")
+    ap.add_argument("--camera", choices=["simple", "realistic"], default="simple",
+                    help="simple: 15 fps, fixed 0.1 s latency; realistic: camera_model.py (blur, noise, WiFi)")
+    ap.add_argument("--cam-transfer", type=float, default=0.11, help="realistic: WiFi transfer time per frame (s), ~9 fps")
+    ap.add_argument("--cam-exposure", type=float, default=0.010, help="realistic: exposure time (s)")
+    ap.add_argument("--no-randomise", action="store_true", help="cf: nominal battery/motors/friction")
+    ap.add_argument("--cut-delay", type=float, default=0.02, help="cf: touchdown detection -> motors off (s)")
+    ap.add_argument("--hold-time", type=float, default=5.0, help="cf: how long it must stay on the walking GO2 (s)")
     ap.add_argument("--json", default=None)
     return ap
 
@@ -354,7 +500,7 @@ def summarize(results):
         print(f"  mean time to land {np.mean([r['t_land'] for r in ok]):.1f} s, "
               f"mean offset {np.mean([r['offset_cm'] for r in ok]):.1f} cm, "
               f"mean rel. speed {np.mean([r['rel_speed_xy'] for r in ok]):.2f} m/s")
-    for kind in ("missed_pad", "hit_ground", "timeout"):
+    for kind in ("missed_pad", "slid_off", "hit_ground", "timeout", "go2_fell", "recording_end"):
         c = sum(r["result"] == kind for r in results)
         if c:
             print(f"  {kind}: {c}")

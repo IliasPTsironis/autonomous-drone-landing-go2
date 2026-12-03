@@ -72,7 +72,9 @@ def make_pad_texture(path, px_per_m=4000):
     img[c - q_px // 2:c - q_px // 2 + q_px, c - q_px // 2:c - q_px // 2 + q_px] = 255
     img[c - sm_px // 2:c - sm_px // 2 + sm_px, c - sm_px // 2:c - sm_px // 2 + sm_px] = \
         cv2.aruco.generateImageMarker(d, SMALL_ID, sm_px)
-    cv2.imwrite(path, cv2.cvtColor(img, cv2.COLOR_GRAY2BGR))
+    tmp = f"{path}.{os.getpid()}.png"
+    cv2.imwrite(tmp, cv2.cvtColor(img, cv2.COLOR_GRAY2BGR))
+    os.replace(tmp, path)   # atomic: parallel workers never read a half-written file
     return path
 
 

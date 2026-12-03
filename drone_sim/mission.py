@@ -37,8 +37,11 @@ def wrap(a):
 class LandingMission:
     def __init__(self, free_time, bounds, rng, cruise_h=1.0, cruise_speed=0.6,
                  scan_h=1.9, approach_h=0.7, approach_slope=0.7, scan_rate=0.5,
-                 kp=2.0, ki=0.6, lead=0.05, h_blind=0.10, align_go=0.03, align_commit=0.02,
-                 align_abort=0.15, lost_timeout=0.8, reacquire_time=3.0):
+                 kp=2.0, ki=0.6, lead=0.05, h_blind=0.10, align_go=0.03, align_commit=0.035, h_commit_lost=0.25, err_commit_lost=0.06,
+                 align_abort=0.15, lost_timeout=0.8, reacquire_time=3.0,
+                 guidance="v4", fresh_s=0.3, k_sigma=2.0, r_descend=0.06, r_confirm=0.045,
+                 vz_td=0.3, goaround_s=0.6, h_vis=0.18, vz_final=0.5, r_abort_blind=0.045,
+                 h_align=0.14, r_commit=0.02, t_settle=0.10, t_align_max=1.2, imm_q_scale=1.0):
         self.free_time, self.bounds, self.rng = free_time, np.asarray(bounds, float), rng
         self.cruise_h, self.cruise_speed = cruise_h, cruise_speed
         self.scan_h = scan_h                  # odometry z of the scan height (2.3 m above the floor)
@@ -47,9 +50,11 @@ class LandingMission:
         self.free_wp, self.t_free_wp = None, -1e9
         self.n_scans = 0
         self.kp, self.ki, self.lead, self.h_blind = kp, ki, lead, h_blind
+        self.h_commit_lost, self.err_commit_lost = h_commit_lost, err_commit_lost
+        self.n_commit_lost = 0
         self.align_go, self.align_commit, self.align_abort = align_go, align_commit, align_abort
         self.lost_timeout, self.reacquire_time = lost_timeout, reacquire_time
-        self.kf = IMMTracker()
+        self.kf = IMMTracker(q_scale=imm_q_scale)
         self.state = "TAKEOFF"
         self.t_state = 0.0
         self.t_last_meas = -1e9
@@ -68,6 +73,46 @@ class LandingMission:
         self.coarse_hits = []
         self.n_coarse = 0
         self.t_first_coarse = None
+        # step-8 guidance (v5): descend only on FRESH measurements and when the 2-sigma
+        # bound of the predicted touchdown error fits the pad; confirm before cutting motors
+        self.guidance = guidance
+        self.fresh_s, self.k_sigma = fresh_s, k_sigma
+        self.r_descend, self.r_confirm = r_descend, r_confirm
+        self.vz_td, self.goaround_s = vz_td, goaround_s
+        self.h_vis, self.vz_final, self.r_abort_blind = h_vis, vz_final, r_abort_blind
+        self.h_align, self.r_commit, self.t_settle, self.t_align_max = h_align, r_commit, t_settle, t_align_max
+        self.t_centred = None
+        self.state_align_ok = True
+        self.n_align_timeouts = 0
+        self.n_goaround = 0
+        self.n_gate_holds = 0
+        self.last_bound = None
+
+    # ---------------------------------------------------------------- step-8 helpers
+    def touchdown_bound(self, t, horizon, err):
+        """err + k*sigma of the pad position predicted `horizon` s ahead."""
+        if not self.kf.ready:
+            return np.inf
+        P = self.kf.predict_pos_cov(t + horizon)
+        sig = float(np.sqrt(max(np.linalg.eigvalsh(P)[-1], 0.0)))
+        self.last_bound = err + self.k_sigma * sig
+        return self.last_bound
+
+    def confirm_touchdown(self, t, drone_pos):
+        """Called when the feet touch the pad. True = cut the motors, False = go around."""
+        if self.guidance != "v5":
+            return True
+        if not self.kf.ready:
+            return False
+        target, _ = self.kf.predict(t)
+        err = float(np.linalg.norm(target[:2] - drone_pos[:2]))
+        # flow-based relative estimate is good to ~1 cm (diag 02/12); the IMM covariance is
+        # not calibrated yet (T1: NEES < 2), so the decision uses the estimate itself
+        ok = err < self.r_confirm
+        if not ok:
+            self.n_goaround += 1
+            self._set("GOAROUND", t)
+        return ok
 
     def _set(self, s, t):
         self.state, self.t_state = s, t
@@ -168,7 +213,16 @@ class LandingMission:
             self.yaw_rate = float(np.clip(1.5 * wrap(np.arctan2(e[1], e[0]) - drone_yaw), -1, 1)) \
                 if np.linalg.norm(e) > 0.3 else 0.0
             # Look where the robot is PREDICTED to be, from a bit higher (wider view).
-            return self._goto(drone_pos, target[:2], min(self.scan_h, target[2] + 1.0), 0.8), self.yaw_rate
+            return self._goto(drone_pos, target[:2], min(self.scan_h, target[2] + 0.6), 0.8), self.yaw_rate
+
+        if s == "GOAROUND":
+            # lift off the edge, keep following the robot, then try again
+            target, v_t = self.kf.predict(t)
+            e = target[:2] - drone_pos[:2]
+            if t - self.t_state > self.goaround_s:
+                self._set("TRACK", t)
+                self.i_err[:] = 0.0
+            return np.array([v_t[0] + self.kp * e[0], v_t[1] + self.kp * e[1], 0.5]), 0.0
 
         # ---- TRACK / BLIND ----
         target, v_t = self.kf.predict(t + self.lead)
@@ -188,11 +242,52 @@ class LandingMission:
             self.yaw_rate = float(np.clip(1.5 * wrap(np.arctan2(e[1], e[0]) - drone_yaw), -1.0, 1.0))
 
         if s == "TRACK":
-            if t - self.t_last_meas > self.lost_timeout:
+            lost = t - self.t_last_meas
+            aligning = self.guidance == "v5" and h < self.h_vis + 0.03 and lost < self.t_align_max
+            if lost > self.lost_timeout and h < self.h_commit_lost and lost < 2.5 and not aligning:
+                # Lost right above the pad (in the last ~25 cm the marker fills
+                # or leaves the image, and the real gait sways): do not fly
+                # away and search again - keep following the IMM prediction
+                # and rise slowly until the marker is readable again.
+                self.n_commit_lost += int(lost - dt_c <= self.lost_timeout)
+                return np.array([v_xy[0], v_xy[1], 0.25]), self.yaw_rate
+            if lost > self.lost_timeout and not aligning:
                 self.n_lost += 1
                 self._set("REACQUIRE", t)
                 return np.array([v_xy[0], v_xy[1], 0.3]), self.yaw_rate
             settled = t - self.kf.t_first > 0.6
+            if self.guidance == "v5" and h < 0.45:
+                # Step 8, final approach (decisions 02/12: success < 5 cm, no hardware change):
+                # the camera loses the pad below h_vis (~18 cm), but over the robot the Flow deck
+                # keeps the pad-relative position to ~1 cm for ~1 s (diag 02/12). So:
+                #  1) above h_vis: descend only on FRESH camera measurements;
+                #  2) below h_vis: descend to h_align and ALIGN there on the flow-based estimate;
+                #  3) drop (BLIND) only when centred and settled; if the camera has been out for
+                #     too long, climb back until it sees the pad again.
+                if h > self.h_vis + 0.03:
+                    if err < self.align_go * (1.0 + 0.7 * np.clip((h - 0.3) / 0.3, 0, 1)) and settled:
+                        return np.array([v_xy[0], v_xy[1], -0.3 if h > 0.3 else -0.2]), self.yaw_rate
+                    return np.array([v_xy[0], v_xy[1], 0.0]), self.yaw_rate
+                if lost > self.t_align_max:
+                    self.n_align_timeouts += int(self.state_align_ok)
+                    self.state_align_ok = False
+                    return np.array([v_xy[0], v_xy[1], 0.25]), self.yaw_rate
+                self.state_align_ok = True
+                if h > self.h_align + 0.01:
+                    vz = -0.2 if err < 0.03 else 0.0
+                    return np.array([v_xy[0], v_xy[1], vz]), self.yaw_rate
+                # at the alignment height: drop only when centred for a while
+                if dist < self.r_commit and self.err_f < self.r_commit:
+                    self.t_centred = self.t_centred if self.t_centred is not None else t
+                else:
+                    self.t_centred = None
+                if self.t_centred is not None and t - self.t_centred >= self.t_settle:
+                    self._set("BLIND", t)
+                    self.t_centred = None
+                    return np.array([v_xy[0], v_xy[1], -self.vz_final]), self.yaw_rate
+                self.n_gate_holds += 1
+                vz = 0.1 if h < self.h_align - 0.02 else 0.0
+                return np.array([v_xy[0], v_xy[1], vz]), self.yaw_rate
             if h < self.h_blind and err < self.align_commit:
                 self._set("BLIND", t)
                 s = "BLIND"
@@ -207,7 +302,14 @@ class LandingMission:
             if s == "TRACK":
                 return np.array([v_xy[0], v_xy[1], vz]), self.yaw_rate
 
-        if err > 0.06:
+        if self.guidance == "v5":
+            # final blind descent: abort early (go around) if the prediction drifts away
+            if err > self.r_abort_blind and h > 0.06:
+                self.n_goaround += 1
+                self._set("GOAROUND", t)
+                return np.array([v_xy[0], v_xy[1], 0.5]), self.yaw_rate
+            return np.array([v_xy[0], v_xy[1], -self.vz_final]), self.yaw_rate
+        if err > 0.08:
             self._set("TRACK", t)
             return np.array([v_xy[0], v_xy[1], 0.4]), self.yaw_rate
         return np.array([v_xy[0], v_xy[1], -0.4]), self.yaw_rate
