@@ -1,0 +1,59 @@
+[
+ {
+  "seed": 4028,
+  "estimator": "surface",
+  "result": "landed",
+  "dynamics": "cf",
+  "mass_g": 35.6,
+  "frames": 382,
+  "frames_dropped": 6,
+  "robot_dist_at_scan": 2.32,
+  "detector_hits": 5,
+  "blind_entries": [
+   {
+    "h_cm": 14.8,
+    "lost_s": 1.01,
+    "err_bel_cm": 1.3,
+    "err_true_cm": 1.8,
+    "bel_minus_true_cm": 0.5
+   }
+  ],
+  "touchdown": true,
+  "t_land": 47.47,
+  "offset_cm": 0.6,
+  "rel_speed_xy": 0.006,
+  "vz": 0.02,
+  "robot_tilt_deg": 0.7,
+  "robot_speed": 0.46,
+  "robot_ground": 0.05,
+  "drone_tilt_deg": 0.9,
+  "td_bel_minus_true_cm": 1.0,
+  "td_state": "BLIND",
+  "td_since_meas_s": 1.39,
+  "td_err_believed_cm": 1.1,
+  "td_rel_xy_pad_cm": [
+   -0.4,
+   -0.5
+  ],
+  "slip_cm": 2.1,
+  "stayed_on_pad": true,
+  "t_first_seen": 33.01,
+  "t_search_start": 24.09,
+  "search_s": 8.92,
+  "detect_to_land_s": 14.46,
+  "n_lost": 1,
+  "n_commit_lost": 0,
+  "guidance": "v5",
+  "go_arounds": 0,
+  "gate_hold_s": 0.1,
+  "align_timeouts": 0,
+  "free_time_s": 21.8,
+  "full_turns_without_robot": 0,
+  "t_first_detector": 32.18,
+  "det_err_m_median": 0.09,
+  "max_z_err_cm": 23.5,
+  "surface_jumps": 9,
+  "pred_err_cm_mean": 1.3,
+  "wall_s": 28.1
+ }
+]

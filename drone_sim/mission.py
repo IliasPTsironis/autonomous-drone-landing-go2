@@ -41,7 +41,7 @@ class LandingMission:
                  align_abort=0.15, lost_timeout=0.8, reacquire_time=3.0,
                  guidance="v4", fresh_s=0.3, k_sigma=2.0, r_descend=0.06, r_confirm=0.045,
                  vz_td=0.3, goaround_s=0.6, h_vis=0.18, vz_final=0.5, r_abort_blind=0.045,
-                 h_align=0.14, r_commit=0.02, t_settle=0.10, t_align_max=1.2, imm_q_scale=1.0):
+                 h_align=0.14, r_commit=0.02, t_settle=0.10, t_align_max=1.2, imm_q_scale=1.0, trail=0.0, trail_h=0.6):
         self.free_time, self.bounds, self.rng = free_time, np.asarray(bounds, float), rng
         self.cruise_h, self.cruise_speed = cruise_h, cruise_speed
         self.scan_h = scan_h                  # odometry z of the scan height (2.3 m above the floor)
@@ -55,6 +55,9 @@ class LandingMission:
         self.align_go, self.align_commit, self.align_abort = align_go, align_commit, align_abort
         self.lost_timeout, self.reacquire_time = lost_timeout, reacquire_time
         self.kf = IMMTracker(q_scale=imm_q_scale)
+        # trail: while descending in TRACK, aim this far BEHIND the pad centre (opposite to where
+        # the forward-pitched camera looks) so the marker stays in the image; 0 = old behaviour
+        self.trail, self.trail_h = trail, trail_h
         self.state = "TAKEOFF"
         self.t_state = 0.0
         self.t_last_meas = -1e9
@@ -226,6 +229,14 @@ class LandingMission:
 
         # ---- TRACK / BLIND ----
         target, v_t = self.kf.predict(t + self.lead)
+        if self.trail > 0 and s == "TRACK":
+            h_tr = drone_pos[2] - target[2]
+            if self.h_vis + 0.03 < h_tr < self.trail_h:      # below that: centre, v5 alignment as before
+                b = self.trail * float(np.clip((self.trail_h - h_tr) / 0.2, 0.0, 1.0))
+                target = np.array(target, float)
+                sp = float(np.linalg.norm(v_t[:2]))
+                u = np.asarray(v_t[:2], float) / sp if sp > 0.1 else np.array([np.cos(drone_yaw), np.sin(drone_yaw)])
+                target[:2] -= b * u                          # behind along the GO2 walking direction
         e = target[:2] - drone_pos[:2]
         dist = np.linalg.norm(e)
         dt_c = dt if self.t_prev is None else t - self.t_prev
@@ -240,6 +251,10 @@ class LandingMission:
         # Face the robot while far, so the forward-pitched camera keeps it in view.
         if dist > 0.3:
             self.yaw_rate = float(np.clip(1.5 * wrap(np.arctan2(e[1], e[0]) - drone_yaw), -1.0, 1.0))
+        if self.trail > 0 and s == "TRACK" and dist <= 0.3 and np.linalg.norm(v_t[:2]) > 0.1:
+            # trail mode: turn the drone (and its camera) along the GO2 walking direction, so that
+            # "behind" lies along the long back of the robot and the Flow-deck range beam stays on it
+            self.yaw_rate = float(np.clip(1.5 * wrap(np.arctan2(v_t[1], v_t[0]) - drone_yaw), -1.0, 1.0))
 
         if s == "TRACK":
             lost = t - self.t_last_meas

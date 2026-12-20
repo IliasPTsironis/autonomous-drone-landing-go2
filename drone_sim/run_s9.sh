@@ -5,7 +5,7 @@
 # Usage:  bash run_s9.sh [workers]        (default 8)
 set -u
 W=${1:-8}
-BASE=(--dynamics cf --camera realistic --go2-recording "recs/fastf_n10_e*.npz" --estimators surface --detector detector_v3.pt
+BASE=(--dynamics cf --camera realistic --go2-recording "recs/robust_n10_e*.npz" --estimators surface --detector detector_v3.pt
       --n 100 --first-seed 4000 --workers "$W")
 run() {  # name, extra args...
   local name=$1; shift

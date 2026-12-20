@@ -1,0 +1,6 @@
+q x0.15  h=0.2s  NEES   2.19 (ideal 2)  err rms   2.7 cm  p95   5.1  predicted sigma   2.7 cm  inside 2-sigma   93 % (ideal 95)
+q x0.15  h=0.4s  NEES   2.04 (ideal 2)  err rms   4.7 cm  p95   9.0  predicted sigma   4.9 cm  inside 2-sigma   93 % (ideal 95)
+q x0.15  h=0.6s  NEES   2.03 (ideal 2)  err rms   7.1 cm  p95  13.7  predicted sigma   7.6 cm  inside 2-sigma   93 % (ideal 95)
+q x1.0   h=0.2s  NEES   1.37 (ideal 2)  err rms   2.8 cm  p95   5.1  predicted sigma   3.4 cm  inside 2-sigma   98 % (ideal 95)
+q x1.0   h=0.4s  NEES   1.08 (ideal 2)  err rms   4.9 cm  p95   9.1  predicted sigma   6.8 cm  inside 2-sigma   99 % (ideal 95)
+q x1.0   h=0.6s  NEES   0.98 (ideal 2)  err rms   7.3 cm  p95  13.8  predicted sigma  10.7 cm  inside 2-sigma   99 % (ideal 95)

@@ -111,17 +111,21 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     # Heights in the odometry frame are measured from the take-off pad.
     mission = LandingMission(free_time=free_time, bounds=[-lim - start, lim - start], rng=rng,
                              cruise_h=args.cruise_h, scan_h=args.scan_h - pad0[2],
-                             guidance=args.guidance, imm_q_scale=args.imm_q_scale)
+                             guidance=args.guidance, imm_q_scale=args.imm_q_scale, trail=args.trail, lost_timeout=args.lost_timeout)
 
     vid_r, writer, free = None, None, None
     if video:
         import imageio
-        vid_r = mujoco.Renderer(model, 540, 960)
+        vid_r = mujoco.Renderer(model, 720, 1280)
         writer = imageio.get_writer(video, fps=25, quality=7, macro_block_size=8)
         free = mujoco.MjvCamera()
         free.type = mujoco.mjtCamera.mjCAMERA_FREE
         free.distance, free.elevation, free.azimuth = 5.0, -35, 90
         free.lookat[:] = [0, 0, 0.4]
+        import os as _os
+        from video_overlay import Overlay, conditions
+        ov = Overlay(conditions(args))
+        VF = float(_os.environ.get("VIDEO_FREE_SPEED", "1"))
 
     pending = []
     pending_c = []          # detector hits waiting for the latency
@@ -352,25 +356,22 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             log["state"].append(mission.state if not landed else "LANDED")
 
         if writer is not None and t >= t_vid:
-            t_vid += 1 / 25
+            t_vid += (VF if (not landed and mission.state == "FREE") else 1) / 25
             mid = 0.5 * (pad_p + drone.pos)
             free.lookat[:] = free.lookat + 0.08 * (mid - free.lookat)
             free.azimuth += 0.15
             vid_r.update_scene(io.d, camera=free)
+            for f in (mujoco.mjtRndFlag.mjRND_SHADOW, mujoco.mjtRndFlag.mjRND_REFLECTION):  # video: no shadow acne on the terrain
+                vid_r.scene.flags[f] = 0
             frame = vid_r.render().copy()
+            inset = None
             if last_img is not None:
                 inset = cv2.cvtColor(last_img, cv2.COLOR_GRAY2RGB)
                 if last_corners is not None:
                     cv2.polylines(inset, [last_corners.reshape(4, 2).astype(np.int32)], True, (0, 255, 0), 2)
-                frame[10:10 + CAM_H, 960 - CAM_W - 10:950] = inset
             st = "LANDED" if landed else mission.state
-            txt = [f"t = {t:5.1f} s   state: {st}   estimator: {args.estimator}",
-                   f"GO2 speed {np.linalg.norm(go2.v_world):.2f} m/s   back tilt {tilt:4.1f} deg",
-                   f"drone z true {drone.pos[2]:.2f} m   estimated {est_pos[2]:.2f} m"]
-            box = frame[0:20 + 26 * len(txt), 0:560]
-            box[:] = (0.4 * box).astype(np.uint8)
-            for i, s in enumerate(txt):
-                cv2.putText(frame, s, (12, 28 + 26 * i), cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 1, cv2.LINE_AA)
+            ov.draw(frame, t, st, drone.pos, drone.R(), float(np.linalg.norm(go2.v_world)), float(tilt), pad_p,
+                    res.get("offset_cm") if landed else None, inset, VF if st == "FREE" else 1)
             writer.append_data(frame)
 
         t += DT
@@ -476,6 +477,8 @@ def make_parser():
                     help="kin: old kinematic drone; cf: MuJoCo physics + real Crazyflie firmware (drone_dyn)")
     ap.add_argument("--wind", type=float, default=0.3, help="cf: std of the gusts (m/s)")
     ap.add_argument("--trace", default=None, help="debug: save the final-approach trace (.npy)")
+    ap.add_argument("--lost-timeout", type=float, default=0.8, help="TRACK: marker lost this long (s) -> REACQUIRE (climb and search)")
+    ap.add_argument("--trail", type=float, default=0.0, help="TRACK: aim this far (m) behind the pad centre while descending, so the marker stays in view; 0 = off")
     ap.add_argument("--imm-q-scale", type=float, default=1.0,
                     help="step 7: factor on the IMM process noise (T1: 0.1-0.2 = consistent covariance)")
     ap.add_argument("--guidance", choices=["v4", "v5"], default="v5",
