@@ -90,5 +90,198 @@ class SurfaceAwareEstimator(NaiveEstimator):
         self.v[2] += self.beta / dt * r
 
 
+class WindowSurfaceEstimator(NaiveEstimator):
+    """"surface2" (22/12/2026). Same idea as SurfaceAwareEstimator (ToF = z - surf), but the decision
+    "did the SURFACE change or did the DRONE move?" is taken on a window of samples, not on one.
+
+    Causes of height error found in SurfaceAwareEstimator:
+    1) Take-off: on the robot's back the ToF is blind (< 3 cm) and the IMU was integrated freely, so a
+       robot that moves before lift-off gave a false climb (up to ~70 cm). Here the drone is "sitting"
+       (velocity 0, height = ToF) until it is more than 8 cm above the back.
+    2) Small steps: one sample against 5 sigma needs 10 cm at 1 m and 16 cm at 2.3 m, so the 5-10 cm
+       steps of the terrain leaked into z. Here the last W samples (0.5 s) of the ToF are compared with
+       the IMU prediction by a generalised likelihood-ratio test (Willsky & Jones): a step of a few cm is
+       found because it is seen by many samples. Its size is refined when the window is centred on it.
+    A Kalman filter [z, vz, accelerometer bias] lives at the old end of the window, where the surface is
+    already decided; the present state is that filter + all the ToF of the window + the IMU.
+    Over the robot, below h_follow, the height must follow the moving back, so there the old fast update
+    is used unchanged (the landing guidance was tuned on it)."""
+    surface_aware = True
+
+    def __init__(self, start, W=80, score=4.5, d_min=0.02, tof_std=0.004, tof_rel=0.01, acc_sd=0.5,
+                 bias_sd=0.05, v_infl=0.15, h_follow=0.8, lift_n=3, h_lift=0.08, chi_max=2.5,
+                 jump_min=0.04, jump_sigma=5.0, confirm=2, **kw):
+        super().__init__(start, **kw)
+        self.W, self.score, self.d_min = W, score, d_min
+        self.tof_std, self.tof_rel, self.acc_sd, self.bias_sd = tof_std, tof_rel, acc_sd, bias_sd
+        self.v_infl, self.h_follow, self.chi_max = v_infl, h_follow, chi_max
+        self.jump_min, self.jump_sigma, self.confirm = jump_min, jump_sigma, confirm
+        self._pending, self.n_reinit = 0, 0
+        self.sitting, self.lift_n, self.h_lift, self._valid = True, lift_n, h_lift, 0
+        self.follow = False
+        self.bias, self.var_b = 0.0, bias_sd ** 2
+        self._restart(0.3)
+
+    # ------------------------------------------------------------------ window helpers
+    def _restart(self, sd_v, sd_z=0.01):
+        self.x = np.array([self.p[2], self.v[2], self.bias])
+        self.P = np.diag([sd_z ** 2, sd_v ** 2, self.var_b])
+        self.h, self.sf, self.a = [], [], []       # ToF height (nan = invalid), surface, vertical acceleration
+        self.steps = []                            # window indices where a surface step starts
+        self.age = 0
+
+    def _window(self, dt):
+        """ToF - prediction for every sample, regressors of the filter error, weights."""
+        h, a = np.array(self.h), np.array(self.a) - self.x[2]
+        v = self.x[1] + np.cumsum(a) * dt
+        z = self.x[0] + np.cumsum(v) * dt
+        ok = h == h
+        w = np.where(ok, 1.0 / (self.tof_std + self.tof_rel * np.where(ok, h, 1.0)) ** 2, 0.0)
+        D = np.where(ok, h + np.array(self.sf) - z, 0.0)
+        tau = dt * np.arange(1, len(h) + 1)
+        H = np.stack([np.ones(len(h)), tau, -0.5 * tau ** 2], 1)
+        return D, w, H, z, v, tau
+
+    def _shift(self, k, delta):
+        for i in range(k, len(self.sf)):
+            self.sf[i] -= delta
+        self.surf -= delta
+
+    def _find_step(self, D, w, H):
+        """GLR test: (index, size, chi2 per sample after the step) of the most likely step, or None."""
+        P = self.P + np.diag([0.0, self.v_infl ** 2, 0.0])
+        Hw = H * w[:, None]
+        Mi = np.linalg.inv(np.linalg.inv(P) + H.T @ Hw)
+        y = w * D - Hw @ (Mi @ (Hw.T @ D))
+        num = np.cumsum(y[::-1])[::-1]
+        g = np.cumsum(Hw[::-1], 0)[::-1]
+        den = np.cumsum(w[::-1])[::-1] - np.einsum("ij,jk,ik->i", g, Mi, g)
+        cnt = np.cumsum((w > 0)[::-1])[::-1]
+        good = (cnt >= 2) & (den > 1e-9)
+        good[0] = False
+        sc = np.where(good, np.abs(num) / np.sqrt(np.maximum(den, 1e-9)), 0.0)
+        k = int(np.argmax(sc))
+        if sc[k] < self.score or abs(num[k] / den[k]) < self.d_min:
+            return None
+        chi = (float(D @ y) - sc[k] ** 2) / max(1, int((w > 0).sum()) - 1)
+        return k, float(num[k] / den[k]), chi
+
+    def _refine(self, dt):
+        """Joint least squares of all steps in the window (filter error as a prior)."""
+        D, w, H, *_ = self._window(dt)
+        A = np.hstack([H] + [(np.arange(len(D)) >= q).astype(float)[:, None] for q in self.steps])
+        N = A.T @ (A * w[:, None])
+        N[:3, :3] += np.linalg.inv(self.P + np.diag([0.0, self.v_infl ** 2, 0.0]))
+        N[3:, 3:] += np.eye(len(self.steps)) / 0.05 ** 2
+        c = np.linalg.solve(N, A.T @ (w * D))
+        for q, dl in zip(list(self.steps), c[3:]):
+            self._shift(q, float(dl))
+
+    def _pop(self, dt):
+        """Oldest sample leaves the window: IMU step, then Kalman update with its ToF."""
+        h, sf, a = self.h.pop(0), self.sf.pop(0), self.a.pop(0)
+        v = self.x[1] + (a - self.x[2]) * dt
+        self.x = np.array([self.x[0] + v * dt, v, self.x[2]])
+        F = np.array([[1, dt, -dt * dt], [0, 1, -dt], [0, 0, 1.0]])
+        self.P = F @ self.P @ F.T + np.diag([0.0, (self.acc_sd * dt) ** 2, 1e-4 ** 2])
+        if h == h:
+            K = self.P[:, 0] / (self.P[0, 0] + (self.tof_std + self.tof_rel * h) ** 2)
+            self.x = self.x + K * (h + sf - self.x[0])
+            self.P = self.P - np.outer(K, self.P[0])
+            self.P = 0.5 * (self.P + self.P.T)
+        self.steps = [k - 1 for k in self.steps if k > 1]
+
+    def _z_window(self, h, acc_z, dt):
+        self.h.append(np.nan if h is None else h); self.sf.append(self.surf); self.a.append(acc_z)
+        self.age += 1
+        for _ in range(3):
+            if np.isfinite(self.h).sum() < 7:
+                break
+            D, w, H, *_ = self._window(dt)
+            f = self._find_step(D, w, H)
+            if f is None:
+                break
+            k, delta, chi = f
+            if chi > self.chi_max and abs(delta) < 0.15:
+                # one step does not explain the window: the filter itself is off -> trust the ToF
+                self.P = self.P + np.diag([0.02 ** 2, 0.3 ** 2, 0.0])
+                self.n_reinit += 1
+                break
+            self._shift(k, delta)
+            if not any(abs(k - q) <= 3 for q in self.steps):
+                self.steps = sorted(self.steps + [k])
+                self.jumps += 1
+        if self.W // 2 in self.steps:
+            self._refine(dt)
+        W = min(self.W, 6 + self.age // 2)           # short window right after a (re)start
+        while len(self.h) > W:
+            self._pop(dt)
+        D, w, H, z, v, tau = self._window(dt)
+        dx = np.linalg.solve(np.linalg.inv(self.P) + H.T @ (H * w[:, None]), H.T @ (w * D))
+        self.p[2] = z[-1] + H[-1] @ dx
+        self.v[2] = v[-1] + dx[1] - tau[-1] * dx[2]
+        self.bias, self.var_b = float(np.clip(self.x[2], -0.3, 0.3)), float(self.P[2, 2])
+
+    def _z_follow(self, h, acc_z, dt):
+        """Low over the robot: the update of SurfaceAwareEstimator, unchanged."""
+        self.v[2] += acc_z * dt
+        self.p[2] += self.v[2] * dt
+        if h is None:
+            return
+        r = (h + self.surf) - self.p[2]
+        if abs(r) > max(self.jump_min, self.jump_sigma * (self.tof_sigma + 0.01 * h)):
+            self._pending += 1
+            if self._pending >= self.confirm:
+                self.surf -= r
+                self.jumps += 1
+                self._pending = 0
+            return
+        self._pending = 0
+        self.p[2] += self.alpha * r
+        self.v[2] += self.beta / dt * r
+
+    def shift_z(self, d):
+        """Move the height origin by d (an absolute reference was seen); nothing relative changes."""
+        self.p[2] += d
+        self.surf += d
+        self.x[0] += d
+        self.sf = [s + d for s in self.sf]
+
+    def step(self, acc, meas, R, dt):
+        h = None if meas["tof"] is None else meas["tof"] * R[2, 2]
+        if self.sitting:                              # still on the robot (or bouncing on it): no free integration
+            self._valid = self._valid + 1 if (h is not None and h > self.h_lift) else 0
+            if h is not None:
+                if abs(h + self.surf - self.p[2]) > 0.15:       # the beam slid off the edge of the back
+                    self.surf = self.p[2] - h
+                    self.jumps += 1
+                self.p[2] = h + self.surf
+            if self._valid < self.lift_n:
+                self.v[:] = 0.0
+                return self.p.copy(), self.v.copy()
+            self.sitting = False
+            self._restart(0.3)
+        self.v[:2] += acc[:2] * dt
+        self.p[:2] += self.v[:2] * dt
+        lim = self.h_follow + (0.05 if self.follow else 0.0)
+        follow = self.over_robot and self.height_above_surface() < lim
+        if follow:
+            self._z_follow(h, acc[2] - self.bias, dt)
+        else:
+            if self.follow:
+                self._restart(0.10, 0.02)
+            self._z_window(h, acc[2], dt)
+        self.follow = follow
+        if meas["flow_px"] is not None:
+            hs = max(self.height_above_surface(), 0.05)
+            v_xy = R[:2, :2] @ (meas["flow_px"] * FOV / NPIX / dt * hs)
+            self.v_rel += self.k_v * (v_xy - self.v_rel)
+            if self.over_robot:
+                v_xy = v_xy + self.v_robot
+            self.v[:2] += self.k_v * (v_xy - self.v[:2])
+        return self.p.copy(), self.v.copy()
+
+
 def make_estimator(kind, start):
-    return {"surface": SurfaceAwareEstimator, "naive": NaiveEstimator}[kind](start)
+    return {"surface": SurfaceAwareEstimator, "surface2": WindowSurfaceEstimator,
+            "naive": NaiveEstimator}[kind](start)

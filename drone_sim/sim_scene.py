@@ -78,9 +78,10 @@ def make_pad_texture(path, px_per_m=4000):
     return path
 
 
-def build_model(menagerie_dir, arena=8.0, stairs=True, cam_tilt_deg=None, boxes=None):
+def build_model(menagerie_dir, arena=8.0, stairs=True, cam_tilt_deg=None, boxes=None, decorate=None):
     """boxes: terrain from a GO2 recording (record_go2.py) instead of the
-    single pyramid, rows (centre x, centre y, half x, half y, top z)."""
+    single pyramid, rows (centre x, centre y, half x, half y, top z).
+    decorate: optional function(spec) that adds lab floor / lights / furniture (lab_scene.py)."""
     global CAM_TILT_DEG
     if boxes is not None:
         STAIRS[:] = [tuple(map(float, b)) for b in boxes]
@@ -122,6 +123,8 @@ def build_model(menagerie_dir, arena=8.0, stairs=True, cam_tilt_deg=None, boxes=
     frame = go2.worldbody.add_frame()
     frame.attach_body(cfb, "cf_", "")
 
+    if decorate is not None:
+        decorate(go2)
     go2.visual.global_.offwidth = 1280
     go2.visual.global_.offheight = 720
     return go2.compile()

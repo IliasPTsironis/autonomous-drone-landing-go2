@@ -61,10 +61,12 @@ def targets(lab):
     return obj, reg
 
 
-def augment(x, lab, rng):
+def augment(x, lab, rng, lab_mode=False):
     """Brightness / contrast / noise, and horizontal flip (label flipped too)."""
     x = x.astype(np.float32) / 255.0
     n = len(x)
+    if lab_mode:                                   # exposure range of a real room: gamma and gain
+        x = np.clip(x ** np.exp(rng.uniform(-0.6, 0.6, (n, 1, 1))) * np.exp(rng.uniform(-1.0, 0.4, (n, 1, 1))), 0, 1)
     a = rng.uniform(0.6, 1.4, (n, 1, 1)); b = rng.uniform(-0.15, 0.15, (n, 1, 1))
     x = np.clip(a * (x - 0.5) + 0.5 + b + rng.normal(0, 0.02, x.shape), 0, 1)
     lab = lab.copy()
@@ -149,6 +151,8 @@ def main():
     ap.add_argument("--width", type=float, default=1.0)
     ap.add_argument("--out", default="detector")
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--init", default=None, help="start from these weights (.pt)")
+    ap.add_argument("--lab", action="store_true", help="wider exposure augmentation (lab images)")
     args = ap.parse_args()
     torch.manual_seed(args.seed)
     rng = np.random.default_rng(args.seed)
@@ -157,6 +161,8 @@ def main():
     va = np.load(args.val)
     xva, lva = va["images"], va["labels"]
     net = GO2Net(args.width)
+    if args.init:
+        net.load_state_dict(torch.load(args.init, map_location="cpu")["state"])
     print(f"parameters: {sum(p.numel() for p in net.parameters())}  train {len(xtr)}  val {len(xva)}")
     opt = torch.optim.AdamW(net.parameters(), lr=args.lr, weight_decay=1e-4)
     steps = args.epochs * int(np.ceil(len(xtr) / args.bs))
@@ -167,7 +173,7 @@ def main():
         tot = 0.0
         for i in range(0, len(xtr), args.bs):
             idx = perm[i:i + args.bs]
-            x, lab = augment(xtr[idx], ltr[idx], rng)
+            x, lab = augment(xtr[idx], ltr[idx], rng, args.lab)
             obj, reg = targets(lab)
             out = net(torch.from_numpy(np.ascontiguousarray(x[:, None])))
             loss = loss_fn(out, torch.from_numpy(obj), torch.from_numpy(reg))

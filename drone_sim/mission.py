@@ -41,7 +41,8 @@ class LandingMission:
                  align_abort=0.15, lost_timeout=0.8, reacquire_time=3.0,
                  guidance="v4", fresh_s=0.3, k_sigma=2.0, r_descend=0.06, r_confirm=0.045,
                  vz_td=0.3, goaround_s=0.6, h_vis=0.18, vz_final=0.5, r_abort_blind=0.045,
-                 h_align=0.14, r_commit=0.02, t_settle=0.10, t_align_max=1.2, imm_q_scale=1.0, trail=0.0, trail_h=0.6):
+                 h_align=0.14, r_commit=0.02, t_settle=0.10, t_align_max=1.2, imm_q_scale=1.0, trail=0.0, trail_h=0.6, pos_lead=None,
+                 ghost_guard=False, ghost_wait=4.0, ghost_r=0.9, ghost_forget=20.0):
         self.free_time, self.bounds, self.rng = free_time, np.asarray(bounds, float), rng
         self.cruise_h, self.cruise_speed = cruise_h, cruise_speed
         self.scan_h = scan_h                  # odometry z of the scan height (2.3 m above the floor)
@@ -50,6 +51,10 @@ class LandingMission:
         self.free_wp, self.t_free_wp = None, -1e9
         self.n_scans = 0
         self.kp, self.ki, self.lead, self.h_blind = kp, ki, lead, h_blind
+        # pos_lead (22/12): how far ahead the POSITION target is predicted. With the velocity feed-forward
+        # and the integral term, a lead leaves the drone v*lead ahead of the pad for good (0.05 s x 0.3 m/s
+        # = 1.5 cm, measured +1.5 cm forward in 99 touchdowns). None = same as lead (old behaviour).
+        self.pos_lead = lead if pos_lead is None else pos_lead
         self.h_commit_lost, self.err_commit_lost = h_commit_lost, err_commit_lost
         self.n_commit_lost = 0
         self.align_go, self.align_commit, self.align_abort = align_go, align_commit, align_abort
@@ -67,6 +72,11 @@ class LandingMission:
         self.t_prev = None
         self.v_ff = np.zeros(2)
         self.n_lost = 0
+        # ghost guard (22/12): the detector can fire on floor patterns / furniture. Ignore targets outside the
+        # flying area, and give up a target when the drone stands next to it and still reads no ArUco.
+        self.ghost_guard, self.ghost_wait, self.ghost_r, self.ghost_forget = ghost_guard, ghost_wait, ghost_r, ghost_forget
+        self.ghosts, self.t_near, self.n_ghosts = [], None, 0
+        self.T_frame = 0.0            # measured camera frame period (s); 0 = fixed windows (old behaviour)
         self.t_first_seen = None
         self.t_search_start = None
         self.scan_turned = 0.0
@@ -139,12 +149,17 @@ class LandingMission:
         if self.state not in ("TAKEOFF", "FREE"):
             for tc, xy in coarse:
                 xy = np.asarray(xy, float)
+                if self.ghost_guard:
+                    self.ghosts = [(g, tg) for g, tg in self.ghosts if t - tg < self.ghost_forget]
+                    if np.any(xy < self.bounds[0] - 0.4) or np.any(xy > self.bounds[1] + 0.4) \
+                            or any(np.linalg.norm(xy - g) < self.ghost_r for g, _ in self.ghosts):
+                        continue
                 if self.coarse is None or t - self.t_coarse > 2.0:
                     self.coarse = xy.copy()
                 else:
                     self.coarse += 0.3 * (xy - self.coarse)
                 self.t_coarse = tc
-                self.coarse_hits = [x for x in self.coarse_hits if tc - x < 0.6] + [tc]
+                self.coarse_hits = [x for x in self.coarse_hits if tc - x < max(0.6, 2.5 * self.T_frame)] + [tc]
                 self.n_coarse += 1
                 if self.t_first_coarse is None:
                     self.t_first_coarse = t
@@ -153,7 +168,7 @@ class LandingMission:
                 continue                            # not looking for the robot yet
             self.kf.update(tc, p, sig)
             self.t_last_meas = tc
-            self.recent = [x for x in self.recent if tc - x < 0.4] + [tc]
+            self.recent = [x for x in self.recent if tc - x < max(0.4, 2.5 * self.T_frame)] + [tc]
             if self.t_first_seen is None:
                 self.t_first_seen = t
 
@@ -174,11 +189,11 @@ class LandingMission:
             return self._goto(drone_pos, self.free_wp, self.cruise_h, self.cruise_speed), 0.0
 
         if s in ("SCAN", "REACQUIRE", "APPROACH") and len(self.recent) >= 2 \
-                and t - self.t_last_meas < 0.3:
+                and t - self.t_last_meas < max(0.3, 2.2 * self.T_frame):
             self._set("TRACK", t)
             self.i_err[:] = 0.0
             s = "TRACK"
-        if s in ("SCAN", "REACQUIRE") and len(self.coarse_hits) >= 2 and t - self.t_coarse < 0.3:
+        if s in ("SCAN", "REACQUIRE") and len(self.coarse_hits) >= 2 and t - self.t_coarse < max(0.3, 2.2 * self.T_frame):
             self._set("APPROACH", t)
             s = "APPROACH"
 
@@ -188,6 +203,17 @@ class LandingMission:
                 return np.zeros(3), 0.0
             e = self.coarse - drone_pos[:2]
             n = np.linalg.norm(e)
+            if self.ghost_guard:
+                if n > 1.0 or t - self.t_last_meas < 1.0:
+                    self.t_near = None
+                elif self.t_near is None:
+                    self.t_near = t
+                elif t - self.t_near > self.ghost_wait:           # next to it, no ArUco: not the robot
+                    self.ghosts.append((self.coarse.copy(), t))
+                    self.n_ghosts += 1
+                    self.t_near, self.coarse, self.coarse_hits = None, None, []
+                    self._start_scan(t)
+                    return np.zeros(3), 0.0
             self.yaw_rate = float(np.clip(1.5 * wrap(np.arctan2(e[1], e[0]) - drone_yaw), -1.0, 1.0))
             # Stop ~0.6 m short: from there the forward-pitched camera reads the ArUco.
             # Descend with the distance: from the scan height far away to
@@ -229,6 +255,8 @@ class LandingMission:
 
         # ---- TRACK / BLIND ----
         target, v_t = self.kf.predict(t + self.lead)
+        if self.pos_lead != self.lead:
+            target, _ = self.kf.predict(t + self.pos_lead)
         if self.trail > 0 and s == "TRACK":
             h_tr = drone_pos[2] - target[2]
             if self.h_vis + 0.03 < h_tr < self.trail_h:      # below that: centre, v5 alignment as before

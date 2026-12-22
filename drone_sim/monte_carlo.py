@@ -41,11 +41,11 @@ def _job(a):
             _REC[f] = run_sim.load_recording(f)
         rec = _REC[f]
     if _DET is None and args.detector:
-        _DET = run_sim.Detector(args.detector)
+        _DET = run_sim.Detector(args.detector, args.det_thr)
     if args.terrain == "pyramid" and args.go2_mode == "nature":
         args.go2_mode = "route"
     _MODEL = run_sim.build_model(args.menagerie, arena=args.arena, cam_tilt_deg=args.cam_tilt,
-                                 boxes=run_sim.terrain_boxes(args, seed, rec))
+                                 boxes=run_sim.terrain_boxes(args, seed, rec), decorate=run_sim.lab_look(args, seed))
     args = argparse.Namespace(**{**vars(args), "estimator": kind})
     res, _ = run_sim.run_episode(_MODEL, args, seed, detector=_DET, rec=rec)
     if files:

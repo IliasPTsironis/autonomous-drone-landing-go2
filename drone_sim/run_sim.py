@@ -67,6 +67,7 @@ class Detector:
         if d is None:
             return None
         u, v = d[1] * CAM_W, d[2] * CAM_H
+        self.last_px = (u, v)
         ray = np.array([(u - self.K[0, 2]) / self.K[0, 0], (v - self.K[1, 2]) / self.K[1, 1], 1.0])
         return ray / np.linalg.norm(ray) * d[3], d[0]          # OpenCV camera frame, score
 
@@ -76,6 +77,11 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     io = SceneIO(model)
     cam_r = mujoco.Renderer(model, CAM_H, CAM_W)
     det = PadDetector()
+    lab_light = getattr(args, "lab_light", "normal")
+    if lab_light != "normal":
+        import lab_scene
+        lab_rng = np.random.default_rng(seed + 991)
+        lab_scene.set_light(model, lab_light, lab_rng)
     if rec is not None:
         go2 = ReplayGO2(rec, rng)          # the trained policy, recorded with real physics
     else:
@@ -111,7 +117,8 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     # Heights in the odometry frame are measured from the take-off pad.
     mission = LandingMission(free_time=free_time, bounds=[-lim - start, lim - start], rng=rng,
                              cruise_h=args.cruise_h, scan_h=args.scan_h - pad0[2],
-                             guidance=args.guidance, imm_q_scale=args.imm_q_scale, trail=args.trail, lost_timeout=args.lost_timeout)
+                             guidance=args.guidance, imm_q_scale=args.imm_q_scale, trail=args.trail, lost_timeout=args.lost_timeout,
+                             pos_lead=args.pos_lead, ghost_guard=args.ghost_guard)
 
     vid_r, writer, free = None, None, None
     if video:
@@ -126,6 +133,11 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
         from video_overlay import Overlay, conditions
         ov = Overlay(conditions(args))
         VF = float(_os.environ.get("VIDEO_FREE_SPEED", "1"))
+        dg = None
+        if args.video_diag:
+            from video_diag import Diag
+            dg = Diag(args.video_diag)
+        last_hit = None
 
     pending = []
     pending_c = []          # detector hits waiting for the latency
@@ -137,6 +149,7 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
         pipe = StreamPipeline(StreamParams(transfer_s=args.cam_transfer), cam_rng)
         degr = ImageDegrader(CameraParams(fovy_deg=CAM_FOVY, exposure_s=args.cam_exposure), cam_rng)
     last_yaw_rate = 0.0
+    t_prev_frame, T_ema = None, None
     log = {k: [] for k in ("t", "robot", "kf", "drone", "est", "state", "pred_err", "z_err")}
     res = {"seed": int(seed), "estimator": args.estimator, "result": "timeout", "dynamics": args.dynamics}
     if cf_mode:
@@ -180,6 +193,10 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
         dropped = False
         if cam_due and realistic_cam:
             _, t_arr, dropped = pipe._pending
+            if t_prev_frame is not None and not args.fixed_windows:       # frame period, for the TRACK windows
+                T_ema = (t - t_prev_frame) if T_ema is None else T_ema + 0.1 * (t - t_prev_frame - T_ema)
+                mission.T_frame = T_ema
+            t_prev_frame = t
             res["frames"] = res.get("frames", 0) + 1
             res["frames_dropped"] = res.get("frames_dropped", 0) + int(dropped)
         if cam_due and not landed and not dropped:
@@ -189,11 +206,15 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             cam_r.update_scene(io.d, camera="cf_aideck")
             for f in (mujoco.mjtRndFlag.mjRND_SHADOW, mujoco.mjtRndFlag.mjRND_REFLECTION, mujoco.mjtRndFlag.mjRND_SKYBOX):
                 cam_r.scene.flags[f] = 0
+            if lab_light == "side":
+                cam_r.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = 1
             if realistic_cam:
                 w_b = drone.plant.phys.state()["omega"] if cf_mode else np.array([0.0, 0.0, last_yaw_rate])
                 _, cam_Rw = io.cam_pose()
                 w_cv = np.diag([1.0, -1.0, -1.0]) @ (cam_Rw.T @ (drone.R() @ w_b))   # MuJoCo -> OpenCV camera frame
                 gray = degr(cam_r.render(), w_cv)
+                if lab_light != "normal":
+                    gray = lab_scene.camera_light_noise(gray, lab_light, lab_rng)
             else:
                 gray = degrade(cam_r.render(), rng)
             corners, p_cv, R_cv, which = det.detect(gray)
@@ -213,6 +234,8 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                     pending_c.append((t_arr, t, p_odom[:2]))
                     res["detector_hits"] = res.get("detector_hits", 0) + 1
                     true_xy = io.pad_pose()[0][:2] - drone.pos[:2] + est_pos[:2]
+                    if writer is not None:
+                        last_hit = (t, *detector.last_px, float(np.linalg.norm(p_odom[:2] - true_xy)) < 0.8)
                     res.setdefault("det_err_m", []).append(round(float(np.linalg.norm(p_odom[:2] - true_xy)), 2))
 
         # 4) decision + control
@@ -223,6 +246,16 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             arrived_c = [(tc, p) for (ta, tc, p) in pending_c if ta <= t]
             pending_c = [x for x in pending_c if x[0] > t]
             v_cmd, yaw_rate = mission.step(t, est_pos, drone.yaw, arrived, DT, arrived_c)
+            if arrived and mission.state == "TRACK" and mission.kf.ready and hasattr(est, "shift_z") \
+                    and abs(mission.kf.z) > args.relief:
+                # height reference: the pad was at z = 0 at take-off and the terrain relief is limited,
+                # so a pad "seen" beyond +-relief means our own height has drifted: move the origin.
+                dz = float(np.clip(mission.kf.z, -args.relief, args.relief)) - mission.kf.z
+                est.shift_z(dz)
+                mission.kf.z += dz
+                est_pos = est.p.copy()
+                pending = [(a, b, (p[0], p[1], p[2] + dz, p[3]), s) for (a, b, p, s) in pending]
+                res["z_refs"] = res.get("z_refs", 0) + 1
             last_yaw_rate = yaw_rate
             if mission.state == "SCAN" and prev_state == "FREE":
                 res["robot_dist_at_scan"] = round(float(np.linalg.norm(pad_p[:2] - drone.pos[:2])), 2)
@@ -276,6 +309,8 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                     err_true_cm=round(100 * float(np.linalg.norm(e_true)), 1),
                     bel_minus_true_cm=round(100 * float(np.linalg.norm(e_bel - e_true)), 1)))
             last_diag = (e_bel, e_true, h_true, t - mission.t_last_meas)
+            if mission.state == "BLIND" and prev_state != "BLIND":
+                res["blind_xy_pad"] = [round(100 * float(v), 1) for q in (e_bel, e_true) for v in -(pad_R[:2, :2].T @ q)]
             if args.trace:
                 v_rel_true = (drone.vel[:2] - np.asarray(go2.v_world)[:2])
                 trace.append([t, h_true, *e_bel, *e_true, *est.v_rel, *v_rel_true,
@@ -306,6 +341,7 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                     # diagnostics: where the guidance thought it was when the feet touched
                     pr_td, _ = mission.kf.predict(t) if mission.kf.ready else (np.full(3, np.nan), None)
                     if last_diag is not None:
+                        res["td_xy_pad_bel_true"] = [round(100 * float(v), 1) for q in last_diag[:2] for v in -(pad_R[:2, :2].T @ q)]
                         res["td_bel_minus_true_cm"] = round(100 * float(np.linalg.norm(last_diag[0] - last_diag[1])), 1)
                     res.update(td_state=mission.state, td_since_meas_s=round(t - mission.t_last_meas, 2),
                                td_err_believed_cm=round(100 * float(np.linalg.norm(pr_td[:2] - est_pos[:2])), 1),
@@ -356,10 +392,14 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             log["state"].append(mission.state if not landed else "LANDED")
 
         if writer is not None and t >= t_vid:
-            t_vid += (VF if (not landed and mission.state == "FREE") else 1) / 25
+            t_vid += (VF if (not landed and mission.state == "FREE") else 1) / 25 if dg is None else \
+                (1 if landed else dg.speed(mission.state)) / 25
             mid = 0.5 * (pad_p + drone.pos)
             free.lookat[:] = free.lookat + 0.08 * (mid - free.lookat)
             free.azimuth += 0.15
+            if dg is not None:                       # closer when the drone is near the robot
+                want = float(np.clip(1.6 + 1.1 * np.linalg.norm(drone.pos - pad_p), 1.9, 5.0))
+                free.distance += 0.05 * (want - free.distance)
             vid_r.update_scene(io.d, camera=free)
             for f in (mujoco.mjtRndFlag.mjRND_SHADOW, mujoco.mjtRndFlag.mjRND_REFLECTION):  # video: no shadow acne on the terrain
                 vid_r.scene.flags[f] = 0
@@ -370,7 +410,15 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                 if last_corners is not None:
                     cv2.polylines(inset, [last_corners.reshape(4, 2).astype(np.int32)], True, (0, 255, 0), 2)
             st = "LANDED" if landed else mission.state
-            ov.draw(frame, t, st, drone.pos, drone.R(), float(np.linalg.norm(go2.v_world)), float(tilt), pad_p,
+            if dg is not None:
+                hit = last_hit if last_hit is not None and t - last_hit[0] < 0.5 and not landed else None
+                if hit is not None and inset is not None:
+                    cv2.circle(inset, (int(hit[1]), int(hit[2])), 16, (0, 255, 0) if hit[3] else (255, 60, 60), 3)
+                dg.draw(frame, t, st, float(drone.pos[2]), float(est_pos[2] + pad0[2]), t - mission.t_last_meas,
+                        mission.t_first_seen is not None, mission.n_lost, inset, None if hit is None else hit[1:],
+                        res.get("td_rel_xy_pad_cm") if landed else None)
+            else:
+              ov.draw(frame, t, st, drone.pos, drone.R(), float(np.linalg.norm(go2.v_world)), float(tilt), pad_p,
                     res.get("offset_cm") if landed else None, inset, VF if st == "FREE" else 1)
             writer.append_data(frame)
 
@@ -392,6 +440,7 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             if "t_land" in res:
                 res["detect_to_land_s"] = round(res["t_land"] - mission.t_first_seen, 2)
     res["n_lost"] = mission.n_lost
+    res["n_ghosts"] = mission.n_ghosts
     res["n_commit_lost"] = mission.n_commit_lost
     res["guidance"] = args.guidance
     if args.guidance == "v5":
@@ -446,9 +495,10 @@ def make_parser():
     ap.add_argument("--episodes", type=int, default=1)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--video", default=None)
+    ap.add_argument("--video-diag", default=None, metavar="TITLE", help="diagnostic overlay (video_diag.py) instead of the presentation one")
     ap.add_argument("--plot", default=None)
     ap.add_argument("--arena", type=float, default=8.0)
-    ap.add_argument("--estimator", choices=["surface", "naive"], default="surface")
+    ap.add_argument("--estimator", choices=["surface", "surface2", "naive"], default="surface")
     ap.add_argument("--go2-speed", type=float, default=0.4, help="max GO2 speed (m/s)")
     ap.add_argument("--go2-tilt", type=float, default=2.0, help="slow random back tilt (deg)")
     ap.add_argument("--residual-tilt", type=float, default=0.3,
@@ -470,6 +520,9 @@ def make_parser():
     _det = os.path.join(os.path.dirname(os.path.abspath(__file__)), "detector_v3.pt")
     ap.add_argument("--detector", default=_det if os.path.exists(_det) else None,
                     help="CNN detector for long-range GO2 detection (default: detector_v3.pt next to this script)")
+    ap.add_argument("--ghost-guard", action="store_true",
+                    help="ignore detector targets outside the area and give up targets without an ArUco")
+    ap.add_argument("--det-thr", type=float, default=0.6, help="detector confidence threshold")
     ap.add_argument("--no-detector", dest="detector", action="store_const", const=None, default=argparse.SUPPRESS,
                     help="ArUco only, no CNN (ablation)")
     ap.add_argument("--max-time", type=float, default=180.0)
@@ -481,6 +534,15 @@ def make_parser():
     ap.add_argument("--trail", type=float, default=0.0, help="TRACK: aim this far (m) behind the pad centre while descending, so the marker stays in view; 0 = off")
     ap.add_argument("--imm-q-scale", type=float, default=1.0,
                     help="step 7: factor on the IMM process noise (T1: 0.1-0.2 = consistent covariance)")
+    ap.add_argument("--pos-lead", type=float, default=None,
+                    help="prediction lead of the position target (s); default = old 0.05, 0 removes the forward landing bias")
+    ap.add_argument("--fixed-windows", action="store_true",
+                    help="old fixed 0.4 / 0.3 s confirmation windows instead of windows that follow the camera frame rate")
+    ap.add_argument("--lab-floor", default=None, help="lab look: plain|tiles|carpet|stripes|wood|terrazzo|hex")
+    ap.add_argument("--lab-light", default="normal", help="lab look: normal|dim|dark|bright|side")
+    ap.add_argument("--lab-objects", default=None, help="lab look: 'around' = chairs, tables, people around the arena")
+    ap.add_argument("--relief", type=float, default=0.2,
+                    help="surface2: the robot's back stays within +-relief (m) of its take-off height")
     ap.add_argument("--guidance", choices=["v4", "v5"], default="v5",
                     help="v5 (step 8): align at ~14 cm with the Flow deck, drop only when centred < 2 cm for 0.1 s; "
                          "confirm the contact (< 4.5 cm) before cutting the motors, else go around. v4 = old guidance")
@@ -493,6 +555,15 @@ def make_parser():
     ap.add_argument("--hold-time", type=float, default=5.0, help="cf: how long it must stay on the walking GO2 (s)")
     ap.add_argument("--json", default=None)
     return ap
+
+
+def lab_look(args, seed):
+    """decorate= argument of build_model for the --lab-* options (None = the plain arena)."""
+    if not (args.lab_floor or args.lab_objects):
+        return None
+    import lab_scene
+    return lab_scene.lab_decorator(np.random.default_rng(seed + 990), floor=args.lab_floor, objects=args.lab_objects,
+                                   arena=args.arena)
 
 
 def summarize(results):
@@ -527,12 +598,13 @@ def main():
     if args.terrain == "pyramid" and args.go2_mode == "nature":
         args.go2_mode = "route"
     rec = load_recording(args.go2_recording)
-    detector = Detector(args.detector) if args.detector else None
+    detector = Detector(args.detector, args.det_thr) if args.detector else None
     results = []
     for k in range(args.episodes):
         t0 = time.time()
         model = build_model(args.menagerie, arena=args.arena, cam_tilt_deg=args.cam_tilt,
-                            boxes=terrain_boxes(args, args.seed + k, rec))
+                            boxes=terrain_boxes(args, args.seed + k, rec),
+                            decorate=lab_look(args, args.seed + k))
         res, log = run_episode(model, args, args.seed + k, video=args.video if k == 0 else None,
                                detector=detector, rec=rec)
         if k == 0 and args.plot:
