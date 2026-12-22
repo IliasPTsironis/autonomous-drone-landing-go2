@@ -43,6 +43,7 @@ class LandingMission:
                  vz_td=0.3, goaround_s=0.6, h_vis=0.18, vz_final=0.5, r_abort_blind=0.045,
                  h_align=0.14, r_commit=0.02, t_settle=0.10, t_align_max=1.2, imm_q_scale=1.0, trail=0.0, trail_h=0.6, pos_lead=None,
                  ghost_guard=False, ghost_wait=4.0, ghost_r=0.9, ghost_forget=20.0):
+        self.odo_drift, self.n_out = 0.05, 0      # m/s, see ghost_guard
         self.free_time, self.bounds, self.rng = free_time, np.asarray(bounds, float), rng
         self.cruise_h, self.cruise_speed = cruise_h, cruise_speed
         self.scan_h = scan_h                  # odometry z of the scan height (2.3 m above the floor)
@@ -151,7 +152,9 @@ class LandingMission:
                 xy = np.asarray(xy, float)
                 if self.ghost_guard:
                     self.ghosts = [(g, tg) for g, tg in self.ghosts if t - tg < self.ghost_forget]
-                    if np.any(xy < self.bounds[0] - 0.4) or np.any(xy > self.bounds[1] + 0.4) \
+                    out = 0.4 + self.odo_drift * t       # the odometry drifts: the limits must open with time
+                    self.n_out += int(np.any(xy < self.bounds[0] - out) or np.any(xy > self.bounds[1] + out))
+                    if np.any(xy < self.bounds[0] - out) or np.any(xy > self.bounds[1] + out) \
                             or any(np.linalg.norm(xy - g) < self.ghost_r for g, _ in self.ghosts):
                         continue
                 if self.coarse is None or t - self.t_coarse > 2.0:

@@ -15,6 +15,9 @@ from cf_params import CFParams, G
 from crazyflie_plant import CrazyfliePlant
 
 
+dt_hover = 0.0033
+
+
 class PadCarrier:
     """Pad motion for the physics world, refreshed by run_sim every 10 ms from the GO2
     pose; between refreshes the position is extrapolated with the pad velocity."""
@@ -62,6 +65,10 @@ class DynDrone:
         self.plant.reset(np.asarray(start, float), yaw=0.0, armed=False)
         self.t = 0.0
         self.stopped = False
+        self.radio_ok, self.t_radio, self.link_loss = True, 0.0, "firmware"      # fault injection, see step()
+        self._h, self._last_vz = None, 0.0
+        self._descent, self.exit = None, None
+        self._td, self._h_low, self._hover, self._n_light, self._sup = 0, 1.0, None, 0, 0.0
 
     # ---------------------------------------------------------------- state
     @property
@@ -99,9 +106,55 @@ class DynDrone:
             v_cmd[:2] *= self.v_max / n
         v_cmd[2] = np.clip(v_cmd[2], -self.vz_max, self.vz_max)
         self._v_est = np.array(v_est, float)[:3]
+        if self.radio_ok:
+            self.t_radio = self.t
+            self._last_vz = float(v_cmd[2])
+        elif not self.stopped:
+            # No packets from the PC. "firmware": what crazyflie-firmware does by itself (supervisor.c): after 0.5 s
+            # it levels out and keeps the last vertical speed, after 2 s the motors STOP. "onboard": our small app on
+            # the drone takes over after 0.4 s: hover, then a slow descent on the Flow deck, cut at touchdown.
+            age, yaw_rate = self.t - self.t_radio, 0.0
+            if self.link_loss == "firmware":
+                v_cmd = np.array([0.0, 0.0, self._last_vz])
+                if age > 2.0:
+                    self.stop_motors()
+            elif age > 0.4:
+                h = self._h
+                if self._descent is None:
+                    from safety import Descent
+                    self._descent = Descent()
+                if age < 3.5:                          # near the robot: leave it first, in the direction the PC sent last
+                    u = np.zeros(2) if self.exit is None else 0.45 * self.exit
+                    v_cmd = np.array([u[0], u[1], 0.4 if h is not None and h < 0.8 and self.exit is not None else 0.0])
+                else:
+                    v_cmd = np.array([0.0, 0.0, self._descent(self.t, h, v_blind=-0.15)])
+                self._td = self._td + 1 if (h is None and self._h_low < 0.06) or (h is not None and h < 0.03) else 0
+                if age > 3.5 and (self._td >= 10 or (h is None and self._h_low < 0.15 and self.on_ground())):
+                    self.stop_motors()
         if not self.stopped:
             self.plant.command(self.t, v_cmd, float(np.clip(yaw_rate, -self.yaw_rate_max, self.yaw_rate_max)))
+        self._watch()
         self.idle(dt)
+
+    def _watch(self):
+        th = self.thrust()
+        if self._h is not None:
+            self._h_low = self._h
+            if self._h > 0.3:                          # learn the hover thrust in flight (tau 3 s)
+                self._hover = th if self._hover is None else self._hover + dt_hover * (th - self._hover)
+        if self._hover is not None:                        # force that is not ours: measured - expected acceleration
+            r = float(np.clip(self.imu_acc()[2], -5, 5)) - G * (th / self._hover - 1.0)
+            self._sup += 0.05 * (r - self._sup)
+        self._n_light = self._n_light + 1 if self._sup > 0.4 and th < 0.97 * self._hover else 0
+
+    def thrust(self):
+        """The firmware's collective thrust command (log variable controller.cmd_thrust)."""
+        return float(self.plant.fw.control.thrust)
+
+    def on_ground(self):
+        """Land detector that needs no height sensor (as in PX4): the thrust is below hover, so we
+        should be accelerating downwards; if for 0.4 s we are not, the floor (or its air cushion, < 5 cm) holds us."""
+        return self._n_light >= 40
 
     def idle(self, dt):
         """Advance the physics without a new setpoint (after touchdown)."""

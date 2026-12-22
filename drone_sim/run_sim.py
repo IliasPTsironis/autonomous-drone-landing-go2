@@ -139,6 +139,22 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             dg = Diag(args.video_diag)
         last_hit = None
 
+    saf, t_frame_ok = None, 0.0
+    if args.safety and cf_mode:
+        from safety import Safety, ToFCheck
+        tof_check = ToFCheck()
+        saf = Safety(t_budget=args.t_budget)
+    fault = None                                     # (kind, start, end): fault injection
+    if args.fault:
+        kind, *w = args.fault.split("@")
+        t0 = float(w[0].split(":")[0]) if w else mission.free_time + float(np.random.default_rng(seed + 77).uniform(2.0, 25.0))
+        dur = float(w[0].split(":")[1]) if w and ":" in w[0] else 1e9
+        fault = (kind, t0, t0 + dur)
+        res_fault = {"fault": kind, "t_fault": round(t0, 1)}
+        if cf_mode:
+            drone.link_loss = args.link_loss
+    v_before, cut_floor = 0.0, None
+
     pending = []
     pending_c = []          # detector hits waiting for the latency
     realistic_cam = args.camera == "realistic"
@@ -154,6 +170,8 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     res = {"seed": int(seed), "estimator": args.estimator, "result": "timeout", "dynamics": args.dynamics}
     if cf_mode:
         res.update(res_cf)
+    if fault:
+        res.update(res_fault)
     t_cut = None
     prev_state, last_diag = None, None
     trace = []
@@ -186,13 +204,27 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
         # 2) Flow deck + IMU -> drone's own estimate (odometry frame)
         if not landed:
             meas = flow.measure(io, drone, go2.v_world, DT)
+            F_on = fault is not None and fault[1] <= t < fault[2]
+            if F_on and fault[0] == "tof":
+                meas["tof"], meas["flow_px"] = None, None                # sensor dead
+            if F_on and fault[0] == "tofstuck":
+                meas["tof"] = 1.2                                        # sensor frozen on one value
+            if saf is not None:
+                meas["tof"] = tof_check(meas["tof"])
+                if tof_check.dead:
+                    meas["flow_px"] = None
+            drone._h = None if meas["tof"] is None else meas["tof"] * drone.R()[2, 2]
+            drone.radio_ok = not (F_on and fault[0] == "radio")
             est_pos, v_est = est.step(drone.imu_acc(), meas, drone.R(), DT)
 
         # 3) AI deck frame
         cam_due = (t >= t_cam) if not realistic_cam else (not landed and pipe.tick(t))
         dropped = False
+        if cam_due and fault is not None and fault[0] == "camera" and fault[1] <= t < fault[2]:
+            cam_due = False                                              # WiFi stream dead
         if cam_due and realistic_cam:
             _, t_arr, dropped = pipe._pending
+            t_frame_ok = t if dropped is False else t_frame_ok
             if t_prev_frame is not None and not args.fixed_windows:       # frame period, for the TRACK windows
                 T_ema = (t - t_prev_frame) if T_ema is None else T_ema + 0.1 * (t - t_prev_frame - T_ema)
                 mission.T_frame = T_ema
@@ -256,6 +288,18 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                 est_pos = est.p.copy()
                 pending = [(a, b, (p[0], p[1], p[2] + dz, p[3]), s) for (a, b, p, s) in pending]
                 res["z_refs"] = res.get("z_refs", 0) + 1
+            if saf is not None:
+                was = saf.mode
+                v_cmd, yaw_rate, cut = saf.step(t, v_cmd, yaw_rate, mission, est_pos, drone._h, drone.R()[2, 2], t_frame_ok,
+                                                impact=float(np.linalg.norm(drone.imu_acc())) > 12.0,
+                                                on_ground=drone.on_ground())
+                if was != saf.mode and "safety_reason" not in res:
+                    res["safety_reason"], res["t_safety"] = saf.reason, round(t, 2)
+                if cut and not drone.stopped:
+                    drone.stop_motors()
+                    res["t_motors_off"] = round(t, 2)
+                if drone.radio_ok:
+                    drone.exit = saf.exit
             last_yaw_rate = yaw_rate
             if mission.state == "SCAN" and prev_state == "FREE":
                 res["robot_dist_at_scan"] = round(float(np.linalg.norm(pad_p[:2] - drone.pos[:2])), 2)
@@ -321,9 +365,13 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
         # 5) touchdown?
         if cf_mode:
             c = drone.contact()
+            if not (c["on_floor"] or c["on_pad"]):
+                v_before = float(np.linalg.norm(drone.vel - (drone.carrier.v if np.linalg.norm(drone.pos - pad_p) < 0.3 else 0.0)))
             rel = pad_R.T @ (drone.pos - pad_p)
             if not landed and res["result"] == "timeout":
-                if c["on_pad"] and mission.state in ("TRACK", "BLIND") \
+                if saf is not None and saf.mode in ("DOWN", "CUT") or drone.stopped or not drone.radio_ok:
+                    pass                              # ends on the floor or on top of something: judged below
+                elif c["on_pad"] and mission.state in ("TRACK", "BLIND") \
                         and not mission.confirm_touchdown(t, est_pos):
                     pass                              # v5: off-centre contact -> go around, motors stay on
                 elif c["on_pad"] and mission.state in ("TRACK", "BLIND"):
@@ -349,8 +397,20 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                 elif c["on_pad"] and mission.state not in ("TAKEOFF",) and t > 3.0:
                     res["pad_bumps"] = res.get("pad_bumps", 0) + 1
                 elif c["on_floor"] and mission.state != "TAKEOFF":
-                    res.update(result="hit_ground", t_land=round(t, 2))
+                    # touched the floor / a step without being asked to: the motors are cut at once
+                    res.update(result="hit_ground", t_land=round(t, 2), impact_v=round(v_before, 2),
+                               impact_tilt_deg=round(float(np.degrees(np.arccos(np.clip(drone.R()[2, 2], -1, 1)))), 0))
                     break
+                if (saf is not None and saf.mode in ("DOWN", "CUT")) or drone.stopped or not drone.radio_ok:
+                    if (c["on_floor"] or c["on_pad"]) and (cut_floor is None or v_before > res["impact_v"] + 0.05):
+                        cut_floor = t if cut_floor is None else cut_floor        # hardest of all contacts
+                        res.update(impact_v=round(v_before, 2), impact_on="robot" if c["on_pad"] else "floor",
+                                   impact_tilt_deg=round(float(np.degrees(np.arccos(np.clip(drone.R()[2, 2], -1, 1)))), 0))
+                    if cut_floor is not None and t - cut_floor > (1.5 if drone.stopped else 6.0):
+                        up = drone.R()[2, 2] > 0.9
+                        ok = res["impact_v"] < 1.0 and res["impact_tilt_deg"] < 30 and up and drone.stopped
+                        res.update(result="safe_landed" if ok else "hit_ground", t_land=round(cut_floor, 2), upright=bool(up))
+                        break
             elif landed:
                 off = max(abs(rel[0]), abs(rel[1])) > PAD_SIZE / 2 or c["on_floor"]
                 if off:
@@ -440,7 +500,12 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             if "t_land" in res:
                 res["detect_to_land_s"] = round(res["t_land"] - mission.t_first_seen, 2)
     res["n_lost"] = mission.n_lost
-    res["n_ghosts"] = mission.n_ghosts
+    res["n_ghosts"], res["n_out"] = mission.n_ghosts, mission.n_out
+    if saf is not None:
+        res["safety"] = saf.counts
+    for k in ("n_rest", "n_slope_fix"):
+        if hasattr(est, k):
+            res[k] = getattr(est, k)
     res["n_commit_lost"] = mission.n_commit_lost
     res["guidance"] = args.guidance
     if args.guidance == "v5":
@@ -536,6 +601,12 @@ def make_parser():
                     help="step 7: factor on the IMM process noise (T1: 0.1-0.2 = consistent covariance)")
     ap.add_argument("--pos-lead", type=float, default=None,
                     help="prediction lead of the position target (s); default = old 0.05, 0 removes the forward landing bias")
+    ap.add_argument("--safety", action="store_true", help="safety layer (safety.py)")
+    ap.add_argument("--t-budget", type=float, default=165.0, help="safety: land by itself after this flight time (s)")
+    ap.add_argument("--fault", default=None, metavar="KIND[@START[:DURATION]]",
+                    help="fault injection: camera | radio | tof | tofstuck, at a random time of the search / landing or at START")
+    ap.add_argument("--link-loss", choices=["firmware", "onboard"], default="firmware",
+                    help="what the drone does alone when the radio is lost: stock firmware (motors off after 2 s) or our onboard landing")
     ap.add_argument("--fixed-windows", action="store_true",
                     help="old fixed 0.4 / 0.3 s confirmation windows instead of windows that follow the camera frame rate")
     ap.add_argument("--lab-floor", default=None, help="lab look: plain|tiles|carpet|stripes|wood|terrazzo|hex")
@@ -574,7 +645,7 @@ def summarize(results):
         print(f"  mean time to land {np.mean([r['t_land'] for r in ok]):.1f} s, "
               f"mean offset {np.mean([r['offset_cm'] for r in ok]):.1f} cm, "
               f"mean rel. speed {np.mean([r['rel_speed_xy'] for r in ok]):.2f} m/s")
-    for kind in ("missed_pad", "slid_off", "hit_ground", "timeout", "go2_fell", "recording_end"):
+    for kind in ("missed_pad", "slid_off", "hit_ground", "safe_landed", "timeout", "go2_fell", "recording_end"):
         c = sum(r["result"] == kind for r in results)
         if c:
             print(f"  {kind}: {c}")

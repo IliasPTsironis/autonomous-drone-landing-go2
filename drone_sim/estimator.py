@@ -120,7 +120,45 @@ class WindowSurfaceEstimator(NaiveEstimator):
         self.sitting, self.lift_n, self.h_lift, self._valid = True, lift_n, h_lift, 0
         self.follow = False
         self.bias, self.var_b = 0.0, bias_sd ** 2
+        # safety nets (22/12, evening): see _slope_net and _rest
+        self.hh, self.last_h, self.n_low, self.n_slope_fix, self.n_rest = [], 1.0, 0, 0, 0
+        self.baro0, self.t_blind = None, 0.0
         self._restart(0.3)
+
+    # ------------------------------------------------------------------ safety nets
+    ACC_UP, ACC_DOWN, ACC_XY = 9.0, 12.0, 8.0     # m/s^2: more than the motors / gravity can give = an impact
+
+    def _slope_net(self, h, dt, n=20, gap=0.6):
+        """A surface changes in STEPS; a ToF that falls smoothly means that the DRONE falls. If the slope of the
+        last 0.2 s disagrees with our vertical speed by > 0.6 m/s, believe the ToF. Catches a wrong velocity
+        from any cause before the controller cuts the thrust for long."""
+        self.hh.append(np.nan if h is None else h)
+        self.hh = self.hh[-n:]
+        if len(self.hh) < n:
+            return
+        y = np.array(self.hh)
+        if not np.isfinite(y).all():
+            return
+        x = dt * (np.arange(n) - (n - 1) / 2)
+        k = float(x @ y / (x @ x))
+        r = y - y.mean() - k * x
+        sig = self.tof_std + self.tof_rel * float(y.mean())
+        if np.abs(r).max() > 4.0 * sig + 0.01 or abs(k) < gap or abs(k - self.v[2]) < gap:
+            return
+        self.v[2] = k
+        self.surf = self.p[2] - h
+        self._restart(0.15, 0.02)
+        self.hh = []
+        self.n_slope_fix += 1
+
+    def _rest(self, h):
+        """True while the feet are on something (ToF < 4.5 cm, or blind after having been that low) for 0.15 s:
+        then we are not flying, and the IMU must not be integrated."""
+        low = h < 0.045 if h is not None else self.last_h < 0.06
+        if h is not None:
+            self.last_h = h
+        self.n_low = self.n_low + 1 if low else 0
+        return self.n_low >= 15
 
     # ------------------------------------------------------------------ window helpers
     def _restart(self, sd_v, sd_z=0.01):
@@ -196,6 +234,12 @@ class WindowSurfaceEstimator(NaiveEstimator):
         self.age += 1
         for _ in range(3):
             if np.isfinite(self.h).sum() < 7:
+                if h is not None:                              # too few samples for the test: gate the newest one
+                    D, w, H, *_ = self._window(dt)
+                    gate = 5.0 * np.sqrt(1.0 / w[-1] + H[-1] @ self.P @ H[-1])
+                    if abs(D[-1]) > max(0.05, gate):
+                        self._shift(len(self.h) - 1, float(D[-1]))
+                        self.jumps += 1
                 break
             D, w, H, *_ = self._window(dt)
             f = self._find_step(D, w, H)
@@ -249,6 +293,11 @@ class WindowSurfaceEstimator(NaiveEstimator):
 
     def step(self, acc, meas, R, dt):
         h = None if meas["tof"] is None else meas["tof"] * R[2, 2]
+        acc = np.array([np.clip(acc[0], -self.ACC_XY, self.ACC_XY), np.clip(acc[1], -self.ACC_XY, self.ACC_XY),
+                        np.clip(acc[2], -self.ACC_DOWN, self.ACC_UP)])
+        if not self.sitting and self._rest(h):       # touched down (pad, robot or floor): same rule as at take-off
+            self.sitting, self._valid, self.n_low = True, 0, 0
+            self.n_rest += 1
         if self.sitting:                              # still on the robot (or bouncing on it): no free integration
             self._valid = self._valid + 1 if (h is not None and h > self.h_lift) else 0
             if h is not None:
@@ -258,11 +307,30 @@ class WindowSurfaceEstimator(NaiveEstimator):
                 self.p[2] = h + self.surf
             if self._valid < self.lift_n:
                 self.v[:] = 0.0
+                self.v_rel[:] = 0.0
+                if self.over_robot and self.n_rest:            # the walking robot carries us
+                    self.v[:2] = self.v_robot
+                    self.p[:2] += self.v[:2] * dt
                 return self.p.copy(), self.v.copy()
             self.sitting = False
+            self.last_h, self.hh = h, []
             self._restart(0.3)
+        baro = meas.get("baro")
+        self.t_blind = 0.0 if h is not None else self.t_blind + dt
+        if baro is not None and h is not None:       # keep the barometer aligned with our height while the ToF works
+            self.baro0 = baro - self.p[2] if self.baro0 is None else self.baro0 + 0.005 * (baro - self.p[2] - self.baro0)
         self.v[:2] += acc[:2] * dt
         self.p[:2] += self.v[:2] * dt
+        if self.t_blind > 0.5 and self.baro0 is not None and baro is not None:
+            # ToF dead in the air: IMU + barometer (2nd-order complementary filter, 1 rad/s), so that at least the
+            # vertical speed does not run away
+            e = np.clip(baro - self.baro0 - self.p[2], -0.5, 0.5)
+            self.bias -= 0.05 * e * dt
+            self.v[2] += (acc[2] - self.bias + 1.0 * e) * dt
+            self.p[2] += (self.v[2] + 1.6 * e) * dt
+            self.v[:2] *= 1.0 - 0.3 * dt             # no flow either: let the drift estimate fade
+            self._restart(0.3, 0.3)
+            return self.p.copy(), self.v.copy()
         lim = self.h_follow + (0.05 if self.follow else 0.0)
         follow = self.over_robot and self.height_above_surface() < lim
         if follow:
@@ -272,6 +340,7 @@ class WindowSurfaceEstimator(NaiveEstimator):
                 self._restart(0.10, 0.02)
             self._z_window(h, acc[2], dt)
         self.follow = follow
+        self._slope_net(h, dt)
         if meas["flow_px"] is not None:
             hs = max(self.height_above_surface(), 0.05)
             v_xy = R[:2, :2] @ (meas["flow_px"] * FOV / NPIX / dt * hs)
