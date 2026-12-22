@@ -1,0 +1,102 @@
+################ wind1.0
+s9_wind1.0.json: landed 82/100, ακρίβεια 82/88 = 93 %
+   εντοπισμός→επαφή: διάμεσος 44.7 s, p75 75.0 s
+   απόκλιση: διάμεσος 2.8 cm · n_lost διάμεσος 10
+   σφάλμα ύψους: διάμεσος 36.0 cm, > 50 cm σε 28 επεισόδια
+   αποτελέσματα: {'landed': 82, 'recording_end': 12, 'hit_ground': 1, 'missed_pad': 5}
+s11_wind1.0.json: landed 83/100, ακρίβεια 83/87 = 95 %
+   εντοπισμός→επαφή: διάμεσος 38.2 s, p75 62.2 s
+   απόκλιση: διάμεσος 2.8 cm · n_lost διάμεσος 4
+   σφάλμα ύψους: διάμεσος 36.5 cm, > 50 cm σε 27 επεισόδια
+   αποτελέσματα: {'landed': 83, 'recording_end': 13, 'missed_pad': 4}
+
+ίδια seeds, προσγειώθηκαν και στα δύο: 75 · χρόνος B − A: διάμεσος -0.2 s, πιο γρήγορο το B σε 41/75
+Wilcoxon (ζεύγη) p = 0.12
+χάλασαν στο B: [(4008, 'missed_pad'), (4021, 'missed_pad'), (4070, 'recording_end'), (4073, 'recording_end'), (4077, 'recording_end'), (4085, 'recording_end'), (4091, 'missed_pad')]
+διορθώθηκαν στο B: [(4004, 'recording_end'), (4015, 'recording_end'), (4032, 'hit_ground'), (4039, 'missed_pad'), (4058, 'missed_pad'), (4052, 'recording_end'), (4093, 'recording_end'), (4099, 'recording_end')]
+μεγάλο σφάλμα ύψους στο B: [(4010, 'landed', 56.3), (4005, 'recording_end', 62.9), (4012, 'landed', 72.2), (4016, 'landed', 58.1), (4020, 'landed', 54.9), (4013, 'landed', 50.1), (4014, 'landed', 137.6), (4024, 'landed', 66.2), (4023, 'landed', 78.0), (4032, 'landed', 98.4), (4033, 'landed', 59.0), (4031, 'recording_end', 51.3), (4040, 'landed', 58.3), (4035, 'landed', 114.0), (4046, 'landed', 50.4), (4053, 'landed', 59.8), (4057, 'missed_pad', 57.4), (4062, 'landed', 60.5), (4073, 'recording_end', 57.0), (4075, 'landed', 108.6), (4082, 'landed', 53.8), (4077, 'recording_end', 72.2), (4084, 'landed', 129.2), (4079, 'recording_end', 63.7), (4091, 'missed_pad', 69.8), (4090, 'landed', 61.6), (4095, 'recording_end', 84.8)]
+################ cam3fps
+s9_cam3fps.json: landed 81/100, ακρίβεια 81/83 = 98 %
+   εντοπισμός→επαφή: διάμεσος 53.7 s, p75 86.0 s
+   απόκλιση: διάμεσος 2.2 cm · n_lost διάμεσος 14
+   σφάλμα ύψους: διάμεσος 39.2 cm, > 50 cm σε 38 επεισόδια
+   αποτελέσματα: {'landed': 81, 'missed_pad': 2, 'recording_end': 17}
+s11_cam3fps.json: landed 88/100, ακρίβεια 88/94 = 94 %
+   εντοπισμός→επαφή: διάμεσος 40.1 s, p75 68.1 s
+   απόκλιση: διάμεσος 2.4 cm · n_lost διάμεσος 2
+   σφάλμα ύψους: διάμεσος 33.8 cm, > 50 cm σε 27 επεισόδια
+   αποτελέσματα: {'landed': 88, 'missed_pad': 6, 'recording_end': 6}
+
+ίδια seeds, προσγειώθηκαν και στα δύο: 72 · χρόνος B − A: διάμεσος -13.3 s, πιο γρήγορο το B σε 48/72
+Wilcoxon (ζεύγη) p = 0.0012
+χάλασαν στο B: [(4003, 'missed_pad'), (4016, 'missed_pad'), (4029, 'missed_pad'), (4030, 'recording_end'), (4033, 'recording_end'), (4043, 'recording_end'), (4044, 'recording_end'), (4056, 'missed_pad'), (4075, 'missed_pad')]
+διορθώθηκαν στο B: [(4001, 'missed_pad'), (4005, 'recording_end'), (4012, 'recording_end'), (4039, 'recording_end'), (4040, 'recording_end'), (4045, 'recording_end'), (4051, 'recording_end'), (4050, 'recording_end'), (4055, 'recording_end'), (4065, 'recording_end'), (4069, 'recording_end'), (4073, 'recording_end'), (4090, 'missed_pad'), (4081, 'recording_end'), (4092, 'recording_end'), (4095, 'recording_end')]
+μεγάλο σφάλμα ύψους στο B: [(4005, 'landed', 78.8), (4002, 'landed', 67.2), (4012, 'landed', 76.2), (4013, 'landed', 58.1), (4019, 'landed', 62.0), (4024, 'landed', 62.3), (4025, 'landed', 57.1), (4023, 'landed', 64.3), (4027, 'landed', 75.0), (4028, 'landed', 83.1), (4031, 'recording_end', 50.2), (4030, 'recording_end', 93.0), (4035, 'landed', 84.3), (4045, 'landed', 80.5), (4051, 'landed', 57.4), (4052, 'landed', 67.8), (4044, 'recording_end', 104.4), (4043, 'recording_end', 50.2), (4053, 'landed', 52.0), (4064, 'landed', 122.4), (4076, 'landed', 57.4), (4073, 'landed', 65.0), (4085, 'landed', 74.4), (4070, 'recording_end', 85.7), (4084, 'landed', 60.7), (4091, 'landed', 104.9), (4097, 'landed', 61.5)]
+################ worst
+s9_worst.json: landed 34/100, ακρίβεια 34/34 = 100 %
+   εντοπισμός→επαφή: διάμεσος 65.3 s, p75 100.0 s
+   απόκλιση: διάμεσος 2.5 cm · n_lost διάμεσος 26
+   σφάλμα ύψους: διάμεσος 44.8 cm, > 50 cm σε 45 επεισόδια
+   αποτελέσματα: {'landed': 34, 'recording_end': 66}
+s11_worst.json: landed 62/100, ακρίβεια 62/69 = 90 %
+   εντοπισμός→επαφή: διάμεσος 66.3 s, p75 100.2 s
+   απόκλιση: διάμεσος 2.7 cm · n_lost διάμεσος 7
+   σφάλμα ύψους: διάμεσος 35.6 cm, > 50 cm σε 31 επεισόδια
+   αποτελέσματα: {'landed': 62, 'recording_end': 31, 'missed_pad': 7}
+
+ίδια seeds, προσγειώθηκαν και στα δύο: 25 · χρόνος B − A: διάμεσος +6.9 s, πιο γρήγορο το B σε 8/25
+Wilcoxon (ζεύγη) p = 0.26
+χάλασαν στο B: [(4022, 'missed_pad'), (4042, 'recording_end'), (4049, 'missed_pad'), (4047, 'missed_pad'), (4052, 'recording_end'), (4054, 'recording_end'), (4066, 'recording_end'), (4067, 'recording_end'), (4079, 'recording_end')]
+διορθώθηκαν στο B: [(4001, 'recording_end'), (4002, 'recording_end'), (4008, 'recording_end'), (4010, 'recording_end'), (4012, 'recording_end'), (4014, 'recording_end'), (4013, 'recording_end'), (4015, 'recording_end'), (4017, 'recording_end'), (4019, 'recording_end'), (4025, 'recording_end'), (4028, 'recording_end'), (4033, 'recording_end'), (4037, 'recording_end'), (4043, 'recording_end'), (4044, 'recording_end'), (4046, 'recording_end'), (4055, 'recording_end'), (4056, 'recording_end'), (4058, 'recording_end'), (4059, 'recording_end'), (4060, 'recording_end'), (4061, 'recording_end'), (4068, 'recording_end'), (4069, 'recording_end'), (4073, 'recording_end'), (4074, 'recording_end'), (4075, 'recording_end'), (4078, 'recording_end'), (4082, 'recording_end'), (4081, 'recording_end'), (4085, 'recording_end'), (4088, 'recording_end'), (4093, 'recording_end'), (4092, 'recording_end'), (4097, 'recording_end'), (4099, 'recording_end')]
+μεγάλο σφάλμα ύψους στο B: [(4000, 'landed', 57.4), (4003, 'recording_end', 61.8), (4005, 'recording_end', 72.1), (4004, 'recording_end', 68.9), (4012, 'landed', 59.8), (4015, 'landed', 66.5), (4017, 'landed', 55.5), (4024, 'recording_end', 72.9), (4031, 'recording_end', 145.7), (4030, 'recording_end', 75.6), (4032, 'recording_end', 75.3), (4044, 'landed', 54.5), (4040, 'landed', 57.3), (4042, 'recording_end', 90.4), (4045, 'recording_end', 76.2), (4051, 'recording_end', 62.0), (4052, 'recording_end', 63.9), (4053, 'recording_end', 94.3), (4057, 'recording_end', 54.7), (4065, 'landed', 80.4), (4066, 'recording_end', 82.9), (4067, 'recording_end', 78.5), (4073, 'landed', 55.8), (4077, 'recording_end', 70.0), (4080, 'landed', 80.9), (4079, 'recording_end', 68.4), (4084, 'recording_end', 67.8), (4091, 'recording_end', 80.3), (4095, 'recording_end', 97.5), (4097, 'landed', 52.4), (4099, 'landed', 65.0)]
+################ wind1.5
+s9_wind1.5.json: landed 42/100, ακρίβεια 42/47 = 89 %
+   εντοπισμός→επαφή: διάμεσος 69.0 s, p75 93.7 s
+   απόκλιση: διάμεσος 2.6 cm · n_lost διάμεσος 24
+   σφάλμα ύψους: διάμεσος 53.4 cm, > 50 cm σε 57 επεισόδια
+   αποτελέσματα: {'landed': 42, 'recording_end': 53, 'missed_pad': 5}
+s11_wind1.5.json: landed 44/100, ακρίβεια 44/51 = 86 %
+   εντοπισμός→επαφή: διάμεσος 66.3 s, p75 98.9 s
+   απόκλιση: διάμεσος 2.5 cm · n_lost διάμεσος 9
+   σφάλμα ύψους: διάμεσος 45.7 cm, > 50 cm σε 43 επεισόδια
+   αποτελέσματα: {'landed': 44, 'missed_pad': 4, 'recording_end': 49, 'hit_ground': 3}
+
+ίδια seeds, προσγειώθηκαν και στα δύο: 20 · χρόνος B − A: διάμεσος -3.0 s, πιο γρήγορο το B σε 11/20
+Wilcoxon (ζεύγη) p = 0.33
+χάλασαν στο B: [(4001, 'missed_pad'), (4008, 'recording_end'), (4006, 'recording_end'), (4002, 'hit_ground'), (4013, 'missed_pad'), (4026, 'recording_end'), (4036, 'recording_end'), (4039, 'recording_end'), (4037, 'recording_end'), (4040, 'recording_end'), (4041, 'recording_end'), (4053, 'missed_pad'), (4058, 'recording_end'), (4060, 'recording_end'), (4061, 'recording_end'), (4066, 'recording_end'), (4062, 'recording_end'), (4085, 'recording_end'), (4081, 'recording_end'), (4086, 'recording_end'), (4092, 'recording_end'), (4087, 'recording_end')]
+διορθώθηκαν στο B: [(4005, 'recording_end'), (4000, 'recording_end'), (4019, 'recording_end'), (4023, 'recording_end'), (4027, 'recording_end'), (4035, 'missed_pad'), (4034, 'recording_end'), (4042, 'recording_end'), (4049, 'missed_pad'), (4043, 'recording_end'), (4052, 'recording_end'), (4059, 'recording_end'), (4069, 'recording_end'), (4070, 'recording_end'), (4074, 'recording_end'), (4080, 'recording_end'), (4082, 'recording_end'), (4096, 'missed_pad'), (4090, 'recording_end'), (4089, 'recording_end'), (4091, 'recording_end'), (4094, 'recording_end'), (4093, 'recording_end'), (4099, 'recording_end')]
+μεγάλο σφάλμα ύψους στο B: [(4003, 'recording_end', 76.0), (4002, 'hit_ground', 132.0), (4009, 'recording_end', 128.5), (4011, 'recording_end', 119.6), (4012, 'recording_end', 83.6), (4013, 'missed_pad', 75.0), (4014, 'landed', 57.8), (4017, 'recording_end', 68.1), (4022, 'recording_end', 53.8), (4024, 'recording_end', 64.9), (4025, 'recording_end', 89.9), (4035, 'landed', 63.3), (4031, 'hit_ground', 125.0), (4032, 'recording_end', 110.2), (4033, 'recording_end', 70.8), (4036, 'recording_end', 64.6), (4039, 'recording_end', 129.8), (4040, 'recording_end', 60.6), (4041, 'recording_end', 57.1), (4044, 'recording_end', 53.9), (4047, 'recording_end', 58.5), (4053, 'missed_pad', 71.7), (4051, 'recording_end', 83.6), (4056, 'recording_end', 64.3), (4058, 'recording_end', 93.5), (4057, 'recording_end', 129.3), (4065, 'recording_end', 83.0), (4067, 'recording_end', 135.5), (4070, 'landed', 73.4), (4071, 'recording_end', 52.1), (4075, 'hit_ground', 99.3), (4076, 'recording_end', 100.5), (4072, 'recording_end', 90.5), (4077, 'recording_end', 97.1), (4084, 'recording_end', 83.5), (4086, 'recording_end', 79.5), (4083, 'recording_end', 115.3), (4091, 'landed', 54.0), (4093, 'landed', 50.2), (4092, 'recording_end', 58.1), (4095, 'recording_end', 73.9), (4097, 'recording_end', 76.8), (4099, 'landed', 60.0)]
+################ wind0.6
+s9_wind0.6.json: landed 91/100, ακρίβεια 91/98 = 93 %
+   εντοπισμός→επαφή: διάμεσος 23.9 s, p75 48.0 s
+   απόκλιση: διάμεσος 2.8 cm · n_lost διάμεσος 5
+   σφάλμα ύψους: διάμεσος 30.9 cm, > 50 cm σε 20 επεισόδια
+   αποτελέσματα: {'landed': 91, 'recording_end': 2, 'missed_pad': 7}
+s11_wind0.6.json: landed 89/100, ακρίβεια 89/98 = 91 %
+   εντοπισμός→επαφή: διάμεσος 25.2 s, p75 43.9 s
+   απόκλιση: διάμεσος 2.9 cm · n_lost διάμεσος 2
+   σφάλμα ύψους: διάμεσος 30.1 cm, > 50 cm σε 15 επεισόδια
+   αποτελέσματα: {'landed': 89, 'hit_ground': 1, 'missed_pad': 8, 'recording_end': 2}
+
+ίδια seeds, προσγειώθηκαν και στα δύο: 83 · χρόνος B − A: διάμεσος +0.0 s, πιο γρήγορο το B σε 36/83
+Wilcoxon (ζεύγη) p = 0.47
+χάλασαν στο B: [(4008, 'hit_ground'), (4010, 'missed_pad'), (4020, 'missed_pad'), (4031, 'recording_end'), (4051, 'recording_end'), (4065, 'missed_pad'), (4081, 'missed_pad'), (4090, 'missed_pad')]
+διορθώθηκαν στο B: [(4013, 'recording_end'), (4039, 'missed_pad'), (4042, 'missed_pad'), (4041, 'recording_end'), (4057, 'missed_pad'), (4066, 'missed_pad')]
+μεγάλο σφάλμα ύψους στο B: [(4005, 'landed', 70.3), (4008, 'hit_ground', 81.9), (4011, 'landed', 82.1), (4007, 'landed', 89.7), (4013, 'landed', 59.5), (4021, 'landed', 68.4), (4031, 'recording_end', 52.4), (4044, 'landed', 63.4), (4032, 'landed', 91.9), (4052, 'landed', 55.9), (4059, 'landed', 98.3), (4051, 'recording_end', 95.8), (4071, 'landed', 63.9), (4077, 'landed', 53.3), (4084, 'landed', 112.4)]
+################ cam5fps
+s9_cam5fps.json: landed 95/100, ακρίβεια 95/99 = 96 %
+   εντοπισμός→επαφή: διάμεσος 27.0 s, p75 44.6 s
+   απόκλιση: διάμεσος 2.3 cm · n_lost διάμεσος 6
+   σφάλμα ύψους: διάμεσος 30.8 cm, > 50 cm σε 24 επεισόδια
+   αποτελέσματα: {'landed': 95, 'missed_pad': 4, 'recording_end': 1}
+s11_cam5fps.json: landed 90/100, ακρίβεια 90/99 = 91 %
+   εντοπισμός→επαφή: διάμεσος 19.3 s, p75 31.1 s
+   απόκλιση: διάμεσος 2.2 cm · n_lost διάμεσος 1
+   σφάλμα ύψους: διάμεσος 28.5 cm, > 50 cm σε 21 επεισόδια
+   αποτελέσματα: {'landed': 90, 'missed_pad': 9, 'recording_end': 1}
+
+ίδια seeds, προσγειώθηκαν και στα δύο: 85 · χρόνος B − A: διάμεσος -5.2 s, πιο γρήγορο το B σε 52/85
+Wilcoxon (ζεύγη) p = 0.0018
+χάλασαν στο B: [(4027, 'missed_pad'), (4034, 'missed_pad'), (4043, 'missed_pad'), (4050, 'missed_pad'), (4058, 'missed_pad'), (4059, 'missed_pad'), (4064, 'missed_pad'), (4067, 'missed_pad'), (4081, 'missed_pad'), (4091, 'recording_end')]
+διορθώθηκαν στο B: [(4003, 'missed_pad'), (4080, 'missed_pad'), (4092, 'missed_pad'), (4077, 'recording_end'), (4090, 'missed_pad')]
+μεγάλο σφάλμα ύψους στο B: [(4005, 'landed', 67.0), (4019, 'landed', 50.4), (4012, 'landed', 50.7), (4025, 'landed', 89.7), (4033, 'landed', 71.1), (4045, 'landed', 78.6), (4047, 'landed', 54.6), (4044, 'landed', 101.8), (4035, 'landed', 111.6), (4051, 'landed', 74.2), (4053, 'landed', 67.4), (4064, 'missed_pad', 129.5), (4059, 'missed_pad', 50.1), (4070, 'landed', 85.5), (4067, 'missed_pad', 52.7), (4076, 'landed', 55.3), (4073, 'landed', 51.6), (4087, 'landed', 54.7), (4084, 'landed', 60.7), (4079, 'landed', 56.1), (4091, 'recording_end', 122.0)]
