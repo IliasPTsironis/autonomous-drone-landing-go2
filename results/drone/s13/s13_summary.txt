@@ -1,0 +1,108 @@
+                     landed  missed  safe floor landing  hard hit  no end   hardest touch (m/s)  why it gave up
+s13_cam2fps            61       5            34            0       0             0.22           {'budget': 34}
+s13_f_camera           12       0            86            2       0             2.40           {'camera link': 88}
+      hard: {'seed': 7020, 't_land': 59.14, 'impact_v': 2.35, 'impact_on': 'floor', 'impact_tilt_deg': 35.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 49.8}
+      hard: {'seed': 7036, 't_land': 35.77, 'impact_v': 2.4, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 26.2}
+s13_f_radio             9       0            89            2       0             0.54           {'ToF dead': 85, 'tumble': 1}
+      hard: {'seed': 7062, 't_land': 35.59, 'impact_v': 0.32, 'impact_on': 'robot', 'impact_tilt_deg': 1.0, 'go_arounds': 1, 'safety_reason': None, 't_fault': 35.4}
+      hard: {'seed': 7061, 't_land': 69.09, 'impact_v': 0.54, 'impact_on': 'floor', 'impact_tilt_deg': 112.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 56.3}
+s13_f_radio_fw          9       0             9           82       0             7.41           {'ToF dead': 62, 'tumble': 9}
+      hard: {'seed': 7007, 't_land': 25.35, 'impact_v': 6.72, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 22.6}
+      hard: {'seed': 7005, 't_land': 46.3, 'impact_v': 5.37, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 43.7}
+      hard: {'seed': 7003, 't_land': 29.0, 'impact_v': 6.45, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 26.3}
+      hard: {'seed': 7000, 't_land': 36.52, 'impact_v': 4.99, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 34.0}
+      hard: {'seed': 7008, 't_land': 41.84, 'impact_v': 3.65, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 39.4}
+      hard: {'seed': 7009, 't_land': 32.89, 'impact_v': 7.12, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 30.1}
+      hard: {'seed': 7011, 't_land': 44.62, 'impact_v': 3.98, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 42.2}
+      hard: {'seed': 7010, 't_land': 33.41, 'impact_v': 2.4, 'impact_on': 'robot', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 31.1}
+      hard: {'seed': 7013, 't_land': 35.31, 'impact_v': 6.85, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 32.5}
+      hard: {'seed': 7012, 't_land': 55.25, 'impact_v': 2.36, 'impact_on': 'robot', 'impact_tilt_deg': 3.0, 'go_arounds': 1, 'safety_reason': None, 't_fault': 52.9}
+      hard: {'seed': 7014, 't_land': 38.51, 'impact_v': 6.54, 'impact_on': 'floor', 'impact_tilt_deg': 64.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 35.8}
+      hard: {'seed': 7016, 't_land': 39.46, 'impact_v': 6.42, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 36.7}
+      hard: {'seed': 7019, 't_land': 29.59, 'impact_v': 5.43, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 27.0}
+      hard: {'seed': 7015, 't_land': 47.13, 'impact_v': 2.67, 'impact_on': 'robot', 'impact_tilt_deg': 3.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 44.8}
+      hard: {'seed': 7020, 't_land': 52.16, 'impact_v': 3.04, 'impact_on': 'robot', 'impact_tilt_deg': 6.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 49.8}
+      hard: {'seed': 7026, 't_land': 24.85, 'impact_v': 3.97, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 22.4}
+      hard: {'seed': 7017, 't_land': 49.76, 'impact_v': 4.65, 'impact_on': 'floor', 'impact_tilt_deg': 8.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 47.2}
+      hard: {'seed': 7022, 't_land': 41.3, 'impact_v': 3.28, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 1, 'safety_reason': 'ToF dead', 't_fault': 38.9}
+      hard: {'seed': 7024, 't_land': 29.55, 'impact_v': 6.04, 'impact_on': 'floor', 'impact_tilt_deg': 17.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 26.9}
+      hard: {'seed': 7023, 't_land': 48.46, 'impact_v': 4.79, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 46.0}
+      hard: {'seed': 7021, 't_land': 39.17, 'impact_v': 3.46, 'impact_on': 'robot', 'impact_tilt_deg': 3.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 36.8}
+      hard: {'seed': 7025, 't_land': 48.66, 'impact_v': 5.07, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 46.1}
+      hard: {'seed': 7027, 't_land': 39.99, 'impact_v': 6.57, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 37.3}
+      hard: {'seed': 7031, 't_land': 40.38, 'impact_v': 5.58, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 37.8}
+      hard: {'seed': 7032, 't_land': 39.28, 'impact_v': 6.75, 'impact_on': 'floor', 'impact_tilt_deg': 6.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 36.5}
+      hard: {'seed': 7034, 't_land': 34.71, 'impact_v': 7.41, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 31.9}
+      hard: {'seed': 7029, 't_land': 42.54, 'impact_v': 4.09, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 40.1}
+      hard: {'seed': 7030, 't_land': 33.18, 'impact_v': 6.46, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 30.5}
+      hard: {'seed': 7035, 't_land': 33.05, 'impact_v': 3.24, 'impact_on': 'robot', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 30.7}
+      hard: {'seed': 7033, 't_land': 41.14, 'impact_v': 3.5, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 38.8}
+      hard: {'seed': 7036, 't_land': 28.57, 'impact_v': 3.26, 'impact_on': 'robot', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 26.2}
+      hard: {'seed': 7038, 't_land': 25.72, 'impact_v': 6.52, 'impact_on': 'floor', 'impact_tilt_deg': 24.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 23.0}
+      hard: {'seed': 7037, 't_land': 47.87, 'impact_v': 6.35, 'impact_on': 'floor', 'impact_tilt_deg': 3.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 45.2}
+      hard: {'seed': 7041, 't_land': 52.46, 'impact_v': 3.32, 'impact_on': 'robot', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 50.1}
+      hard: {'seed': 7045, 't_land': 55.14, 'impact_v': 3.14, 'impact_on': 'robot', 'impact_tilt_deg': 17.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 52.8}
+      hard: {'seed': 7039, 't_land': 46.14, 'impact_v': 4.53, 'impact_on': 'robot', 'impact_tilt_deg': 4.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 43.6}
+      hard: {'seed': 7042, 't_land': 55.84, 'impact_v': 5.38, 'impact_on': 'floor', 'impact_tilt_deg': 5.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 53.2}
+      hard: {'seed': 7043, 't_land': 54.91, 'impact_v': 3.64, 'impact_on': 'robot', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 52.5}
+      hard: {'seed': 7040, 't_land': 50.43, 'impact_v': 6.02, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 47.8}
+      hard: {'seed': 7047, 't_land': 44.4, 'impact_v': 6.37, 'impact_on': 'floor', 'impact_tilt_deg': 3.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 41.7}
+      hard: {'seed': 7048, 't_land': 34.22, 'impact_v': 5.95, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 31.6}
+      hard: {'seed': 7052, 't_land': 38.62, 'impact_v': 5.58, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 36.0}
+      hard: {'seed': 7050, 't_land': 43.25, 'impact_v': 2.69, 'impact_on': 'robot', 'impact_tilt_deg': 3.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 40.9}
+      hard: {'seed': 7055, 't_land': 52.72, 'impact_v': 2.49, 'impact_on': 'robot', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 50.4}
+      hard: {'seed': 7051, 't_land': 43.86, 'impact_v': 4.84, 'impact_on': 'robot', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 41.3}
+      hard: {'seed': 7053, 't_land': 48.05, 'impact_v': 3.2, 'impact_on': 'robot', 'impact_tilt_deg': 10.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 45.7}
+      hard: {'seed': 7049, 't_land': 54.9, 'impact_v': 3.5, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 52.5}
+      hard: {'seed': 7056, 't_land': 48.6, 'impact_v': 4.71, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 46.1}
+      hard: {'seed': 7058, 't_land': 35.77, 'impact_v': 5.04, 'impact_on': 'floor', 'impact_tilt_deg': 4.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 33.2}
+      hard: {'seed': 7057, 't_land': 50.77, 'impact_v': 5.89, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 48.1}
+      hard: {'seed': 7060, 't_land': 44.08, 'impact_v': 4.47, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 41.6}
+      hard: {'seed': 7064, 't_land': 30.46, 'impact_v': 1.94, 'impact_on': 'robot', 'impact_tilt_deg': 4.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 28.2}
+      hard: {'seed': 7059, 't_land': 58.46, 'impact_v': 6.44, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 55.7}
+      hard: {'seed': 7065, 't_land': 44.72, 'impact_v': 2.02, 'impact_on': 'robot', 'impact_tilt_deg': 8.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 42.5}
+      hard: {'seed': 7069, 't_land': 43.33, 'impact_v': 4.28, 'impact_on': 'floor', 'impact_tilt_deg': 34.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 40.9}
+      hard: {'seed': 7061, 't_land': 58.99, 'impact_v': 6.64, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 56.3}
+      hard: {'seed': 7063, 't_land': 51.47, 'impact_v': 6.54, 'impact_on': 'floor', 'impact_tilt_deg': 3.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 48.8}
+      hard: {'seed': 7067, 't_land': 37.44, 'impact_v': 6.79, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 34.7}
+      hard: {'seed': 7068, 't_land': 33.79, 'impact_v': 6.42, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 31.1}
+      hard: {'seed': 7070, 't_land': 46.57, 'impact_v': 3.19, 'impact_on': 'robot', 'impact_tilt_deg': 10.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 44.2}
+      hard: {'seed': 7072, 't_land': 47.17, 'impact_v': 5.29, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 44.6}
+      hard: {'seed': 7073, 't_land': 36.56, 'impact_v': 3.51, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 34.2}
+      hard: {'seed': 7076, 't_land': 24.83, 'impact_v': 6.59, 'impact_on': 'floor', 'impact_tilt_deg': 3.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 22.1}
+      hard: {'seed': 7078, 't_land': 40.24, 'impact_v': 6.71, 'impact_on': 'floor', 'impact_tilt_deg': 3.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 37.5}
+      hard: {'seed': 7080, 't_land': 26.96, 'impact_v': 6.89, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 24.2}
+      hard: {'seed': 7075, 't_land': 55.48, 'impact_v': 2.1, 'impact_on': 'robot', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 53.2}
+      hard: {'seed': 7081, 't_land': 33.58, 'impact_v': 6.75, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 30.8}
+      hard: {'seed': 7079, 't_land': 58.9, 'impact_v': 3.72, 'impact_on': 'robot', 'impact_tilt_deg': 4.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 56.5}
+      hard: {'seed': 7083, 't_land': 46.54, 'impact_v': 4.51, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 44.1}
+      hard: {'seed': 7088, 't_land': 27.14, 'impact_v': 6.66, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 24.4}
+      hard: {'seed': 7090, 't_land': 21.77, 'impact_v': 4.91, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 19.2}
+      hard: {'seed': 7084, 't_land': 37.05, 'impact_v': 4.46, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 34.6}
+      hard: {'seed': 7086, 't_land': 32.03, 'impact_v': 4.36, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 29.6}
+      hard: {'seed': 7091, 't_land': 28.84, 'impact_v': 4.29, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 26.4}
+      hard: {'seed': 7087, 't_land': 40.95, 'impact_v': 2.77, 'impact_on': 'robot', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 38.6}
+      hard: {'seed': 7093, 't_land': 32.35, 'impact_v': 6.44, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 29.6}
+      hard: {'seed': 7092, 't_land': 50.7, 'impact_v': 3.67, 'impact_on': 'robot', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 48.3}
+      hard: {'seed': 7094, 't_land': 43.82, 'impact_v': 6.16, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 41.1}
+      hard: {'seed': 7099, 't_land': 44.9, 'impact_v': 4.0, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 42.5}
+      hard: {'seed': 7097, 't_land': 41.46, 'impact_v': 6.45, 'impact_on': 'floor', 'impact_tilt_deg': 3.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 38.7}
+      hard: {'seed': 7096, 't_land': 32.18, 'impact_v': 6.59, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 29.5}
+      hard: {'seed': 7095, 't_land': 56.23, 'impact_v': 3.63, 'impact_on': 'robot', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': 53.8}
+s13_f_tof              11       0            85            4       0             1.18           {'ToF dead': 89}
+      hard: {'seed': 7015, 't_land': 48.09, 'impact_v': 0.81, 'impact_on': 'floor', 'impact_tilt_deg': 6.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 44.8}
+      hard: {'seed': 7037, 't_land': 53.04, 'impact_v': 1.18, 'impact_on': 'floor', 'impact_tilt_deg': 9.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 45.2}
+      hard: {'seed': 7045, 't_land': 57.69, 'impact_v': 1.08, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 52.8}
+      hard: {'seed': 7078, 't_land': 46.43, 'impact_v': 0.5, 'impact_on': 'floor', 'impact_tilt_deg': 69.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 37.5}
+s13_f_tofstuck         10       1            82            7       0             6.40           {'ToF dead': 89}
+      hard: {'seed': 7014, 't_land': 45.61, 'impact_v': 0.54, 'impact_on': 'floor', 'impact_tilt_deg': 42.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 35.8}
+      hard: {'seed': 7022, 't_land': 46.29, 'impact_v': 1.25, 'impact_on': 'floor', 'impact_tilt_deg': 4.0, 'go_arounds': 1, 'safety_reason': 'ToF dead', 't_fault': 38.9}
+      hard: {'seed': 7031, 't_land': 44.43, 'impact_v': 0.96, 'impact_on': 'floor', 'impact_tilt_deg': 139.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 37.8}
+      hard: {'seed': 7050, 't_land': 45.11, 'impact_v': 1.66, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 40.9}
+      hard: {'seed': 7060, 't_land': 47.14, 'impact_v': 4.39, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 41.6}
+      hard: {'seed': 7059, 't_land': 60.34, 'impact_v': 6.4, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 55.7}
+      hard: {'seed': 7065, 't_land': 53.27, 'impact_v': 1.57, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 42.5}
+s13_final              94       4             2            0       0             0.18           {'budget': 2}
+s13_wind1.5            63       2            35            0       0             0.24           {'budget': 35}
+s13_worst              71       5            22            1       1             0.90           {'budget': 24}
+      hard: {'seed': 4025, 't_land': 172.28, 'impact_v': 0.9, 'impact_on': 'floor', 'impact_tilt_deg': 91.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
