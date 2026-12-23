@@ -108,7 +108,8 @@ class WindowSurfaceEstimator(NaiveEstimator):
     is used unchanged (the landing guidance was tuned on it)."""
     surface_aware = True
 
-    slope_wait = 40                                   # samples, see _slope_net (0 = as in v6.1)
+    imu_check = True                                  # see _imu_check
+    slope_wait = 0                                    # samples, see _slope_net (0: s15 showed no gain from waiting)
 
     def __init__(self, start, W=80, score=4.5, d_min=0.02, tof_std=0.004, tof_rel=0.01, acc_sd=0.5,
                  bias_sd=0.05, v_infl=0.15, h_follow=0.8, lift_n=3, h_lift=0.08, chi_max=2.5,
@@ -125,6 +126,7 @@ class WindowSurfaceEstimator(NaiveEstimator):
         # safety nets (22/12, evening): see _slope_net and _rest
         self.hh, self.last_h, self.n_low, self.n_slope_fix, self.n_rest = [], 1.0, 0, 0, 0
         self.baro0, self.t_blind, self.hist, self.n_up = None, 0.0, [], 0
+        self.vref, self.n_dis, self.n_imu_clamp = 0.0, 0, 0
         self._restart(0.3)
 
     # ------------------------------------------------------------------ safety nets
@@ -158,6 +160,21 @@ class WindowSurfaceEstimator(NaiveEstimator):
         self._restart(0.15, 0.02)
         self.hh = []
         self.n_slope_fix += 1
+
+    def _imu_check(self, acc_z, dt, up=0.15, down=0.30, tau=1.5, n_max=100):
+        """The vertical speed cannot change without an acceleration. vref = IMU integral that follows the filter slowly
+        (tau). When the beam slides over the edge of the robot the ToF makes the filter believe in a climb; the
+        controller then cuts the thrust and the drone falls (23/12). The IMU felt nothing, so limit the difference.
+        If they disagree for 1 s the IMU integral is the wrong one (after a bump): start it again."""
+        self.vref += (acc_z - self.bias) * dt
+        d = self.v[2] - self.vref
+        self.n_dis = self.n_dis + 1 if d > up or d < -down else 0
+        if self.n_dis > n_max:
+            self.vref, self.n_dis = self.v[2], 0
+        elif self.n_dis:
+            self.v[2] = self.vref + (up if d > up else -down)
+            self.n_imu_clamp += 1
+        self.vref += dt / tau * (self.v[2] - self.vref)
 
     def _rest(self, h):
         """True while the feet are on something (ToF < 4.5 cm, or blind after having been that low) for 0.15 s:
@@ -328,6 +345,7 @@ class WindowSurfaceEstimator(NaiveEstimator):
                 self.p[2] = h + self.surf
             if self._valid < self.lift_n:
                 self.v[:] = 0.0
+                self.vref = 0.0
                 self.v_rel[:] = 0.0
                 if self.over_robot and self.n_rest:            # the walking robot carries us
                     self.v[:2] = self.v_robot
@@ -357,6 +375,7 @@ class WindowSurfaceEstimator(NaiveEstimator):
             else:
                 self.v[:2] *= 1.0 - 1.0 * dt         # whole Flow deck dead: fly level, the drag does the rest
             self._restart(0.3, 0.3)
+            self.vref = self.v[2]
             return self.p.copy(), self.v.copy()
         lim = self.h_follow + (0.05 if self.follow else 0.0)
         follow = self.over_robot and self.height_above_surface() < lim
@@ -375,6 +394,8 @@ class WindowSurfaceEstimator(NaiveEstimator):
             if self.over_robot:
                 v_xy = v_xy + self.v_robot
             self.v[:2] += self.k_v * (v_xy - self.v[:2])
+        if self.imu_check:
+            self._imu_check(acc[2], dt)
         return self.p.copy(), self.v.copy()
 
 

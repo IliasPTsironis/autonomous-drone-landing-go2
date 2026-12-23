@@ -32,11 +32,22 @@ class ToFCheck:
 
 class Descent:
     """Blind vertical descent on the ToF (the same few lines run on the PC and in the onboard app). If the floor
-    suddenly comes > 15 cm closer, the robot has walked under us: climb a little and wait until it has gone."""
+    suddenly comes > 15 cm closer, the robot has walked under us: climb a little and LEAVE sideways. Waiting does not
+    work: over its back the flow camera sees the back standing still, so we would travel along with it."""
 
-    def __init__(self, jump=0.15, t_wait=6.0):
+    def __init__(self, jump=0.15, t_wait=10.0):
         self.jump, self.t_wait, self.buf, self.t_block, self.n = jump, t_wait, [], None, 0
-        self.h_ok, self.t_ok = None, -1.0
+        self.h_ok, self.t_ok, self.t_free = None, -1.0, -9.0
+
+    def sideways(self, t, u=None, v=0.5):
+        """Horizontal velocity: leave while the robot is under us and for 0.8 s after its edge; try another direction
+        every 2.5 s (the robot may be walking the same way)."""
+        if self.t_block is None and t - self.t_free > 0.8:
+            return np.zeros(2)
+        u = np.array([1.0, 0.0]) if u is None or not np.any(u) else np.asarray(u, float)
+        k = 0 if self.t_block is None else int((t - self.t_block) / 2.5) % 4
+        c, s = ((1, 0), (0, 1), (-1, 0), (0, -1))[k]
+        return v * np.array([c * u[0] - s * u[1], s * u[0] + c * u[1]])
 
     @property
     def blocked(self):
@@ -59,7 +70,9 @@ class Descent:
         if old - h > self.jump and self.n < 4:
             self.t_block, self.buf, self.n = t, [h], self.n + 1
         elif h - old > self.jump and self.t_block is not None:
-            self.t_block, self.buf = None, [h]
+            self.t_block, self.buf, self.t_free = None, [h], t
+        if self.t_block is None and t - self.t_free < 0.8:
+            return 0.0
         if self.t_block is not None:
             if t - self.t_block < self.t_wait:
                 return 0.3 if h < 0.5 else 0.0
@@ -81,7 +94,7 @@ class Safety:
     def __init__(self, h_min=0.35, ceiling=2.7, leash=2.5, t_link_hold=1.5, t_link_land=5.0, t_budget=165.0,
                  max_goaround=4, clear_robot=1.0, v_clear=0.45, tilt_max_deg=60.0):
         self.h_min, self.ceiling, self.leash = h_min, ceiling, leash
-        self.home, self.exit = None, None
+        self.home, self.exit, self.exit_cam, self.retreated = None, None, None, False
         self.t_link_hold, self.t_link_land, self.t_budget = t_link_hold, t_link_land, t_budget
         self.max_goaround, self.clear_robot, self.v_clear = max_goaround, clear_robot, v_clear
         self.c_tilt = np.cos(np.radians(tilt_max_deg))
@@ -124,7 +137,15 @@ class Safety:
             near = lost < 3.0
         # sent along with every setpoint, for the onboard app: which way to leave if the radio dies now
         self.exit = exit_direction(rel, v_rob) if rel is not None and d < 1.0 else None
+        if self.exit is None and m.coarse is not None and t - m.t_coarse < 3.0:      # seen by the CNN only
+            rc = pos[:2] - np.asarray(m.coarse, float)[:2]
+            if np.linalg.norm(rc) < 1.5:
+                self.exit = exit_direction(rc, None)
         landing = near and d < 0.20 and m.state in ("TRACK", "BLIND", "GOAROUND")
+
+        gap = t - t_frame
+        if gap < 0.7:                                   # the last direction that we still trust
+            self.exit_cam, self.retreated = self.exit, False
 
         # ---- reasons to give up the mission
         final = m.state == "BLIND" or (landing and h_pad < 0.3)
@@ -132,7 +153,6 @@ class Safety:
             self._land(t, "budget")
         if m.n_goaround >= self.max_goaround and m.state != "GOAROUND" and not final:
             self._land(t, "go-arounds")
-        gap = t - t_frame
         if gap > self.t_link_land:
             self._land(t, "camera link")
         if h is None and t - self.t_tof > 0.5 and not (landing and self.h_last < 0.06):
@@ -142,11 +162,15 @@ class Safety:
             over = near and d < 0.6 and h_pad < 0.9
             return self._landing(t, v, pos, h, rel if near or lost < 8.0 else None, v_rob if rel is not None else None, over)
 
-        if gap > self.t_link_hold:                      # blind: do not follow a guess, wait higher up
+        hold = max(self.t_link_hold, 4.5 * getattr(m, "T_frame", 0.1))      # a slow stream is not a dead one
+        if gap > hold:                      # blind: do not follow a guess, wait higher up
             self._note("link hold")
-            v[:2] = 0.0
+            # over the robot "hover" means riding along on its back (flow), so first step aside for 2.5 s
+            away = self.exit_cam is not None and gap < hold + 2.5
+            v[:2] = self.v_clear * self.exit_cam if away else 0.0
             v[2] = 0.3 if (h is not None and h < 0.8) else 0.0
             yaw_rate = 0.0
+            self.retreated |= away
 
         # ---- continuous limits
         if h is not None and not landing:
@@ -181,7 +205,7 @@ class Safety:
     def _landing(self, t, v, pos, h, rel, v_rob, over=False):
         """CLEAR: away from the robot, at a safe height -> DOWN: straight down on the ToF -> CUT."""
         if self.mode == "CLEAR":
-            d = np.inf if rel is None else float(np.linalg.norm(rel))
+            d = np.inf if rel is None or self.retreated else float(np.linalg.norm(rel))
             if self.dir is None:
                 self.dir = exit_direction(rel, v_rob) if rel is not None else np.zeros(2)
             blind = h is None and t - self.t_tof > 0.3
@@ -202,7 +226,7 @@ class Safety:
             hit = self.n_firm >= 15
             if t - self.press > 1.0:
                 self.press, self.t_press = None, t       # we did move: still in the air
-        if self.n_low >= 10 or hit or (self.h_last < 0.10 and self.bump and not self.descent.blocked):
+        if self.n_low >= 10 or hit or (self.h_last < 0.06 and self.bump and not self.descent.blocked):
             self.mode = "CUT"
             return np.zeros(3), 0.0, True
-        return np.array([0.0, 0.0, vz if self.press is None else -0.6]), 0.0, False
+        return np.r_[self.descent.sideways(t, self.dir), vz if self.press is None else -0.6], 0.0, False

@@ -112,6 +112,7 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
         drone = SimDrone(rng, [pad0[0], pad0[1], pad0[2] + CF_BOTTOM])
     est = make_estimator(args.estimator, [0.0, 0.0, CF_BOTTOM])
     est.slope_wait = args.slope_wait
+    est.imu_check = not args.no_imu_check
     flow = FlowDeck(rng)
     lim = args.arena / 2 - 0.7
     free_time = float(rng.uniform(*args.free_time))
@@ -507,7 +508,7 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     res["n_ghosts"], res["n_out"] = mission.n_ghosts, mission.n_out
     if saf is not None:
         res["safety"] = saf.counts
-    for k in ("n_rest", "n_slope_fix"):
+    for k in ("n_rest", "n_slope_fix", "n_imu_clamp"):
         if hasattr(est, k):
             res[k] = getattr(est, k)
     res["n_commit_lost"] = mission.n_commit_lost
@@ -605,7 +606,8 @@ def make_parser():
                     help="step 7: factor on the IMM process noise (T1: 0.1-0.2 = consistent covariance)")
     ap.add_argument("--pos-lead", type=float, default=None,
                     help="prediction lead of the position target (s); default = old 0.05, 0 removes the forward landing bias")
-    ap.add_argument("--slope-wait", type=int, default=40, help="height estimator: samples before a fast climb seen by the ToF is believed (0 = v6.1)")
+    ap.add_argument("--no-imu-check", action="store_true", help="height estimator: without the IMU check of the vertical speed (v6.2)")
+    ap.add_argument("--slope-wait", type=int, default=0, help="height estimator: samples before a fast climb seen by the ToF is believed (0 = v6.1)")
     ap.add_argument("--safety", action="store_true", help="safety layer (safety.py)")
     ap.add_argument("--t-budget", type=float, default=165.0, help="safety: land by itself after this flight time (s)")
     ap.add_argument("--fault", default=None, metavar="KIND[@START[:DURATION]]",
