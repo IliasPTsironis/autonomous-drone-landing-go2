@@ -17,9 +17,10 @@ import numpy as np
 
 
 class ToFCheck:
-    """A live laser sensor always jitters by some mm. The same value for 0.4 s = frozen sensor -> treat as dead."""
+    """A live laser sensor always jitters by some mm. The same value for 0.15 s = frozen sensor -> treat as dead
+    (and the estimator forgets those samples, see rollback)."""
 
-    def __init__(self, n=40, eps=5e-4):
+    def __init__(self, n=15, eps=5e-4):
         self.n, self.eps, self.buf, self.dead = n, eps, [], False
 
     def __call__(self, tof):
@@ -35,11 +36,24 @@ class Descent:
 
     def __init__(self, jump=0.15, t_wait=6.0):
         self.jump, self.t_wait, self.buf, self.t_block, self.n = jump, t_wait, [], None, 0
+        self.h_ok, self.t_ok = None, -1.0
+
+    @property
+    def blocked(self):
+        """The robot is right under us: whatever the ToF says, this is not a touchdown."""
+        return self.t_block is not None
 
     def __call__(self, t, h, v_slow=-0.15, v_fast=-0.3, v_blind=-0.25):
         if h is None:
-            self.buf = []
-            return v_blind
+            if self.h_ok is not None and t - self.t_ok < 0.3 and self.h_ok > 0.10:
+                h = 0.0                                # 30 cm, then nothing: something is closer than the 3 cm limit
+            elif self.t_block is not None and t - self.t_block < 1.0:
+                return 0.3
+            else:
+                self.buf = []
+                return v_blind
+        else:
+            self.h_ok, self.t_ok = h, t
         old = self.buf[0] if self.buf else h
         self.buf = (self.buf + [h])[-4:]
         if old - h > self.jump and self.n < 4:
@@ -75,8 +89,7 @@ class Safety:
         self.t_tof = 0.0; self.h_last = 0.0; self.n_tilt = 0; self.airborne = False
         self.counts = {}
         self.dir, self.descent = None, Descent()
-        self.n_low = 0
-        self.soft = 0
+        self.n_low, self.press, self.t_press, self.n_firm = 0, None, 0.0, 0
 
     def _note(self, k):
         self.counts[k] = self.counts.get(k, 0) + 1
@@ -85,7 +98,7 @@ class Safety:
         if self.mode == "OK":
             self.mode, self.reason, self.t_mode = "CLEAR", why, t
 
-    def step(self, t, v, yaw_rate, m, pos, h, r22, t_frame, impact=False, on_ground=False):
+    def step(self, t, v, yaw_rate, m, pos, h, r22, t_frame, impact=False, on_ground=False, support=0.0):
         """v: commanded velocity (3,), m: LandingMission, pos: own estimate, h: ToF height or None, r22: cos(tilt),
         t_frame: time of the last camera frame. Returns (v, yaw_rate, cut)."""
         v = np.array(v, float)
@@ -122,11 +135,12 @@ class Safety:
         gap = t - t_frame
         if gap > self.t_link_land:
             self._land(t, "camera link")
-        if h is None and t - self.t_tof > 1.0 and not (landing and self.h_last < 0.06):
+        if h is None and t - self.t_tof > 0.5 and not (landing and self.h_last < 0.06):
             self._land(t, "ToF dead")
         if self.mode != "OK":
-            self.hit, self.bump = on_ground and t - self.t_tof > 1.0 and t - self.t_mode > 0.8, impact
-            return self._landing(t, v, pos, h, rel if near or lost < 8.0 else None, v_rob if rel is not None else None)
+            self.light, self.support, self.bump = on_ground and t - self.t_tof > 0.5 and t - self.t_mode > 0.8, support, impact
+            over = near and d < 0.6 and h_pad < 0.9
+            return self._landing(t, v, pos, h, rel if near or lost < 8.0 else None, v_rob if rel is not None else None, over)
 
         if gap > self.t_link_hold:                      # blind: do not follow a guess, wait higher up
             self._note("link hold")
@@ -147,9 +161,9 @@ class Safety:
         if h is not None and h > self.ceiling and self.h_last > self.ceiling:
             self._note("ceiling")
             v[2] = min(v[2], -0.2)
-        if h is None and t - self.t_tof > 0.3 and not (landing and self.h_last < 0.06):
-            self._note("no ToF")
-            v[2] = -0.3
+        if h is None and t - self.t_tof > 0.1 and not (landing and self.h_last < 0.06):
+            self._note("no ToF")                      # stop, wait half a second for it to come back, then land
+            v[:] = 0.0
         # leash: the odometry drifts by metres in a minute (over the robot the camera of the Flow deck sees the robot,
         # not the floor), so a fence in odometry coordinates is meaningless. What we do know is how far we have flown
         # since we last saw the robot, which itself stays in the flying area.
@@ -164,7 +178,7 @@ class Safety:
             v[:2] -= (v[:2] @ e) * e / d_h ** 2
         return v, yaw_rate, False
 
-    def _landing(self, t, v, pos, h, rel, v_rob):
+    def _landing(self, t, v, pos, h, rel, v_rob, over=False):
         """CLEAR: away from the robot, at a safe height -> DOWN: straight down on the ToF -> CUT."""
         if self.mode == "CLEAR":
             d = np.inf if rel is None else float(np.linalg.norm(rel))
@@ -174,12 +188,21 @@ class Safety:
             if d > (0.5 if blind else self.clear_robot) or t - self.t_mode > (2.0 if blind else 6.0):
                 self.mode, self.t_mode = "DOWN", t
             else:
-                up = 0.0 if blind else (0.4 if (h is None or h < 0.8) else 0.0)
+                up = (0.3 if over else 0.0) if blind else (0.4 if (h is None or h < 0.8) else 0.0)
                 fast = self.v_clear if h is None or h > 0.3 else 0.15
                 return np.r_[fast * self.dir, up], 0.0, False
         # touchdown: ToF under its 3 cm limit for 0.1 s after having been low; without a ToF, low thrust and no motion
-        self.n_low = self.n_low + 1 if (h is None and self.h_last < 0.06) or (h is not None and h < 0.03) else 0
-        if self.n_low >= 10 or self.hit or (self.h_last < 0.10 and self.bump):
+        vz = self.descent(t, h, v_blind=-0.15 if self.h_last < 0.1 else -0.25)
+        self.n_low = self.n_low + 1 if not self.descent.blocked and ((h is None and self.h_last < 0.06) or (h is not None and h < 0.03)) else 0
+        if self.press is None and self.light and t > self.t_press + 1.0:
+            self.press, self.n_firm = t, 0             # maybe down: press gently and see if we move
+        hit = False
+        if self.press is not None:
+            self.n_firm = self.n_firm + 1 if self.support > 1.0 else 0
+            hit = self.n_firm >= 15
+            if t - self.press > 1.0:
+                self.press, self.t_press = None, t       # we did move: still in the air
+        if self.n_low >= 10 or hit or (self.h_last < 0.10 and self.bump and not self.descent.blocked):
             self.mode = "CUT"
             return np.zeros(3), 0.0, True
-        return np.array([0.0, 0.0, self.descent(t, h, v_blind=-0.15 if self.h_last < 0.1 else -0.25)]), 0.0, False
+        return np.array([0.0, 0.0, vz if self.press is None else -0.6]), 0.0, False

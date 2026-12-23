@@ -128,8 +128,9 @@ class DynDrone:
                     v_cmd = np.array([u[0], u[1], 0.4 if h is not None and h < 0.8 and self.exit is not None else 0.0])
                 else:
                     v_cmd = np.array([0.0, 0.0, self._descent(self.t, h, v_blind=-0.15)])
-                self._td = self._td + 1 if (h is None and self._h_low < 0.06) or (h is not None and h < 0.03) else 0
-                if age > 3.5 and (self._td >= 10 or (h is None and self._h_low < 0.15 and self.on_ground())):
+                self._td = self._td + 1 if not self._descent.blocked and ((h is None and self._h_low < 0.06) or (h is not None and h < 0.03)) else 0
+                # already standing on something when the link died (or down after the descent): motors off
+                if self._td >= 10 or (age > 3.5 and h is None and self._h_low < 0.15 and self.on_ground()):
                     self.stop_motors()
         if not self.stopped:
             self.plant.command(self.t, v_cmd, float(np.clip(yaw_rate, -self.yaw_rate_max, self.yaw_rate_max)))

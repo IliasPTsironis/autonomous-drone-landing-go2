@@ -206,13 +206,16 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
             meas = flow.measure(io, drone, go2.v_world, DT)
             F_on = fault is not None and fault[1] <= t < fault[2]
             if F_on and fault[0] == "tof":
-                meas["tof"], meas["flow_px"] = None, None                # sensor dead
+                meas["tof"] = None                                       # laser dead, flow camera alive
+            if F_on and fault[0] == "flowdeck":
+                meas["tof"], meas["flow_px"] = None, None                # whole deck dead (loose connector)
             if F_on and fault[0] == "tofstuck":
                 meas["tof"] = 1.2                                        # sensor frozen on one value
             if saf is not None:
+                was_dead = tof_check.dead
                 meas["tof"] = tof_check(meas["tof"])
-                if tof_check.dead:
-                    meas["flow_px"] = None
+                if tof_check.dead and not was_dead and hasattr(est, "rollback"):
+                    est.rollback(tof_check.n + 1)
             drone._h = None if meas["tof"] is None else meas["tof"] * drone.R()[2, 2]
             drone.radio_ok = not (F_on and fault[0] == "radio")
             est_pos, v_est = est.step(drone.imu_acc(), meas, drone.R(), DT)
@@ -292,7 +295,7 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                 was = saf.mode
                 v_cmd, yaw_rate, cut = saf.step(t, v_cmd, yaw_rate, mission, est_pos, drone._h, drone.R()[2, 2], t_frame_ok,
                                                 impact=float(np.linalg.norm(drone.imu_acc())) > 12.0,
-                                                on_ground=drone.on_ground())
+                                                on_ground=drone.on_ground(), support=drone._sup)
                 if was != saf.mode and "safety_reason" not in res:
                     res["safety_reason"], res["t_safety"] = saf.reason, round(t, 2)
                 if cut and not drone.stopped:
@@ -604,7 +607,7 @@ def make_parser():
     ap.add_argument("--safety", action="store_true", help="safety layer (safety.py)")
     ap.add_argument("--t-budget", type=float, default=165.0, help="safety: land by itself after this flight time (s)")
     ap.add_argument("--fault", default=None, metavar="KIND[@START[:DURATION]]",
-                    help="fault injection: camera | radio | tof | tofstuck, at a random time of the search / landing or at START")
+                    help="fault injection: camera | radio | tof | tofstuck (laser only) | flowdeck (laser and flow), at a random time of the search / landing or at START")
     ap.add_argument("--link-loss", choices=["firmware", "onboard"], default="firmware",
                     help="what the drone does alone when the radio is lost: stock firmware (motors off after 2 s) or our onboard landing")
     ap.add_argument("--fixed-windows", action="store_true",

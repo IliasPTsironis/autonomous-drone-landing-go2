@@ -122,7 +122,7 @@ class WindowSurfaceEstimator(NaiveEstimator):
         self.bias, self.var_b = 0.0, bias_sd ** 2
         # safety nets (22/12, evening): see _slope_net and _rest
         self.hh, self.last_h, self.n_low, self.n_slope_fix, self.n_rest = [], 1.0, 0, 0, 0
-        self.baro0, self.t_blind = None, 0.0
+        self.baro0, self.t_blind, self.hist, self.n_up = None, 0.0, [], 0
         self._restart(0.3)
 
     # ------------------------------------------------------------------ safety nets
@@ -144,7 +144,13 @@ class WindowSurfaceEstimator(NaiveEstimator):
         r = y - y.mean() - k * x
         sig = self.tof_std + self.tof_rel * float(y.mean())
         if np.abs(r).max() > 4.0 * sig + 0.01 or abs(k) < gap or abs(k - self.v[2]) < gap:
+            self.n_up = 0
             return
+        if k > self.v[2]:                             # "we climb": wrong here = thrust cut. The beam sliding down the side
+            self.n_up += 1                            # of the robot looks the same for 0.3 s, so wait for 0.4 s more
+            if self.n_up < 40:
+                return
+        self.n_up = 0
         self.v[2] = k
         self.surf = self.p[2] - h
         self._restart(0.15, 0.02)
@@ -284,15 +290,28 @@ class WindowSurfaceEstimator(NaiveEstimator):
         self.p[2] += self.alpha * r
         self.v[2] += self.beta / dt * r
 
+    def rollback(self, n):
+        """The last n ToF samples turned out to be false (frozen sensor): go back to before them, IMU only since."""
+        if self.sitting or len(self.hist) < n:
+            return
+        z, v, self.bias, self.surf = self.hist[-n][:4]
+        for *_, a, dt in self.hist[-n:]:
+            v += (a - self.bias) * dt
+            z += v * dt
+        self.p[2], self.v[2] = z, v
+        self._restart(0.2, 0.05)
+
     def shift_z(self, d):
         """Move the height origin by d (an absolute reference was seen); nothing relative changes."""
         self.p[2] += d
         self.surf += d
         self.x[0] += d
+        self.hist = [(q[0] + d, *q[1:3], q[3] + d, *q[4:]) for q in self.hist]
         self.sf = [s + d for s in self.sf]
 
     def step(self, acc, meas, R, dt):
         h = None if meas["tof"] is None else meas["tof"] * R[2, 2]
+        self.hist = (self.hist + [(self.p[2], self.v[2], self.bias, self.surf, float(np.clip(acc[2], -self.ACC_DOWN, self.ACC_UP)), dt)])[-60:]
         acc = np.array([np.clip(acc[0], -self.ACC_XY, self.ACC_XY), np.clip(acc[1], -self.ACC_XY, self.ACC_XY),
                         np.clip(acc[2], -self.ACC_DOWN, self.ACC_UP)])
         if not self.sitting and self._rest(h):       # touched down (pad, robot or floor): same rule as at take-off
@@ -321,14 +340,20 @@ class WindowSurfaceEstimator(NaiveEstimator):
             self.baro0 = baro - self.p[2] if self.baro0 is None else self.baro0 + 0.005 * (baro - self.p[2] - self.baro0)
         self.v[:2] += acc[:2] * dt
         self.p[:2] += self.v[:2] * dt
-        if self.t_blind > 0.5 and self.baro0 is not None and baro is not None:
+        if self.t_blind > 0.3 and self.baro0 is not None and baro is not None:
             # ToF dead in the air: IMU + barometer (2nd-order complementary filter, 1 rad/s), so that at least the
             # vertical speed does not run away
-            e = np.clip(baro - self.baro0 - self.p[2], -0.5, 0.5)
+            e = np.clip(baro - self.baro0 - self.p[2], -1.5, 1.5)
             self.bias -= 0.05 * e * dt
             self.v[2] += (acc[2] - self.bias + 1.0 * e) * dt
             self.p[2] += (self.v[2] + 1.6 * e) * dt
-            self.v[:2] *= 1.0 - 0.3 * dt             # no flow either: let the drift estimate fade
+            hs = self.height_above_surface()
+            if meas["flow_px"] is not None and hs > 0.7:         # the flow sensor is a separate chip: with a rough height
+                # it still tells when we stand still. Not lower: an error of 30 cm there multiplies the speed.
+                v_xy = R[:2, :2] @ (meas["flow_px"] * FOV / NPIX / dt * hs)
+                self.v[:2] += self.k_v * (v_xy - self.v[:2])
+            else:
+                self.v[:2] *= 1.0 - 1.0 * dt         # whole Flow deck dead: fly level, the drag does the rest
             self._restart(0.3, 0.3)
             return self.p.copy(), self.v.copy()
         lim = self.h_follow + (0.05 if self.follow else 0.0)
