@@ -108,6 +108,8 @@ class WindowSurfaceEstimator(NaiveEstimator):
     is used unchanged (the landing guidance was tuned on it)."""
     surface_aware = True
 
+    slope_wait = 40                                   # samples, see _slope_net (0 = as in v6.1)
+
     def __init__(self, start, W=80, score=4.5, d_min=0.02, tof_std=0.004, tof_rel=0.01, acc_sd=0.5,
                  bias_sd=0.05, v_infl=0.15, h_follow=0.8, lift_n=3, h_lift=0.08, chi_max=2.5,
                  jump_min=0.04, jump_sigma=5.0, confirm=2, **kw):
@@ -148,7 +150,7 @@ class WindowSurfaceEstimator(NaiveEstimator):
             return
         if k > self.v[2]:                             # "we climb": wrong here = thrust cut. The beam sliding down the side
             self.n_up += 1                            # of the robot looks the same for 0.3 s, so wait for 0.4 s more
-            if self.n_up < 40:
+            if self.n_up < self.slope_wait:
                 return
         self.n_up = 0
         self.v[2] = k
