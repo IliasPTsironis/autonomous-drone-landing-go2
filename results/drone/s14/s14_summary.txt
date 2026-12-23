@@ -1,0 +1,27 @@
+                     landed  missed  safe floor landing  hard hit  no end   hardest touch (m/s)  why it gave up
+s14_cam2fps            49       7            40            4       0             3.17           {'budget': 43, 'tumble': 1}
+      hard: {'seed': 4033, 't_land': 91.35, 'impact_v': 3.17, 'impact_on': 'floor', 'impact_tilt_deg': 52.0, 'go_arounds': 1, 'safety_reason': 'tumble', 't_fault': None}
+      hard: {'seed': 4034, 't_land': 170.42, 'impact_v': 0.61, 'impact_on': 'floor', 'impact_tilt_deg': 94.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+      hard: {'seed': 4056, 't_land': 173.62, 'impact_v': 0.64, 'impact_on': 'floor', 'impact_tilt_deg': 153.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+      hard: {'seed': 4093, 't_land': 172.29, 'impact_v': 0.93, 'impact_on': 'floor', 'impact_tilt_deg': 97.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+s14_f_camera           15       0            80            5       0             2.44           {'camera link': 85}
+      hard: {'seed': 8015, 't_land': 39.37, 'impact_v': 0.74, 'impact_on': 'floor', 'impact_tilt_deg': 90.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 26.8}
+      hard: {'seed': 8038, 't_land': 50.34, 'impact_v': 0.65, 'impact_on': 'floor', 'impact_tilt_deg': 131.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 37.3}
+      hard: {'seed': 8063, 't_land': 63.32, 'impact_v': 2.41, 'impact_on': 'floor', 'impact_tilt_deg': 166.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 52.8}
+      hard: {'seed': 8075, 't_land': 44.56, 'impact_v': 0.86, 'impact_on': 'floor', 'impact_tilt_deg': 99.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 30.8}
+      hard: {'seed': 8091, 't_land': 35.17, 'impact_v': 2.44, 'impact_on': 'floor', 'impact_tilt_deg': 41.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 26.0}
+s14_f_flowdeck         12       0            87            1       0             1.28           {'ToF dead': 88}
+      hard: {'seed': 8042, 't_land': 51.03, 'impact_v': 1.28, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 44.8}
+s14_f_radio            12       0            87            1       0             0.85           {'ToF dead': 85, 'tumble': 1}
+      hard: {'seed': 8023, 't_land': 53.8, 'impact_v': 0.85, 'impact_on': 'floor', 'impact_tilt_deg': 102.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 40.9}
+s14_f_tof              12       0            87            1       0             0.60           {'ToF dead': 88}
+      hard: {'seed': 8009, 't_land': 52.42, 'impact_v': 0.34, 'impact_on': 'floor', 'impact_tilt_deg': 87.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 47.3}
+s14_f_tofstuck         12       0            86            2       0             0.83           {'ToF dead': 88}
+      hard: {'seed': 8065, 't_land': 51.4, 'impact_v': 0.26, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 44.9}
+      hard: {'seed': 8075, 't_land': 38.82, 'impact_v': 0.83, 'impact_on': 'floor', 'impact_tilt_deg': 65.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 30.8}
+s14_final              98       2             0            0       0              nan           {}
+s14_wind1.5            46       7            45            1       1             0.55           {'budget': 45, 'ToF dead': 2}
+      hard: {'seed': 4002, 't_land': 173.78, 'impact_v': 0.55, 'impact_on': 'floor', 'impact_tilt_deg': 86.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+s14_worst              68       5            24            2       1             1.02           {'budget': 27}
+      hard: {'seed': 4007, 't_land': 171.6, 'impact_v': 1.02, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 1, 'safety_reason': 'budget', 't_fault': None}
+      hard: {'seed': 4064, 't_land': 171.47, 'impact_v': 0.82, 'impact_on': 'floor', 'impact_tilt_deg': 91.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
