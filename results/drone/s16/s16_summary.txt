@@ -1,0 +1,18 @@
+                     landed  missed  safe floor landing  hard hit  no end   hardest touch (m/s)  why it gave up
+s16_cam2fps            63       3            34            0       0             0.22           {'budget': 34}
+s16_f_camera           16       0            82            2       0             0.97           {'camera link': 84}
+      hard: {'seed': 8014, 't_land': 53.83, 'impact_v': 0.77, 'impact_on': 'floor', 'impact_tilt_deg': 98.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 43.0}
+      hard: {'seed': 8031, 't_land': 34.45, 'impact_v': 0.97, 'impact_on': 'floor', 'impact_tilt_deg': 91.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 21.7}
+s16_f_flowdeck         13       0            86            1       0             1.03           {'ToF dead': 87}
+      hard: {'seed': 8037, 't_land': 43.32, 'impact_v': 1.03, 'impact_on': 'floor', 'impact_tilt_deg': 91.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 35.9}
+s16_f_radio            13       0            86            1       0             2.51           {'ToF dead': 84, 'tumble': 1}
+      hard: {'seed': 8097, 't_land': 49.44, 'impact_v': 2.51, 'impact_on': 'floor', 'impact_tilt_deg': 138.0, 'go_arounds': 0, 'safety_reason': 'tumble', 't_fault': 40.7}
+s16_f_tof              13       0            86            1       0             0.68           {'ToF dead': 87}
+      hard: {'seed': 8082, 't_land': 38.65, 'impact_v': 0.22, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 29.2}
+s16_f_tofstuck         13       0            87            0       0             0.52           {'ToF dead': 87}
+s16_final              95       5             0            0       0              nan           {}
+s16_wind1.5            45       3            49            3       0             1.85           {'budget': 51}
+      hard: {'seed': 9037, 't_land': 2.44, 'impact_v': 1.85, 'impact_on': None, 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': None, 't_fault': None}
+      hard: {'seed': 9043, 't_land': 169.95, 'impact_v': 0.87, 'impact_on': 'floor', 'impact_tilt_deg': 103.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+      hard: {'seed': 9063, 't_land': 173.31, 'impact_v': 0.85, 'impact_on': 'floor', 'impact_tilt_deg': 100.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+s16_worst              66       5            29            0       0             0.25           {'budget': 29}
