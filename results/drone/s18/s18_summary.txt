@@ -1,0 +1,31 @@
+                     landed  missed  safe floor landing  hard hit  no end   hardest touch (m/s)  why it gave up
+s18_cam2fps            59       1            39            1       0             0.92           {'budget': 40}
+      hard: {'seed': 12053, 't_land': 169.15, 'impact_v': 0.92, 'impact_on': 'floor', 'impact_tilt_deg': 96.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+s18_f_camera           13       0            86            1       0             0.76           {'camera link': 87}
+      hard: {'seed': 12096, 't_land': 42.07, 'impact_v': 0.76, 'impact_on': 'floor', 'impact_tilt_deg': 95.0, 'go_arounds': 0, 'safety_reason': 'camera link', 't_fault': 32.7}
+s18_f_flowdeck         10       0            89            1       0             1.37           {'ToF dead': 90}
+      hard: {'seed': 12010, 't_land': 48.89, 'impact_v': 1.37, 'impact_on': 'floor', 'impact_tilt_deg': 1.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 44.0}
+s18_f_radio            10       0            90            0       0             0.31           {'ToF dead': 88}
+s18_f_tof              10       0            89            1       0             1.35           {'ToF dead': 90}
+      hard: {'seed': 12010, 't_land': 48.99, 'impact_v': 1.35, 'impact_on': 'floor', 'impact_tilt_deg': 2.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 44.0}
+s18_f_tofstuck         10       0            88            2       0             0.95           {'ToF dead': 90}
+      hard: {'seed': 12043, 't_land': 44.36, 'impact_v': 0.48, 'impact_on': 'floor', 'impact_tilt_deg': 62.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 35.6}
+      hard: {'seed': 12057, 't_land': 32.33, 'impact_v': 0.93, 'impact_on': 'floor', 'impact_tilt_deg': 89.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 24.8}
+s18_final             100       0             0            0       0              nan           {}
+s18_lab                66       3            31            0       0             0.55           {'budget': 31}
+s18_labdim             81       3            16            0       0             0.22           {'budget': 16}
+s18_old_cam2fps         0       0             0            0     100              nan           {}
+s18_old_final          90       9             0            1       0             1.72           {}
+      hard: {'seed': 12003, 't_land': 43.41, 'impact_v': 1.72, 'impact_on': None, 'impact_tilt_deg': 5.0, 'go_arounds': 2, 'safety_reason': None, 't_fault': None}
+s18_old_lab            38       4             0            0      58              nan           {}
+s18_old_labdim         81       3             0            0      16              nan           {}
+s18_old_wind1.5        54       2             0            2      42             2.62           {}
+      hard: {'seed': 12013, 't_land': 76.09, 'impact_v': 0.46, 'impact_on': None, 'impact_tilt_deg': 1.0, 'go_arounds': 1, 'safety_reason': None, 't_fault': None}
+      hard: {'seed': 12046, 't_land': 156.8, 'impact_v': 2.62, 'impact_on': None, 'impact_tilt_deg': 24.0, 'go_arounds': 3, 'safety_reason': None, 't_fault': None}
+s18_old_worst          62       4             0            1      33             1.52           {}
+      hard: {'seed': 12018, 't_land': 48.59, 'impact_v': 1.52, 'impact_on': None, 'impact_tilt_deg': 2.0, 'go_arounds': 1, 'safety_reason': None, 't_fault': None}
+s18_wind1.5            52       9            38            1       0             0.60           {'budget': 39}
+      hard: {'seed': 12094, 't_land': 172.98, 'impact_v': 0.6, 'impact_on': 'floor', 'impact_tilt_deg': 144.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+s18_worst              70       4            24            2       0             1.03           {'budget': 26}
+      hard: {'seed': 12017, 't_land': 172.12, 'impact_v': 0.21, 'impact_on': 'floor', 'impact_tilt_deg': 78.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+      hard: {'seed': 12073, 't_land': 171.16, 'impact_v': 1.03, 'impact_on': 'floor', 'impact_tilt_deg': 112.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
