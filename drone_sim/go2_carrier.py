@@ -60,7 +60,7 @@ class SyntheticGait:
 class RecordingCarrier:
     """rec: dict with 't' (N,), 'base_pos' (N,3), 'base_quat' (N,4 wxyz). pad_offset in the base frame."""
 
-    def __init__(self, t, base_pos, base_quat, pad_offset=(0.0, 0.0, 0.075), t0=0.0):
+    def __init__(self, t, base_pos, base_quat, pad_offset=(0.0, 0.0, 0.092), t0=0.0):
         self.t, self.P, self.Q = np.asarray(t), np.asarray(base_pos), np.asarray(base_quat)
         self.off = np.asarray(pad_offset)
         self.t0 = t0
