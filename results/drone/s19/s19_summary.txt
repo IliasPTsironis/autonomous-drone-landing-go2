@@ -1,0 +1,5 @@
+                     landed  missed  safe floor landing  hard hit  no end   hardest touch (m/s)  why it gave up
+s19_final              95       4             1            0       0             0.16           {'budget': 1}
+s19_lab                83       3            14            0       0             0.22           {'budget': 14}
+s19_lab_oldrule        77       1            22            0       0             0.23           {'budget': 22}
+s19_labdim             85       3            12            0       0             0.22           {'budget': 12}
