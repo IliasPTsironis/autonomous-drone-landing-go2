@@ -55,6 +55,7 @@ class DynDrone:
             p = p.randomised(np.random.default_rng(seed + 7919))   # own stream: does not shift the scenario
         p.wind_sigma = wind_sigma
         self.params = p
+        self._seed = seed
         self.v_max, self.vz_max = v_max, vz_max          # PC-side command limits (as in SimDrone)
         self.yaw_rate_max = 1.5
         self._v_est = np.zeros(3)
@@ -99,8 +100,47 @@ class DynDrone:
         return r, p
 
     # ---------------------------------------------------------------- control
-    def step(self, v_cmd, v_est, dt, yaw_rate=0.0):
+    # Disturbance observer (v6.7, 26/12) = the predictor + parameter update of adaptive control:
+    #   v^' = g tan(tilt) + d^ + 1.6 w (v - v^)       v = raw flow velocity, relative to the surface below
+    #   d^' = w^2 (v - v^),   |d^| <= d_max           (projection)
+    # Over the walking robot d^ holds the wind drag, the acceleration of the back and the levelling error of the IMU:
+    # everything the velocity loop has to fight. -gain d^ / KV is added to the command, and v^ (no lag) replaces the
+    # low-passed flow velocity (80 ms lag, which left the loop with a damping ratio of 0.07).
+    KV = G * np.radians(25.0)                          # m/s^2 per m/s of the firmware velocity loop (PID_VEL_X_KP = 25 deg)
+    dob_gain, dob_w, dob_max, tilt_bias_sd = 0.0, 12.0, 1.0, 0.0
+    _vh = None
+
+    def dob_reset(self):
+        self._vh = None
+
+    def _dob(self, v, dt):
+        """v: raw (unfiltered) flow velocity relative to the surface below, or None if the flow is invalid (then the
+        observer only predicts). Returns (command correction, lag-free velocity for the loop)."""
+        R = self.R()
+        if self._vh is None:
+            if v is None:
+                return np.zeros(2), None
+            self._vh, self._dh = v.copy(), np.zeros(2)
+            self._tb = np.random.default_rng(self._seed + 556).normal(0, np.radians(self.tilt_bias_sd), 2)
+        w = self.dob_w
+        r = np.zeros(2) if v is None else np.clip(v - self._vh, -0.3, 0.3)
+        self._vh = self._vh + dt * (G * (R[:2, 2] / max(R[2, 2], 0.5) + self._tb) + self._dh + 1.6 * w * r)
+        self._dh = self._dh + dt * w * w * r
+        m = np.linalg.norm(self._dh)
+        if m > self.dob_max:
+            self._dh *= self.dob_max / m
+        return -self.dob_gain / self.KV * self._dh, self._vh
+
+    def step(self, v_cmd, v_est, dt, yaw_rate=0.0, rel_raw=False):
         v_cmd = np.array(v_cmd, float)[:3]
+        v_est = np.array(v_est, float)[:3]
+        if self.dob_gain > 0 and rel_raw is not False:         # False: not over the robot
+            dv, vh = self._dob(rel_raw, dt)
+            v_cmd[:2] += dv
+            if vh is not None:
+                v_est[:2] = vh
+        elif self.dob_gain > 0:
+            self.dob_reset()
         n = np.linalg.norm(v_cmd[:2])
         if n > self.v_max:
             v_cmd[:2] *= self.v_max / n

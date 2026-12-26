@@ -107,6 +107,8 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                          boxes=list(sim_scene.STAIRS), pad_half=PAD_SIZE / 2, wind_sigma=args.wind,
                          randomise=not args.no_randomise)
         drone.carrier.update(0.0, pad0, io.pad_pose()[1])
+        assert args.dob == 0 or args.estimator == "surface2", "--dob needs --estimators surface2"
+        drone.dob_gain, drone.dob_w, drone.tilt_bias_sd = args.dob, args.dob_w, args.tilt_bias
         res_cf = {"mass_g": round(1e3 * drone.params.mass, 1)}
     else:
         drone = SimDrone(rng, [pad0[0], pad0[1], pad0[2] + CF_BOTTOM])
@@ -120,7 +122,8 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
     mission = LandingMission(free_time=free_time, bounds=[-lim - start, lim - start], rng=rng,
                              cruise_h=args.cruise_h, scan_h=args.scan_h - pad0[2],
                              guidance=args.guidance, imm_q_scale=args.imm_q_scale, trail=args.trail, lost_timeout=args.lost_timeout,
-                             pos_lead=args.pos_lead, ghost_guard=args.ghost_guard)
+                             pos_lead=args.pos_lead, ghost_guard=args.ghost_guard,
+                             ki=1e-6 if args.dob > 0.01 else 0.6)
 
     vid_r, writer, free = None, None, None
     if video:
@@ -327,7 +330,10 @@ def run_episode(model, args, seed, video=None, detector=None, rec=None):
                 # errors in the robot-velocity estimate cannot enter the loop.
                 v_ctrl = v_cmd - np.r_[mission.v_ff, 0.0]
                 v_meas = np.r_[est.v_rel, v_est[2]]
-                drone.step(v_ctrl, v_meas, DT, yaw_rate)
+                if args.dob > 0 and cf_mode:
+                    drone.step(v_ctrl, v_meas, DT, yaw_rate, rel_raw=est.v_raw)
+                else:
+                    drone.step(v_ctrl, v_meas, DT, yaw_rate)
             else:
                 drone.step(v_cmd, v_est, DT, yaw_rate)
         elif cf_mode:
@@ -599,6 +605,9 @@ def make_parser():
     ap.add_argument("--dynamics", choices=["kin", "cf"], default="kin",
                     help="kin: old kinematic drone; cf: MuJoCo physics + real Crazyflie firmware (drone_dyn)")
     ap.add_argument("--wind", type=float, default=0.3, help="cf: std of the gusts (m/s)")
+    ap.add_argument("--dob", type=float, default=0.0, help="disturbance observer gain over the robot (0 = v6.5, 0.8 = on; replaces the I term)")
+    ap.add_argument("--dob-w", type=float, default=12.0)
+    ap.add_argument("--tilt-bias", type=float, default=0.0, help="cf: std of the constant attitude error (deg) seen by the observer")
     ap.add_argument("--trace", default=None, help="debug: save the final-approach trace (.npy)")
     ap.add_argument("--lost-timeout", type=float, default=0.8, help="TRACK: marker lost this long (s) -> REACQUIRE (climb and search)")
     ap.add_argument("--trail", type=float, default=0.0, help="TRACK: aim this far (m) behind the pad centre while descending, so the marker stays in view; 0 = off")

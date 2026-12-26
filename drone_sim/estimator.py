@@ -335,6 +335,7 @@ class WindowSurfaceEstimator(NaiveEstimator):
         self.sf = [s + d for s in self.sf]
 
     def step(self, acc, meas, R, dt):
+        self.v_raw = None                              # unfiltered flow velocity of this step (None = no flow)
         h = None if meas["tof"] is None else meas["tof"] * R[2, 2]
         self.hist = (self.hist + [(self.p[2], self.v[2], self.bias, self.surf, float(np.clip(acc[2], -self.ACC_DOWN, self.ACC_UP)), dt)])[-60:]
         acc = np.array([np.clip(acc[0], -self.ACC_XY, self.ACC_XY), np.clip(acc[1], -self.ACC_XY, self.ACC_XY),
@@ -396,6 +397,7 @@ class WindowSurfaceEstimator(NaiveEstimator):
         if meas["flow_px"] is not None:
             hs = max(self.height_above_surface(), 0.05)
             v_xy = R[:2, :2] @ (meas["flow_px"] * FOV / NPIX / dt * hs)
+            self.v_raw = v_xy.copy()
             self.v_rel += self.k_v * (v_xy - self.v_rel)
             if self.over_robot:
                 v_xy = v_xy + self.v_robot
