@@ -26,6 +26,7 @@ the robot, z = 0 at the take-off pad); the robot is measured in the same frame,
 so the relative geometry used for landing is right even though the odometry
 drifts slowly.
 """
+import os
 import numpy as np
 from tracker import IMMTracker
 
@@ -43,7 +44,8 @@ class LandingMission:
                  vz_td=0.3, goaround_s=0.6, h_vis=0.18, vz_final=0.5, r_abort_blind=0.045,
                  h_align=0.14, r_commit=0.02, t_settle=0.10, t_align_max=1.2, imm_q_scale=1.0, trail=0.0, trail_h=0.6, pos_lead=None,
                  ghost_guard=False, ghost_wait=4.0, ghost_r=0.9, ghost_forget=20.0):
-        self.odo_drift, self.n_out = 0.05, 0      # m/s, see ghost_guard
+        self.n_out, self.t_over, self.xy_meas = 0, 0.0, None      # see _outside
+        self.old_guard = os.environ.get('GUARD') == 'old'      # v6.1-v6.5 rule, only for comparison
         self.free_time, self.bounds, self.rng = free_time, np.asarray(bounds, float), rng
         self.cruise_h, self.cruise_speed = cruise_h, cruise_speed
         self.scan_h = scan_h                  # odometry z of the scan height (2.3 m above the floor)
@@ -143,18 +145,33 @@ class LandingMission:
             self.t_search_start = t
         self._set("SCAN", t)
 
+    def _outside(self, t, xy):
+        """Can the robot NOT be at xy (odometry frame)? Measured 26/12: away from the robot the odometry drifts only
+        0.3-0.6 m in a whole flight; near it the Flow deck sees the robot's back and the frame travels along with it
+        (up to 13 m). So the area limits open with the time spent near the robot, not with the flight time."""
+        if self.old_guard:
+            out = 0.4 + 0.05 * t
+            return bool(np.any(xy < self.bounds[0] - out) or np.any(xy > self.bounds[1] + out))
+        lost = t - self.t_last_meas
+        if self.xy_meas is not None and lost < 15.0 and np.linalg.norm(xy - self.xy_meas) > 1.5 + 0.6 * lost:
+            return True                     # the robot walks at 0.4 m/s: it cannot be that far from where it was
+        out = 0.8 + 0.35 * self.t_over
+        return bool(np.any(xy < self.bounds[0] - out) or np.any(xy > self.bounds[1] + out))
+
     def step(self, t, drone_pos, drone_yaw, measurements, dt, coarse=()):
         """measurements: ArUco (t, (x, y, z, yaw), sigma); coarse: detector (t, (x, y)).
         Returns (v_cmd xyz in odometry frame, yaw rate)."""
         self.yaw_rate = 0.0
+        if t - self.t_last_meas < 1.5:
+            self.t_over += dt
         if self.state not in ("TAKEOFF", "FREE"):
             for tc, xy in coarse:
                 xy = np.asarray(xy, float)
                 if self.ghost_guard:
                     self.ghosts = [(g, tg) for g, tg in self.ghosts if t - tg < self.ghost_forget]
-                    out = 0.4 + self.odo_drift * t       # the odometry drifts: the limits must open with time
-                    self.n_out += int(np.any(xy < self.bounds[0] - out) or np.any(xy > self.bounds[1] + out))
-                    if np.any(xy < self.bounds[0] - out) or np.any(xy > self.bounds[1] + out) \
+                    out = self._outside(t, xy)
+                    self.n_out += int(out)
+                    if out \
                             or any(np.linalg.norm(xy - g) < self.ghost_r for g, _ in self.ghosts):
                         continue
                 if self.coarse is None or t - self.t_coarse > 2.0:
@@ -171,6 +188,7 @@ class LandingMission:
                 continue                            # not looking for the robot yet
             self.kf.update(tc, p, sig)
             self.t_last_meas = tc
+            self.xy_meas = np.asarray(p, float)[:2].copy()
             self.recent = [x for x in self.recent if tc - x < max(0.4, 2.5 * self.T_frame)] + [tc]
             if self.t_first_seen is None:
                 self.t_first_seen = t
