@@ -1,0 +1,15 @@
+point    pairs | landed without -> with hit_ground   McNemar p  offset median [cm]   detect->land median [s]
+lab        100 |  80 ->  92 (+16/-4)     1 -> 0       0.012       1.9 -> 1.8          29.9 -> 13.3
+labdim     100 |  81 ->  91 (+16/-6)     0 -> 0       0.052       2.0 -> 1.9          36.5 -> 15.4
+                     landed  missed  safe floor landing  hard hit  no end   hardest touch (m/s)  why it gave up
+s21_base_lab           80       1            18            1       0             3.76           {'budget': 19}
+      hard: {'seed': 15086, 't_land': 170.56, 'impact_v': 3.76, 'impact_on': 'floor', 'impact_tilt_deg': 0.0, 'go_arounds': 0, 'safety_reason': 'budget', 't_fault': None}
+s21_base_labdim        81       4            15            0       0             0.23           {'budget': 15}
+s21_obs_f_radio        25       0            74            1       0             0.57           {'ToF dead': 68}
+      hard: {'seed': 15094, 't_land': 26.05, 'impact_v': 0.57, 'impact_on': 'robot', 'impact_tilt_deg': 2.0, 'go_arounds': 1, 'safety_reason': None, 't_fault': 25.8}
+s21_obs_f_tof          28       0            71            1       0             0.74           {'ToF dead': 72}
+      hard: {'seed': 15090, 't_land': 60.49, 'impact_v': 0.54, 'impact_on': 'floor', 'impact_tilt_deg': 83.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 51.6}
+s21_obs_f_tofstuck     27       0            72            1       0             0.55           {'ToF dead': 73}
+      hard: {'seed': 15001, 't_land': 43.31, 'impact_v': 0.36, 'impact_on': 'floor', 'impact_tilt_deg': 35.0, 'go_arounds': 0, 'safety_reason': 'ToF dead', 't_fault': 33.7}
+s21_obs_lab            92       2             6            0       0             0.23           {'budget': 6}
+s21_obs_labdim         91       3             6            0       0             0.20           {'budget': 5, 'ToF dead': 1}
