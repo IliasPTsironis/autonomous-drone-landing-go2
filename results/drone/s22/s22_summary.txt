@@ -1,0 +1,28 @@
+GO2 recordings (per terrain, then averaged)
+motion      n  falls stuck*   mean tilt    >10deg   speed
+pgtt       20      1      1     5.3 deg    11.7 %  0.34 m/s
+robust     20      1      0     1.8 deg     0.3 %  0.36 m/s
+pgttS      20     10      2     7.9 deg    28.3 %  0.22 m/s
+robustS    20      1      0     2.0 deg     0.1 %  0.37 m/s
+* stuck for more than 30 % of the time;  S = stress conditions
+
+landings          landed missed   slid ground  safe no end go2fell |   touched  offset med  offset90  time med
+pgtt_normal           90      7      0      0     1      0       2 |        97      2.3 cm    4.8 cm    16.9 s
+robust_normal         90      4      1      0     0      0       5 |        95      2.2 cm    4.2 cm     8.2 s
+pgttS_normal          16      9      6      1    26      0      42 |        31      4.3 cm    6.4 cm    54.5 s
+robustS_normal        95      5      0      0     0      0       0 |       100      2.5 cm    4.9 cm     9.4 s
+pgtt_wind1.5          82     12      0      0     5      0       1 |        94      2.6 cm    5.7 cm    26.0 s
+robust_wind1.5        84     10      0      0     1      0       5 |        94      2.3 cm    5.3 cm    18.8 s
+pgttS_wind1.5          7      2      1      0    45      0      45 |        10      2.4 cm    5.8 cm    19.7 s
+robustS_wind1.5       92      8      0      0     0      0       0 |       100      2.8 cm    5.3 cm    17.4 s
+
+pgtt -> robust, same seeds and terrains
+                     landed                   McNemar p   terrains better/worse      terrain-level p
+ideal, normal         90 ->  90 (+8/-8)      1            5 / 4  of 20             1
+ideal, wind1.5        82 ->  84 (+13/-11)      0.84         9 / 6  of 20             0.87
+stress, normal        16 ->  95 (+80/-1)      6.8e-23     19 / 1  of 20             5e-05
+stress, wind1.5        7 ->  92 (+86/-1)      1.1e-24     19 / 0  of 20             5e-05
+
+observer ablation, landed/100: v6.5 -> only lag-free velocity -> full observer
+wind1.5  100 pairs: 50 -> 87 (p=2.5e-08) -> 92 (p=0.36)
+worst    100 pairs: 61 -> 89 (p=1.5e-05) -> 95 (p=0.21)
