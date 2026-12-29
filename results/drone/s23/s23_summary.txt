@@ -1,0 +1,9 @@
+pgtt path, its own tilt      landed  16/100  time  54.5 s  {'go2_fell': 42, 'slid_off': 6, 'safe_landed': 26, 'missed_pad': 9, 'hit_ground': 1}
+pgtt path, no tilt           landed  23/100  time  55.1 s  {'go2_fell': 41, 'slid_off': 6, 'missed_pad': 6, 'safe_landed': 24}
+robust path, its own tilt    landed  95/100  time   9.4 s  {'missed_pad': 5}
+robust path, 1/2 pgtt tilt   landed  94/100  time  10.4 s  {'missed_pad': 6}
+robust path, full pgtt tilt  landed  81/100  time  12.5 s  {'slid_off': 9, 'missed_pad': 8, 'hit_ground': 1, 'safe_landed': 1}
+
+pgtt path, its own tilt      -> pgtt path, no tilt            16 ->  23 (+15/-8) McNemar p=0.21, per terrain p=0.34
+robust path, its own tilt    -> robust path, 1/2 pgtt tilt    95 ->  94 (+5/-6) McNemar p=1, per terrain p=1
+robust path, its own tilt    -> robust path, full pgtt tilt   95 ->  81 (+4/-18) McNemar p=0.0043, per terrain p=0.025
