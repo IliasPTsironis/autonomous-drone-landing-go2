@@ -1,0 +1,14 @@
+case   drone landed   won/lost   p vs obs    offset     time   failures
+att2   obs    17/100  +0/-0      1           2.8 cm   52.9 s   safe_landed 74, go2_fell 4, recording_end 2, hit_ground 2, missed_pad 1
+att2   velo   77/100  +66/-6      7.3e-14     3.1 cm   26.8 s   missed_pad 19, safe_landed 3, hit_ground 1
+att2   obsI   76/100  +61/-2      4.4e-16     2.5 cm   19.8 s   missed_pad 13, safe_landed 8, go2_fell 1, recording_end 1, slid_off 1
+att2   base   42/100  +37/-12     0.00047     3.1 cm   40.8 s   safe_landed 31, missed_pad 17, go2_fell 4, recording_end 3, hit_ground 3
+att1   obs    96/100  +0/-0      1           2.3 cm   14.7 s   missed_pad 3, safe_landed 1
+att1   velo   92/100  +4/-8      0.39        2.3 cm   17.4 s   missed_pad 7, slid_off 1
+att1   obsI   91/100  +3/-8      0.23        2.5 cm   16.7 s   missed_pad 8, recording_end 1
+att0   obs    95/100  +0/-0      1           2.4 cm    9.4 s   missed_pad 5
+att0   velo   95/100  +4/-4      1           2.6 cm   14.9 s   missed_pad 5
+att0   obsI   93/100  +3/-5      0.73        2.1 cm   11.0 s   missed_pad 7
+wind   obs    92/100  +0/-0      1           2.7 cm   17.4 s   missed_pad 8
+wind   velo   60/100  +6/-38     9.4e-07     2.8 cm   50.4 s   safe_landed 28, missed_pad 8, go2_fell 3, recording_end 1
+wind   obsI   88/100  +8/-12     0.5         2.5 cm   23.2 s   missed_pad 10, safe_landed 2
