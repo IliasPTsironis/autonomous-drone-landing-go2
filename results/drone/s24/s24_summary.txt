@@ -1,0 +1,26 @@
+compared with robust under stress, no error (McNemar p, not corrected for 17 comparisons)
+error       landed   won/lost  p           offset     time   failures
+none         95/100  +0/-0     1           2.4 cm    9.4 s   missed_pad 5
+all_small    89/100  +5/-11    0.21        2.3 cm   10.8 s   missed_pad 11
+stamp50      90/100  +5/-10    0.3         2.7 cm   10.3 s   missed_pad 10
+stamp100     83/100  +5/-17    0.017       2.4 cm   11.8 s   missed_pad 15, slid_off 1, safe_landed 1
+lat100       89/100  +4/-10    0.18        2.3 cm   11.6 s   missed_pad 11
+camtilt3     90/100  +4/-9     0.27        2.5 cm   11.6 s   missed_pad 10
+camtilt-3    94/100  +4/-5     1           2.2 cm   11.0 s   missed_pad 6
+camroll3     91/100  +3/-7     0.34        2.7 cm    9.6 s   missed_pad 9
+focal105     93/100  +4/-6     0.75        2.5 cm   10.4 s   missed_pad 7
+focal095     94/100  +5/-6     1           2.0 cm   10.5 s   missed_pad 5, safe_landed 1
+flow115      95/100  +5/-5     1           2.1 cm   10.5 s   missed_pad 5
+flow085      93/100  +5/-7     0.77        2.1 cm   17.9 s   missed_pad 6, recording_end 1
+tof2cm       96/100  +5/-4     1           2.1 cm    9.2 s   missed_pad 4
+tof-2cm      91/100  +5/-9     0.42        2.7 cm    9.9 s   missed_pad 8, safe_landed 1
+tiltbias2    42/100  +1/-54    3.1e-15     2.9 cm   24.3 s   safe_landed 39, recording_end 10, missed_pad 5, go2_fell 3, hit_ground 1
+mass5g       92/100  +5/-8     0.58        2.5 cm    9.8 s   missed_pad 8
+thrust85     92/100  +5/-8     0.58        2.1 cm   11.2 s   missed_pad 8
+mu03         97/100  +4/-2     0.69        2.4 cm   10.5 s   missed_pad 3
+
+level back WITHOUT robust training, stress (d99): GO2 falls 12/20, mean tilt 4.7 deg, 0.26 m/s
+pgtt         16/100  +7/-33    4.2e-05     3.0 cm   54.5 s   go2_fell 42, safe_landed 26, missed_pad 9, slid_off 6, hit_ground 1
+d99          42/100  +0/-0     1           2.5 cm   17.9 s   go2_fell 44, missed_pad 8, slid_off 3, safe_landed 3
+robust       95/100  +56/-3     1.2e-13     2.4 cm    9.4 s   missed_pad 5
+(won/lost and p: against d99)
