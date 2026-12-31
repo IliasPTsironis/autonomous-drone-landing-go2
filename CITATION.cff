@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Αν χρησιμοποιηθεί το παρόν υλικό, παρακαλείται η αναφορά της διπλωματικής εργασίας."
+title: "Αυτόνομη προσγείωση drone σε κινούμενη βάση"
+type: software
+authors:
+  - family-names: "Tsironis"
+    given-names: "Ilias Panagiotis"
+    affiliation: "Department of Electrical and Computer Engineering, University of Patras"
+version: "1.0"
+date-released: 2026-12-31
+repository-code: "https://github.com/IliasPTsironis/autonomous-drone-landing-go2"
+keywords: [autonomous landing, moving platform, quadruped robot, reinforcement learning, disturbance observer, Crazyflie, MuJoCo]
+preferred-citation:
+  type: thesis
+  thesis-type: "Diploma thesis"
+  title: "Autonomous landing of a drone on a moving platform"
+  authors:
+    - family-names: "Tsironis"
+      given-names: "Ilias Panagiotis"
+  institution:
+    name: "University of Patras"
+  status: in-preparation
