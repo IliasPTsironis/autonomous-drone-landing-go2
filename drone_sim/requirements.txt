@@ -1,0 +1,9 @@
+# Προσομοιωτής drone. Εγκαθίσταται στο .venv του PGTT, που έχει ήδη JAX και PyTorch.
+mujoco==3.3.7
+numpy
+scipy
+matplotlib
+pillow
+opencv-contrib-python
+imageio[ffmpeg]
+torch

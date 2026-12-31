@@ -3,7 +3,7 @@
 # New folder ~/thesis/drone_sim_v63 (copy of v62, which stays as it is), then 9 x 100 episodes.
 # Resumable: finished points are skipped.   Usage: bash run_s16.sh [workers]   (default 8)
 set -u
-V62=~/thesis/drone_sim_v62; V63=~/thesis/drone_sim_v63; DL=/mnt/c/Users/ilias/Downloads; W=${1:-8}
+V62=~/thesis/drone_sim_v62; V63=~/thesis/drone_sim_v63; DL=${DL:-$HOME/thesis/exports}; W=${1:-8}
 source ~/thesis/phase_guided_terrain_traversal/.venv/bin/activate || exit 1
 if [ ! -d "$V63" ]; then
   mkdir -p "$V63" && cp "$V62"/*.py "$V62"/*.pt "$V62"/*.npy "$V62"/*.patch "$V62"/build_cffirmware.sh "$V63"/ \

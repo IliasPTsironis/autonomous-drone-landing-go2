@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # Step 11 - sensitivity analysis with --lost-timeout 1.6 (compare per seed with s9_*.json = 0.8 s).
 # 100 episodes per point, seeds 4000-4099, robust recordings. Resumable: finished points are skipped.
-# First packs the current code + recordings into Downloads/drone_now.tar.gz (read-only for the project folder).
+# First packs the current code + recordings into $DL/drone_now.tar.gz (read-only for the project folder).
 # Usage: bash run_s11.sh [workers]   (default 8)
 set -u
 cd ~/thesis/drone_sim_v5 || exit 1
 source ~/thesis/phase_guided_terrain_traversal/.venv/bin/activate || exit 1
 W=${1:-8}
-DL=/mnt/c/Users/ilias/Downloads
+DL=${DL:-$HOME/thesis/exports}
 echo "== packing code: $(date +%H:%M)"
 tar --exclude='*.mp4' --exclude='*.tar.gz' --exclude='__pycache__' -czf "$DL/drone_now.part" -C ~/thesis drone_sim_v5 \
   && mv "$DL/drone_now.part" "$DL/drone_now.tar.gz" && ls -lh "$DL/drone_now.tar.gz"

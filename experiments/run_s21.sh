@@ -3,7 +3,7 @@
 # Same seeds as run_s20.sh (15000-15099), so all v6.7 numbers come from the same 100 scenarios.
 # Resumable: finished points are skipped.   Usage (inside tmux): bash run_s21.sh [workers]   (default 8)
 set -u
-V67=~/thesis/drone_sim_v67; DL=${DL:-/mnt/c/Users/ilias/Downloads}; W=${1:-8}
+V67=~/thesis/drone_sim_v67; DL=${DL:-$HOME/thesis/exports}; W=${1:-8}
 [ -n "${TMUX:-}" ] || { echo "not inside tmux - stop. First run: tmux new -s s21"; exit 1; }
 source ~/thesis/phase_guided_terrain_traversal/.venv/bin/activate || exit 1
 cd "$V67" || exit 1

@@ -3,7 +3,7 @@
 # Creates ~/thesis/drone_sim_v6 (v5 stays untouched), waits for run_s11.sh to finish, then runs 9 x 100 landings.
 # Resumable: finished points are skipped.   Usage: bash run_s12.sh [workers]   (default 8)
 set -u
-V5=~/thesis/drone_sim_v5; V6=~/thesis/drone_sim_v6; DL=/mnt/c/Users/ilias/Downloads; W=${1:-8}
+V5=~/thesis/drone_sim_v5; V6=~/thesis/drone_sim_v6; DL=${DL:-$HOME/thesis/exports}; W=${1:-8}
 source ~/thesis/phase_guided_terrain_traversal/.venv/bin/activate || exit 1
 if [ ! -d "$V6" ]; then
   mkdir -p "$V6" && cp "$V5"/*.py "$V5"/*.pt "$V5"/*.npy "$V5"/*.patch "$V5"/build_cffirmware.sh "$V6"/ && ln -s "$V5/recs" "$V6/recs" || exit 1

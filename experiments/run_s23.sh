@@ -6,7 +6,7 @@
 #   tilt10 : path of robust under stress + the full tilt of pgtt     -> compare with s22_robustS_normal
 # Resumable.  Usage (inside tmux): bash run_s23.sh [workers]
 set -u
-V67=~/thesis/drone_sim_v67; DL=${DL:-/mnt/c/Users/ilias/Downloads}; W=${1:-8}; N=${N:-100}
+V67=~/thesis/drone_sim_v67; DL=${DL:-$HOME/thesis/exports}; W=${1:-8}; N=${N:-100}
 [ -n "${TMUX:-}" ] || { echo "not inside tmux - stop. First run: tmux new -s s23"; exit 1; }
 source ~/thesis/phase_guided_terrain_traversal/.venv/bin/activate || exit 1
 cd "$V67" || exit 1

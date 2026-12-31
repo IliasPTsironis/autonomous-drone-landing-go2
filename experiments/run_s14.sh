@@ -3,7 +3,7 @@
 # Creates ~/thesis/drone_sim_v62 from drone_sim_v61 (v61 stays untouched), then flies 9 x 100 episodes.
 # Resumable: finished points are skipped.   Usage: bash run_s14.sh [workers]   (default 8)
 set -u
-V61=~/thesis/drone_sim_v61; V62=~/thesis/drone_sim_v62; DL=/mnt/c/Users/ilias/Downloads; W=${1:-8}
+V61=~/thesis/drone_sim_v61; V62=~/thesis/drone_sim_v62; DL=${DL:-$HOME/thesis/exports}; W=${1:-8}
 source ~/thesis/phase_guided_terrain_traversal/.venv/bin/activate || exit 1
 if [ ! -d "$V62" ]; then
   mkdir -p "$V62" && cp "$V61"/*.py "$V61"/*.pt "$V61"/*.npy "$V61"/*.patch "$V61"/build_cffirmware.sh "$V62"/ \

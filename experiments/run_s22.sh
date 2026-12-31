@@ -7,7 +7,7 @@
 # Plus the missing part of the observer ablation (old recordings, same seeds as run_s20.sh).
 # Resumable: finished recordings and points are skipped.  Usage (inside tmux): bash run_s22.sh [workers]
 set -u
-V67=~/thesis/drone_sim_v67; REPO=~/thesis/phase_guided_terrain_traversal; DL=${DL:-/mnt/c/Users/ilias/Downloads}
+V67=~/thesis/drone_sim_v67; REPO=~/thesis/phase_guided_terrain_traversal; DL=${DL:-$HOME/thesis/exports}
 W=${1:-8}; N=${N:-100}; ENVS=${ENVS:-$(seq 21 40)}
 PGTT=go2_pgtt_level13_run0; ROBUST=${ROBUST:-go2_robust_nature10_run0}
 [ -n "${TMUX:-}" ] || { echo "not inside tmux - stop. First run: tmux new -s s22"; exit 1; }

@@ -3,7 +3,7 @@
 #   v61 | v62 | v62 with the old slope rule | v62 without the safety layer.   2 conditions x 4 x 100 episodes.
 # Resumable: finished points are skipped.   Usage: bash run_s15.sh [workers]   (default 8)
 set -u
-V61=~/thesis/drone_sim_v61; V62=~/thesis/drone_sim_v62; DL=/mnt/c/Users/ilias/Downloads; W=${1:-8}
+V61=~/thesis/drone_sim_v61; V62=~/thesis/drone_sim_v62; DL=${DL:-$HOME/thesis/exports}; W=${1:-8}
 source ~/thesis/phase_guided_terrain_traversal/.venv/bin/activate || exit 1
 [ -d "$V61" ] && [ -d "$V62" ] || { echo "drone_sim_v61 / v62 not found"; exit 1; }
 tar xzf "$DL/drone_sim_v62b_update.tar.gz" -C "$V62" || exit 1

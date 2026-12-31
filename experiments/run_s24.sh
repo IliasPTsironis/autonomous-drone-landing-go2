@@ -5,7 +5,7 @@
 # GO2: recordings of s22, robust policy under stress. 100 flights per point, seeds 15000-15099, compared with s22_robustS_normal.
 # Resumable: finished points are skipped, so it can be stopped with Ctrl+C at any time.  Usage (inside tmux): bash run_s24.sh [workers]
 set -u
-V67=~/thesis/drone_sim_v67; REPO=~/thesis/phase_guided_terrain_traversal; DL=${DL:-/mnt/c/Users/ilias/Downloads}
+V67=~/thesis/drone_sim_v67; REPO=~/thesis/phase_guided_terrain_traversal; DL=${DL:-$HOME/thesis/exports}
 W=${1:-8}; N=${N:-100}; ENVS=${ENVS:-$(seq 21 40)}; D99=${D99:-go2_d99_nature10_run0}
 [ -n "${TMUX:-}" ] || { echo "not inside tmux - stop. First run: tmux new -s s24"; exit 1; }
 source "$REPO/.venv/bin/activate" || exit 1

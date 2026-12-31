@@ -4,7 +4,7 @@
 # Start it AFTER run_s19.sh has finished (both need all the cores).
 # Resumable: finished points are skipped.   Usage: bash run_s20.sh [workers]   (default 8)
 set -u
-V66=~/thesis/drone_sim_v66; V67=~/thesis/drone_sim_v67; DL=/mnt/c/Users/ilias/Downloads; W=${1:-8}
+V66=~/thesis/drone_sim_v66; V67=~/thesis/drone_sim_v67; DL=${DL:-$HOME/thesis/exports}; W=${1:-8}
 source ~/thesis/phase_guided_terrain_traversal/.venv/bin/activate || exit 1
 [ -d "$V66" ] || { echo "drone_sim_v66 not found: run run_s19.sh first"; exit 1; }
 if [ ! -d "$V67" ]; then

@@ -1,6 +1,6 @@
 """Repeats ONE flight of run_s21.sh (base_lab, seed 15086) and prints what was under the drone when its motors stopped.
 It only watches: no file of drone_sim_v67 is changed and the flight is the same.
-  cd ~/thesis/drone_sim_v67 && python /mnt/c/Users/ilias/Downloads/diag_15086.py"""
+  cd ~/thesis/drone_sim_v67 && python ~/thesis/autonomous-drone-landing-go2/experiments/diag_15086.py"""
 import os
 import sys
 import time
