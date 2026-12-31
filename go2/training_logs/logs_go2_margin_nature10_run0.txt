@@ -1,0 +1,248 @@
+Fri Dec  4 13:04:31 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.73.04              KMD Version: 621.40        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0  On |                  N/A |
+|  0%   32C    P3             20W /  250W |    1043MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Checking that the installation succeeded:
+Installation successful.
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+command range [-0.5, -0.3, -0.7] [0.5, 0.3, 0.7] gait freq [1.75, 2.5]
+114
+12
+/home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_margin_nature10_run0
+Restoring from checkpoint: /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_ssigma_nature10_run0/216268800
+48.231434
+Lin vel 0.8983034
+ang vel 0.85863006
+episode length (steps, 1000 = no fall) 975.40625
+mean tilt (deg) 3.0866685
+time above 10 deg (%) 1.8349726
+trunk above ground (m) 0.26766706
+47.503464
+Lin vel 0.8904041
+ang vel 0.8420954
+episode length (steps, 1000 = no fall) 967.28906
+mean tilt (deg) 3.2273142
+time above 10 deg (%) 2.0167513
+trunk above ground (m) 0.2661828
+46.67806
+Lin vel 0.8793059
+ang vel 0.8284063
+episode length (steps, 1000 = no fall) 955.09375
+mean tilt (deg) 3.2439563
+time above 10 deg (%) 2.81386
+trunk above ground (m) 0.2652513
+48.28331
+Lin vel 0.8990945
+ang vel 0.85864526
+episode length (steps, 1000 = no fall) 976.8281
+mean tilt (deg) 3.026526
+time above 10 deg (%) 1.6187596
+trunk above ground (m) 0.26511312
+47.789352
+Lin vel 0.89776385
+ang vel 0.8572796
+episode length (steps, 1000 = no fall) 979.875
+mean tilt (deg) 3.311127
+time above 10 deg (%) 2.5633054
+trunk above ground (m) 0.26416793
+47.78621
+Lin vel 0.893743
+ang vel 0.8487709
+episode length (steps, 1000 = no fall) 976.60156
+mean tilt (deg) 3.1592457
+time above 10 deg (%) 2.0791168
+trunk above ground (m) 0.2636749
+45.344086
+Lin vel 0.8574966
+ang vel 0.82897675
+episode length (steps, 1000 = no fall) 960.10156
+mean tilt (deg) 3.6435268
+time above 10 deg (%) 4.3167634
+trunk above ground (m) 0.2600852
+48.231026
+Lin vel 0.8988498
+ang vel 0.854255
+episode length (steps, 1000 = no fall) 976.89844
+mean tilt (deg) 3.1486306
+time above 10 deg (%) 1.7857857
+trunk above ground (m) 0.26570138
+48.20848
+Lin vel 0.8997241
+ang vel 0.85559464
+episode length (steps, 1000 = no fall) 973.16406
+mean tilt (deg) 3.093323
+time above 10 deg (%) 1.86489
+trunk above ground (m) 0.26714537
+48.0141
+Lin vel 0.89558387
+ang vel 0.8539326
+episode length (steps, 1000 = no fall) 976.8047
+mean tilt (deg) 3.0933578
+time above 10 deg (%) 0.9373675
+trunk above ground (m) 0.26390812
+47.30152
+Lin vel 0.88433695
+ang vel 0.8403715
+episode length (steps, 1000 = no fall) 961.77344
+mean tilt (deg) 3.1045156
+time above 10 deg (%) 1.5092562
+trunk above ground (m) 0.26645374
+46.940086
+Lin vel 0.8768767
+ang vel 0.83638227
+episode length (steps, 1000 = no fall) 958.47656
+mean tilt (deg) 3.0782995
+time above 10 deg (%) 1.9847578
+trunk above ground (m) 0.26569977
+47.668266
+Lin vel 0.89266217
+ang vel 0.85914713
+episode length (steps, 1000 = no fall) 983.1719
+mean tilt (deg) 3.2731507
+time above 10 deg (%) 2.1883888
+trunk above ground (m) 0.263166
+48.96272
+Lin vel 0.91002923
+ang vel 0.86056256
+episode length (steps, 1000 = no fall) 980.97656
+mean tilt (deg) 2.9716117
+time above 10 deg (%) 1.5346634
+trunk above ground (m) 0.26854554
+47.223648
+Lin vel 0.8833329
+ang vel 0.84134555
+episode length (steps, 1000 = no fall) 965.0469
+mean tilt (deg) 3.096978
+time above 10 deg (%) 1.3754189
+trunk above ground (m) 0.2651262
+47.0384
+Lin vel 0.8808319
+ang vel 0.83293575
+episode length (steps, 1000 = no fall) 952.0156
+mean tilt (deg) 3.0845222
+time above 10 deg (%) 1.8882633
+trunk above ground (m) 0.2663576
+47.431328
+Lin vel 0.88896245
+ang vel 0.84984833
+episode length (steps, 1000 = no fall) 970.85156
+mean tilt (deg) 3.1270545
+time above 10 deg (%) 2.5235577
+trunk above ground (m) 0.26418468
+47.68654
+Lin vel 0.89067984
+ang vel 0.8489863
+episode length (steps, 1000 = no fall) 968.5078
+mean tilt (deg) 3.047554
+time above 10 deg (%) 1.7504377
+trunk above ground (m) 0.26634532
+48.671944
+Lin vel 0.9083296
+ang vel 0.86352944
+episode length (steps, 1000 = no fall) 989.96094
+mean tilt (deg) 3.1477015
+time above 10 deg (%) 1.5680859
+trunk above ground (m) 0.26489317
+47.61258
+Lin vel 0.88868654
+ang vel 0.84676456
+episode length (steps, 1000 = no fall) 969.7344
+mean tilt (deg) 3.0051384
+time above 10 deg (%) 1.3671591
+trunk above ground (m) 0.26375318
+47.590668
+Lin vel 0.8882094
+ang vel 0.8473027
+episode length (steps, 1000 = no fall) 978.8281
+mean tilt (deg) 3.2343874
+time above 10 deg (%) 2.5317264
+trunk above ground (m) 0.26398405
+47.380043
+Lin vel 0.8912452
+ang vel 0.84542227
+episode length (steps, 1000 = no fall) 974.39844
+mean tilt (deg) 3.3187935
+time above 10 deg (%) 3.0547695
+trunk above ground (m) 0.26210937
+46.81624
+Lin vel 0.88156885
+ang vel 0.83650404
+episode length (steps, 1000 = no fall) 961.6875
+mean tilt (deg) 3.259417
+time above 10 deg (%) 3.1414506
+trunk above ground (m) 0.2630556
+47.43901
+Lin vel 0.88992965
+ang vel 0.84781176
+episode length (steps, 1000 = no fall) 971.8281
+mean tilt (deg) 3.1994696
+time above 10 deg (%) 1.9398041
+trunk above ground (m) 0.26515725
+48.169556
+Lin vel 0.90160346
+ang vel 0.8577615
+episode length (steps, 1000 = no fall) 983.40625
+mean tilt (deg) 3.1788266
+time above 10 deg (%) 2.2974992
+trunk above ground (m) 0.26369148
+48.967564
+Lin vel 0.9102988
+ang vel 0.86034137
+episode length (steps, 1000 = no fall) 975.7969
+mean tilt (deg) 2.9152696
+time above 10 deg (%) 1.1825272
+trunk above ground (m) 0.26597884
+47.04995
+Lin vel 0.88053215
+ang vel 0.8376281
+episode length (steps, 1000 = no fall) 957.35156
+mean tilt (deg) 3.0386343
+time above 10 deg (%) 1.1832774
+trunk above ground (m) 0.26540634
+47.146538
+Lin vel 0.88551223
+ang vel 0.84157985
+episode length (steps, 1000 = no fall) 968.60156
+mean tilt (deg) 3.2721777
+time above 10 deg (%) 2.1293585
+trunk above ground (m) 0.2634547
+46.56986
+Lin vel 0.8752841
+ang vel 0.82886183
+episode length (steps, 1000 = no fall) 955.7422
+mean tilt (deg) 3.236884
+time above 10 deg (%) 2.6705358
+trunk above ground (m) 0.26447982
+47.494225
+Lin vel 0.88617533
+ang vel 0.84903187
+episode length (steps, 1000 = no fall) 970.64844
+mean tilt (deg) 3.2328503
+time above 10 deg (%) 2.6834512
+trunk above ground (m) 0.26394054
+48.722275
+Lin vel 0.90723586
+ang vel 0.8531447
+episode length (steps, 1000 = no fall) 977.0156
+mean tilt (deg) 2.9588604
+time above 10 deg (%) 0.85240453
+trunk above ground (m) 0.2671641
+time to jit: 0:02:47.976430
+time to train: 1:16:12.180811

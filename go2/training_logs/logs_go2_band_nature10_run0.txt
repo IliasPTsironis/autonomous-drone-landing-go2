@@ -1,0 +1,217 @@
+Wed Dec  2 12:19:06 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.73.04              KMD Version: 621.40        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0  On |                  N/A |
+|  0%   33C    P3             19W /  250W |    1082MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Checking that the installation succeeded:
+Installation successful.
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+command range [-0.5, -0.3, -0.7] [0.5, 0.3, 0.7] gait freq [1.75, 2.5]
+114
+12
+/home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_band_nature10_run0
+Restoring from checkpoint: /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_fastf_nature10_run0/216268800
+41.441246
+Lin vel 0.7402713
+ang vel 0.65562624
+mean tilt (deg) 3.2595503
+time above 10 deg (%) 2.3608756
+trunk above ground (m) 0.26548135
+42.369484
+Lin vel 0.75651383
+ang vel 0.664925
+mean tilt (deg) 3.4189413
+time above 10 deg (%) 2.2674317
+trunk above ground (m) 0.2649562
+42.225388
+Lin vel 0.7545536
+ang vel 0.6654143
+mean tilt (deg) 3.393252
+time above 10 deg (%) 2.45529
+trunk above ground (m) 0.26438186
+42.309036
+Lin vel 0.753646
+ang vel 0.67710114
+mean tilt (deg) 3.5669992
+time above 10 deg (%) 3.9287324
+trunk above ground (m) 0.26365897
+41.362545
+Lin vel 0.73999614
+ang vel 0.6605033
+mean tilt (deg) 3.7604942
+time above 10 deg (%) 3.7908158
+trunk above ground (m) 0.26014003
+41.623737
+Lin vel 0.74150115
+ang vel 0.6572539
+mean tilt (deg) 3.3947084
+time above 10 deg (%) 2.1150331
+trunk above ground (m) 0.26255456
+41.919937
+Lin vel 0.7483313
+ang vel 0.66503125
+mean tilt (deg) 3.6874135
+time above 10 deg (%) 3.5664234
+trunk above ground (m) 0.26074353
+41.592873
+Lin vel 0.74353456
+ang vel 0.6623854
+mean tilt (deg) 3.6841533
+time above 10 deg (%) 3.1988132
+trunk above ground (m) 0.26264986
+41.732162
+Lin vel 0.741322
+ang vel 0.65861017
+mean tilt (deg) 3.3897235
+time above 10 deg (%) 2.3558035
+trunk above ground (m) 0.26568335
+41.749664
+Lin vel 0.7436974
+ang vel 0.665011
+mean tilt (deg) 3.5656748
+time above 10 deg (%) 3.0360954
+trunk above ground (m) 0.2610319
+43.0397
+Lin vel 0.77023596
+ang vel 0.6781384
+mean tilt (deg) 3.4781141
+time above 10 deg (%) 2.1090875
+trunk above ground (m) 0.26374882
+40.248558
+Lin vel 0.70906544
+ang vel 0.64505655
+mean tilt (deg) 3.7660954
+time above 10 deg (%) 3.5305226
+trunk above ground (m) 0.26288545
+42.481163
+Lin vel 0.75326884
+ang vel 0.67744464
+mean tilt (deg) 3.494518
+time above 10 deg (%) 2.8274922
+trunk above ground (m) 0.2647069
+42.569042
+Lin vel 0.75434226
+ang vel 0.6755369
+mean tilt (deg) 3.4405177
+time above 10 deg (%) 1.9025564
+trunk above ground (m) 0.26550004
+41.305107
+Lin vel 0.7340811
+ang vel 0.65666914
+mean tilt (deg) 3.6601422
+time above 10 deg (%) 2.6937473
+trunk above ground (m) 0.26427975
+42.254833
+Lin vel 0.7500087
+ang vel 0.67002565
+mean tilt (deg) 3.4276593
+time above 10 deg (%) 2.1528835
+trunk above ground (m) 0.26558706
+41.085266
+Lin vel 0.7337214
+ang vel 0.646477
+mean tilt (deg) 3.5749528
+time above 10 deg (%) 2.9249837
+trunk above ground (m) 0.2656025
+41.45423
+Lin vel 0.73556626
+ang vel 0.6621135
+mean tilt (deg) 3.6574721
+time above 10 deg (%) 2.9717708
+trunk above ground (m) 0.26260448
+43.983555
+Lin vel 0.78214556
+ang vel 0.6899685
+mean tilt (deg) 3.3234372
+time above 10 deg (%) 1.1672221
+trunk above ground (m) 0.2660259
+41.031326
+Lin vel 0.72964513
+ang vel 0.65175426
+mean tilt (deg) 3.7440784
+time above 10 deg (%) 3.8852906
+trunk above ground (m) 0.26207393
+42.73968
+Lin vel 0.7572023
+ang vel 0.67559576
+mean tilt (deg) 3.4711924
+time above 10 deg (%) 1.985885
+trunk above ground (m) 0.26475316
+40.450127
+Lin vel 0.7254926
+ang vel 0.6400693
+mean tilt (deg) 3.79572
+time above 10 deg (%) 3.938636
+trunk above ground (m) 0.2623917
+42.09256
+Lin vel 0.75050735
+ang vel 0.6649063
+mean tilt (deg) 3.582492
+time above 10 deg (%) 2.7935667
+trunk above ground (m) 0.26479807
+42.172653
+Lin vel 0.7536304
+ang vel 0.66456044
+mean tilt (deg) 3.6229768
+time above 10 deg (%) 2.882218
+trunk above ground (m) 0.26275775
+41.813187
+Lin vel 0.7498649
+ang vel 0.6583708
+mean tilt (deg) 3.6218903
+time above 10 deg (%) 2.6808207
+trunk above ground (m) 0.2643705
+44.101532
+Lin vel 0.7890655
+ang vel 0.6878237
+mean tilt (deg) 3.3274827
+time above 10 deg (%) 1.5888922
+trunk above ground (m) 0.26530737
+41.850224
+Lin vel 0.7462842
+ang vel 0.6605364
+mean tilt (deg) 3.6166883
+time above 10 deg (%) 2.6420481
+trunk above ground (m) 0.262562
+41.65458
+Lin vel 0.74383205
+ang vel 0.65920025
+mean tilt (deg) 3.6449242
+time above 10 deg (%) 3.2158926
+trunk above ground (m) 0.2638055
+43.975876
+Lin vel 0.7866654
+ang vel 0.6921326
+mean tilt (deg) 3.4569576
+time above 10 deg (%) 2.0477598
+trunk above ground (m) 0.26557988
+41.251434
+Lin vel 0.73808914
+ang vel 0.6546662
+mean tilt (deg) 3.845373
+time above 10 deg (%) 3.4772253
+trunk above ground (m) 0.2637181
+41.593338
+Lin vel 0.73967487
+ang vel 0.66827935
+mean tilt (deg) 3.7411385
+time above 10 deg (%) 3.018899
+trunk above ground (m) 0.2610396
+time to jit: 0:02:53.864509
+time to train: 1:17:09.835360

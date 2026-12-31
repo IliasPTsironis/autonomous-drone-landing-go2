@@ -1,0 +1,212 @@
+Thu Nov 26 12:31:15 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.73.02              KMD Version: 621.24        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0  On |                  N/A |
+| 41%   45C    P5             17W /  250W |    1047MiB /  12227MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Checking that the installation succeeded:
+Installation successful.
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+114
+12
+/home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_full_nature10_run0
+Restoring from checkpoint: /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_full_nature07_run0/216268800
+E1126 12:31:39.495467    9253 slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %gather.1542 = f32[2300,1,4096,3]{3,2,1,0} gather(%constant.14127, %constant.1557), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,4096,3}, metadata={op_name="jit(call_wrapped)/vmap(forward)/fwd_position/gather" source_file="/home/ilias/thesis/phase_guided_terrain_traversal/.venv/lib/python3.12/site-packages/brax/training/agents/ppo/train.py" source_line=397 source_end_line=397 source_column=14 source_end_column=32}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1126 12:31:39.630109    9157 slow_operation_alarm.cc:140] The operation took 1.134802941s
+Constant folding an instruction is taking > 1s:
+
+  %gather.1542 = f32[2300,1,4096,3]{3,2,1,0} gather(%constant.14127, %constant.1557), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,4096,3}, metadata={op_name="jit(call_wrapped)/vmap(forward)/fwd_position/gather" source_file="/home/ilias/thesis/phase_guided_terrain_traversal/.venv/lib/python3.12/site-packages/brax/training/agents/ppo/train.py" source_line=397 source_end_line=397 source_column=14 source_end_column=32}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+26.121008
+Lin vel 0.502341
+ang vel 0.4445286
+mean tilt (deg) 6.4712386
+time above 10 deg (%) 16.4305
+28.439758
+Lin vel 0.5411909
+ang vel 0.47156918
+mean tilt (deg) 6.02191
+time above 10 deg (%) 14.547857
+28.896141
+Lin vel 0.5482365
+ang vel 0.47541854
+mean tilt (deg) 5.8173943
+time above 10 deg (%) 13.474375
+27.07245
+Lin vel 0.5302478
+ang vel 0.4503456
+mean tilt (deg) 6.2541733
+time above 10 deg (%) 14.030239
+26.132317
+Lin vel 0.5006216
+ang vel 0.44298872
+mean tilt (deg) 6.5019045
+time above 10 deg (%) 14.806885
+26.619465
+Lin vel 0.50699997
+ang vel 0.44763708
+mean tilt (deg) 6.4282265
+time above 10 deg (%) 14.914636
+27.860306
+Lin vel 0.534804
+ang vel 0.46028608
+mean tilt (deg) 6.020563
+time above 10 deg (%) 13.639553
+27.133163
+Lin vel 0.5205616
+ang vel 0.45780313
+mean tilt (deg) 5.8008885
+time above 10 deg (%) 11.980851
+27.797693
+Lin vel 0.5392815
+ang vel 0.4612366
+mean tilt (deg) 6.7805424
+time above 10 deg (%) 15.660656
+26.367802
+Lin vel 0.5105652
+ang vel 0.44843334
+mean tilt (deg) 7.281189
+time above 10 deg (%) 17.756046
+26.86155
+Lin vel 0.5119396
+ang vel 0.44644123
+mean tilt (deg) 6.302445
+time above 10 deg (%) 13.538965
+26.419357
+Lin vel 0.50412863
+ang vel 0.4514719
+mean tilt (deg) 6.7051597
+time above 10 deg (%) 15.725704
+29.042473
+Lin vel 0.55533713
+ang vel 0.48213893
+mean tilt (deg) 6.1936827
+time above 10 deg (%) 14.203955
+27.921524
+Lin vel 0.53428185
+ang vel 0.46908638
+mean tilt (deg) 6.398725
+time above 10 deg (%) 14.704632
+29.3486
+Lin vel 0.5651352
+ang vel 0.48633534
+mean tilt (deg) 6.492644
+time above 10 deg (%) 14.939275
+28.427755
+Lin vel 0.5476838
+ang vel 0.4700899
+mean tilt (deg) 6.371387
+time above 10 deg (%) 14.367647
+26.92427
+Lin vel 0.5100316
+ang vel 0.44550014
+mean tilt (deg) 5.960289
+time above 10 deg (%) 12.260465
+27.243376
+Lin vel 0.52849674
+ang vel 0.44922858
+mean tilt (deg) 6.7893057
+time above 10 deg (%) 15.290739
+28.498096
+Lin vel 0.5388371
+ang vel 0.46944094
+mean tilt (deg) 6.0058217
+time above 10 deg (%) 12.010353
+29.217035
+Lin vel 0.55670315
+ang vel 0.4825348
+mean tilt (deg) 5.90322
+time above 10 deg (%) 12.032359
+28.479733
+Lin vel 0.5393798
+ang vel 0.46579665
+mean tilt (deg) 5.8568006
+time above 10 deg (%) 11.023267
+27.280615
+Lin vel 0.52275383
+ang vel 0.45621422
+mean tilt (deg) 6.730702
+time above 10 deg (%) 14.525237
+28.680267
+Lin vel 0.53790826
+ang vel 0.47923958
+mean tilt (deg) 5.5697465
+time above 10 deg (%) 12.006474
+28.201729
+Lin vel 0.54636735
+ang vel 0.4635743
+mean tilt (deg) 6.1925454
+time above 10 deg (%) 14.371206
+26.830906
+Lin vel 0.52065164
+ang vel 0.43820003
+mean tilt (deg) 6.355488
+time above 10 deg (%) 15.081148
+28.454857
+Lin vel 0.55384487
+ang vel 0.46655533
+mean tilt (deg) 6.359984
+time above 10 deg (%) 16.16763
+27.823185
+Lin vel 0.53001267
+ang vel 0.46163163
+mean tilt (deg) 5.800089
+time above 10 deg (%) 11.328709
+nan
+Lin vel nan
+ang vel nan
+mean tilt (deg) nan
+time above 10 deg (%) 0.0
+nan
+Lin vel nan
+ang vel nan
+mean tilt (deg) nan
+time above 10 deg (%) 0.0
+nan
+Lin vel nan
+ang vel nan
+mean tilt (deg) nan
+time above 10 deg (%) 0.0
+nan
+Lin vel nan
+ang vel nan
+mean tilt (deg) nan
+time above 10 deg (%) 0.0
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/ilias/thesis/phase_guided_terrain_traversal/training/train.py", line 334, in <module>
+    run_training(args,progress_training)
+  File "/home/ilias/thesis/phase_guided_terrain_traversal/training/train.py", line 270, in run_training
+    make_inference_fn, params, metrics = train_fn(
+                                         ^^^^^^^^^
+  File "/home/ilias/thesis/phase_guided_terrain_traversal/.venv/lib/python3.12/site-packages/brax/training/agents/ppo/train.py", line 759, in train
+    pmap.assert_is_replicated(training_state)
+  File "/home/ilias/thesis/phase_guided_terrain_traversal/.venv/lib/python3.12/site-packages/brax/training/pmap.py", line 70, in assert_is_replicated
+    assert jax.pmap(f, axis_name='i')(x)[0], debug
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+AssertionError: None

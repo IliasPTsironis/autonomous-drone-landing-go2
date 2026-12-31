@@ -1,0 +1,1 @@
+Checkpoint commit was successful to /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_robust_nature10_run0/216268800

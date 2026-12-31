@@ -1,0 +1,185 @@
+Tue Nov 24 18:43:06 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.73.02              KMD Version: 621.24        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0 Off |                  N/A |
+| 47%   46C    P0             19W /  250W |    1257MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Checking that the installation succeeded:
+Installation successful.
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+114
+12
+/home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_level2_level13_run0
+Restoring from checkpoint: /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_level2_level10_run0/216268800
+55.576122
+Lin vel 0.86694205
+ang vel 0.8265848
+mean tilt (deg) 3.1953654
+time above 10 deg (%) 2.361859
+57.08319
+Lin vel 0.8887076
+ang vel 0.84551567
+mean tilt (deg) 2.9738054
+time above 10 deg (%) 1.232543
+53.855865
+Lin vel 0.8426206
+ang vel 0.79613096
+mean tilt (deg) 3.1424644
+time above 10 deg (%) 2.0828
+55.082607
+Lin vel 0.8594339
+ang vel 0.8124692
+mean tilt (deg) 3.0377488
+time above 10 deg (%) 1.530216
+53.96077
+Lin vel 0.84407777
+ang vel 0.79888356
+mean tilt (deg) 3.1930094
+time above 10 deg (%) 1.837931
+57.145565
+Lin vel 0.88978463
+ang vel 0.842044
+mean tilt (deg) 2.948833
+time above 10 deg (%) 1.0808609
+55.4015
+Lin vel 0.8653633
+ang vel 0.8226204
+mean tilt (deg) 3.1740875
+time above 10 deg (%) 1.7613579
+57.320435
+Lin vel 0.8951285
+ang vel 0.85162395
+mean tilt (deg) 3.1040163
+time above 10 deg (%) 1.4720803
+56.078033
+Lin vel 0.8731826
+ang vel 0.8317973
+mean tilt (deg) 3.0126839
+time above 10 deg (%) 1.6834822
+56.88044
+Lin vel 0.8923405
+ang vel 0.8470562
+mean tilt (deg) 3.244659
+time above 10 deg (%) 1.9532759
+55.822685
+Lin vel 0.87068343
+ang vel 0.826085
+mean tilt (deg) 3.0655937
+time above 10 deg (%) 1.7460696
+55.28907
+Lin vel 0.8629565
+ang vel 0.8187683
+mean tilt (deg) 3.0846171
+time above 10 deg (%) 1.834156
+55.05564
+Lin vel 0.8635544
+ang vel 0.8213103
+mean tilt (deg) 3.2191424
+time above 10 deg (%) 2.5741425
+55.45774
+Lin vel 0.8651481
+ang vel 0.8257625
+mean tilt (deg) 3.0895767
+time above 10 deg (%) 1.5961201
+55.300873
+Lin vel 0.8631024
+ang vel 0.8216161
+mean tilt (deg) 3.1594887
+time above 10 deg (%) 1.7539043
+56.6008
+Lin vel 0.8819496
+ang vel 0.83366776
+mean tilt (deg) 3.013398
+time above 10 deg (%) 1.1792141
+57.9095
+Lin vel 0.90224266
+ang vel 0.8518305
+mean tilt (deg) 2.989555
+time above 10 deg (%) 1.3266144
+55.609077
+Lin vel 0.86858916
+ang vel 0.82110125
+mean tilt (deg) 3.0684383
+time above 10 deg (%) 1.4563388
+56.630104
+Lin vel 0.8842735
+ang vel 0.8423385
+mean tilt (deg) 3.0659184
+time above 10 deg (%) 1.4033179
+54.888798
+Lin vel 0.8575109
+ang vel 0.8164939
+mean tilt (deg) 3.0797157
+time above 10 deg (%) 1.7186496
+57.564186
+Lin vel 0.8952223
+ang vel 0.8496906
+mean tilt (deg) 2.92395
+time above 10 deg (%) 1.2312884
+55.792046
+Lin vel 0.8686664
+ang vel 0.82914925
+mean tilt (deg) 3.0238163
+time above 10 deg (%) 1.6061018
+56.760124
+Lin vel 0.8847862
+ang vel 0.8400725
+mean tilt (deg) 2.9796984
+time above 10 deg (%) 1.079333
+54.85219
+Lin vel 0.86134547
+ang vel 0.81487006
+mean tilt (deg) 3.3018808
+time above 10 deg (%) 2.3036659
+56.68593
+Lin vel 0.8830978
+ang vel 0.8366884
+mean tilt (deg) 3.005634
+time above 10 deg (%) 1.3605165
+55.1203
+Lin vel 0.8591409
+ang vel 0.8135894
+mean tilt (deg) 3.092542
+time above 10 deg (%) 1.8066307
+56.956978
+Lin vel 0.88415825
+ang vel 0.838498
+mean tilt (deg) 2.889804
+time above 10 deg (%) 0.8662799
+55.134735
+Lin vel 0.8617801
+ang vel 0.8180429
+mean tilt (deg) 3.1689591
+time above 10 deg (%) 1.5886371
+56.16841
+Lin vel 0.8767708
+ang vel 0.83607143
+mean tilt (deg) 3.1444454
+time above 10 deg (%) 1.7563865
+55.748657
+Lin vel 0.8726862
+ang vel 0.8247399
+mean tilt (deg) 3.162855
+time above 10 deg (%) 1.8224043
+55.88543
+Lin vel 0.87364227
+ang vel 0.8270984
+mean tilt (deg) 3.0831132
+time above 10 deg (%) 1.5298431
+time to jit: 0:02:46.761506
+time to train: 1:15:06.602606

@@ -1,0 +1,200 @@
+Thu Nov 26 11:08:27 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.73.02              KMD Version: 621.24        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0  On |                  N/A |
+|  0%   40C    P3             18W /  250W |    1242MiB /  12227MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Checking that the installation succeeded:
+Installation successful.
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+114
+12
+/home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_full_nature07_run0
+Restoring from checkpoint: /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_climb_nature10_run0/216268800
+E1126 11:08:53.662707    8106 slow_operation_alarm.cc:73] Constant folding an instruction is taking > 1s:
+
+  %gather.1542 = f32[2300,1,4096,3]{3,2,1,0} gather(%constant.14127, %constant.1557), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,4096,3}, metadata={op_name="jit(call_wrapped)/vmap(forward)/fwd_position/gather" source_file="/home/ilias/thesis/phase_guided_terrain_traversal/.venv/lib/python3.12/site-packages/brax/training/agents/ppo/train.py" source_line=397 source_end_line=397 source_column=14 source_end_column=32}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+E1126 11:08:53.718311    8010 slow_operation_alarm.cc:140] The operation took 1.055736605s
+Constant folding an instruction is taking > 1s:
+
+  %gather.1542 = f32[2300,1,4096,3]{3,2,1,0} gather(%constant.14127, %constant.1557), offset_dims={1,2,3}, collapsed_slice_dims={}, start_index_map={0}, index_vector_dim=1, slice_sizes={1,4096,3}, metadata={op_name="jit(call_wrapped)/vmap(forward)/fwd_position/gather" source_file="/home/ilias/thesis/phase_guided_terrain_traversal/.venv/lib/python3.12/site-packages/brax/training/agents/ppo/train.py" source_line=397 source_end_line=397 source_column=14 source_end_column=32}
+
+This isn't necessarily a bug; constant-folding is inherently a trade-off between compilation time and speed at runtime. XLA has some guards that attempt to keep constant folding from taking too long, but fundamentally you'll always be able to come up with an input program that takes a long time.
+
+If you'd like to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+38.496117
+Lin vel 0.689262
+ang vel 0.6324981
+mean tilt (deg) 4.318755
+time above 10 deg (%) 4.6305866
+39.140133
+Lin vel 0.70465785
+ang vel 0.63376796
+mean tilt (deg) 4.003361
+time above 10 deg (%) 3.584422
+37.29985
+Lin vel 0.67388266
+ang vel 0.60799664
+mean tilt (deg) 4.385183
+time above 10 deg (%) 6.214564
+37.237602
+Lin vel 0.6716138
+ang vel 0.6091841
+mean tilt (deg) 4.3602505
+time above 10 deg (%) 4.7012296
+36.575672
+Lin vel 0.66263866
+ang vel 0.5907564
+mean tilt (deg) 4.607354
+time above 10 deg (%) 6.6596255
+35.771576
+Lin vel 0.6473286
+ang vel 0.5818028
+mean tilt (deg) 5.017982
+time above 10 deg (%) 6.7317276
+35.747536
+Lin vel 0.6482305
+ang vel 0.5838639
+mean tilt (deg) 4.9510055
+time above 10 deg (%) 5.875006
+37.196293
+Lin vel 0.6775483
+ang vel 0.59815466
+mean tilt (deg) 4.3849216
+time above 10 deg (%) 4.7234235
+36.96218
+Lin vel 0.66950506
+ang vel 0.5928424
+mean tilt (deg) 4.6636376
+time above 10 deg (%) 4.3315473
+35.172974
+Lin vel 0.64250755
+ang vel 0.5697782
+mean tilt (deg) 4.717793
+time above 10 deg (%) 6.123186
+35.06774
+Lin vel 0.63690203
+ang vel 0.5614544
+mean tilt (deg) 4.4069653
+time above 10 deg (%) 5.427621
+34.021408
+Lin vel 0.6134451
+ang vel 0.5544502
+mean tilt (deg) 5.0018616
+time above 10 deg (%) 6.555559
+34.67299
+Lin vel 0.6239209
+ang vel 0.5712769
+mean tilt (deg) 4.7591014
+time above 10 deg (%) 5.8959866
+36.142185
+Lin vel 0.6589606
+ang vel 0.5864463
+mean tilt (deg) 4.746762
+time above 10 deg (%) 5.903414
+36.13591
+Lin vel 0.65746325
+ang vel 0.578002
+mean tilt (deg) 4.4559608
+time above 10 deg (%) 5.599011
+35.553772
+Lin vel 0.6516803
+ang vel 0.5683745
+mean tilt (deg) 4.782811
+time above 10 deg (%) 5.8337293
+34.991062
+Lin vel 0.6401217
+ang vel 0.5630232
+mean tilt (deg) 4.838402
+time above 10 deg (%) 6.6753483
+33.7265
+Lin vel 0.6148119
+ang vel 0.5478948
+mean tilt (deg) 5.0634036
+time above 10 deg (%) 6.6811466
+34.358597
+Lin vel 0.6239532
+ang vel 0.54911697
+mean tilt (deg) 4.5476813
+time above 10 deg (%) 5.2790003
+34.845985
+Lin vel 0.6343875
+ang vel 0.56963503
+mean tilt (deg) 4.6356525
+time above 10 deg (%) 6.698325
+35.607925
+Lin vel 0.63941437
+ang vel 0.5761199
+mean tilt (deg) 4.4030905
+time above 10 deg (%) 4.832253
+35.271404
+Lin vel 0.6372387
+ang vel 0.57489187
+mean tilt (deg) 4.603958
+time above 10 deg (%) 5.8054585
+32.716335
+Lin vel 0.5913162
+ang vel 0.5505806
+mean tilt (deg) 5.3577833
+time above 10 deg (%) 9.531674
+34.351665
+Lin vel 0.63395035
+ang vel 0.5602263
+mean tilt (deg) 5.2763033
+time above 10 deg (%) 8.911456
+35.599495
+Lin vel 0.6502244
+ang vel 0.56294876
+mean tilt (deg) 4.6647677
+time above 10 deg (%) 6.0179334
+36.137714
+Lin vel 0.6620647
+ang vel 0.57677907
+mean tilt (deg) 4.758971
+time above 10 deg (%) 6.495744
+35.469696
+Lin vel 0.6453358
+ang vel 0.56787115
+mean tilt (deg) 4.754369
+time above 10 deg (%) 5.4737644
+34.95311
+Lin vel 0.63325775
+ang vel 0.55840427
+mean tilt (deg) 4.529359
+time above 10 deg (%) 5.628453
+35.54609
+Lin vel 0.65097404
+ang vel 0.5654142
+mean tilt (deg) 4.876537
+time above 10 deg (%) 6.886827
+33.77555
+Lin vel 0.6116733
+ang vel 0.5486753
+mean tilt (deg) 4.6435595
+time above 10 deg (%) 6.4624386
+34.008648
+Lin vel 0.6223212
+ang vel 0.55349654
+mean tilt (deg) 4.932029
+time above 10 deg (%) 7.9059563
+time to jit: 0:03:11.113682
+time to train: 1:19:24.875434

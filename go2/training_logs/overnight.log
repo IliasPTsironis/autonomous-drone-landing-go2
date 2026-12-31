@@ -1,0 +1,2175 @@
+=== overnight start Tue Dec  8 23:39:42 EET 2026 ===
+=== 1/3 go2_robust ===
+=== go2_robust_level10_run0 from go2_real_nature10_run0  level_robust  stairs  lr 1e-4  --discount 0.99  (Tue Dec  8 23:39:42 EET 2026) ===
+Tue Dec  8 23:39:42 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.85.01              KMD Version: 621.47        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0  On |                  N/A |
+|  0%   35C    P0             30W /  250W |    1105MiB /  12227MiB |      1%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Checking that the installation succeeded:
+Installation successful.
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+command range [-0.5, -0.3, -0.7] [0.5, 0.3, 0.7] gait freq [1.75, 2.5]
+114
+12
+/home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_robust_level10_run0
+Restoring from checkpoint: /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_real_nature10_run0/216268800
+43.00588
+Lin vel 0.8744063
+ang vel 0.74070233
+episode length (steps, 1000 = no fall) 984.72656
+mean tilt (deg) 3.978322
+time above 10 deg (%) 1.4034672
+trunk above ground (m) 0.2631698
+43.177944
+Lin vel 0.871855
+ang vel 0.75124985
+episode length (steps, 1000 = no fall) 978.3672
+mean tilt (deg) 3.894372
+time above 10 deg (%) 1.2297275
+trunk above ground (m) 0.26428294
+44.38429
+Lin vel 0.8853849
+ang vel 0.7655575
+episode length (steps, 1000 = no fall) 992.5156
+mean tilt (deg) 3.8580635
+time above 10 deg (%) 1.4640828
+trunk above ground (m) 0.26370648
+43.687073
+Lin vel 0.8737974
+ang vel 0.7632799
+episode length (steps, 1000 = no fall) 973.5625
+mean tilt (deg) 3.888819
+time above 10 deg (%) 2.4715927
+trunk above ground (m) 0.26272774
+43.652046
+Lin vel 0.8710252
+ang vel 0.76106185
+episode length (steps, 1000 = no fall) 979.5781
+mean tilt (deg) 3.796308
+time above 10 deg (%) 1.5671606
+trunk above ground (m) 0.26402974
+45.289814
+Lin vel 0.89732146
+ang vel 0.78093785
+episode length (steps, 1000 = no fall) 995.58594
+mean tilt (deg) 3.8452878
+time above 10 deg (%) 1.7083218
+trunk above ground (m) 0.26453876
+43.460484
+Lin vel 0.86068696
+ang vel 0.7620805
+episode length (steps, 1000 = no fall) 969.21875
+mean tilt (deg) 3.8209827
+time above 10 deg (%) 1.6459777
+trunk above ground (m) 0.26380643
+45.584534
+Lin vel 0.8962823
+ang vel 0.7860972
+episode length (steps, 1000 = no fall) 997.8672
+mean tilt (deg) 3.714201
+time above 10 deg (%) 1.2926008
+trunk above ground (m) 0.2665104
+44.440357
+Lin vel 0.87913847
+ang vel 0.7771351
+episode length (steps, 1000 = no fall) 986.3594
+mean tilt (deg) 3.761008
+time above 10 deg (%) 1.3496602
+trunk above ground (m) 0.265245
+45.020275
+Lin vel 0.8880966
+ang vel 0.782037
+episode length (steps, 1000 = no fall) 986.4219
+mean tilt (deg) 3.6495688
+time above 10 deg (%) 1.3361106
+trunk above ground (m) 0.26630268
+44.711464
+Lin vel 0.87962013
+ang vel 0.7761277
+episode length (steps, 1000 = no fall) 982.5078
+mean tilt (deg) 3.7183466
+time above 10 deg (%) 1.0806211
+trunk above ground (m) 0.2658514
+45.20236
+Lin vel 0.8866934
+ang vel 0.7829671
+episode length (steps, 1000 = no fall) 991.2422
+mean tilt (deg) 3.7770174
+time above 10 deg (%) 1.4959134
+trunk above ground (m) 0.26620397
+44.830032
+Lin vel 0.87652045
+ang vel 0.77766097
+episode length (steps, 1000 = no fall) 976.1797
+mean tilt (deg) 3.7288291
+time above 10 deg (%) 1.4677755
+trunk above ground (m) 0.2660082
+43.884567
+Lin vel 0.8650602
+ang vel 0.7684905
+episode length (steps, 1000 = no fall) 974.6094
+mean tilt (deg) 3.8200748
+time above 10 deg (%) 1.622445
+trunk above ground (m) 0.2649446
+45.14321
+Lin vel 0.88096476
+ang vel 0.7820261
+episode length (steps, 1000 = no fall) 983.1953
+mean tilt (deg) 3.6469638
+time above 10 deg (%) 1.3508252
+trunk above ground (m) 0.26717195
+45.916225
+Lin vel 0.8976686
+ang vel 0.79565203
+episode length (steps, 1000 = no fall) 992.5469
+mean tilt (deg) 3.6396806
+time above 10 deg (%) 1.2916582
+trunk above ground (m) 0.26594335
+44.729404
+Lin vel 0.8745773
+ang vel 0.782292
+episode length (steps, 1000 = no fall) 976.7422
+mean tilt (deg) 3.6457758
+time above 10 deg (%) 1.2709662
+trunk above ground (m) 0.26389965
+45.06115
+Lin vel 0.8814874
+ang vel 0.78386223
+episode length (steps, 1000 = no fall) 975.9219
+mean tilt (deg) 3.5886006
+time above 10 deg (%) 0.93501335
+trunk above ground (m) 0.2670408
+45.32991
+Lin vel 0.8857008
+ang vel 0.7846113
+episode length (steps, 1000 = no fall) 974.5547
+mean tilt (deg) 3.6515594
+time above 10 deg (%) 1.2473645
+trunk above ground (m) 0.2673925
+45.746025
+Lin vel 0.897382
+ang vel 0.7931917
+episode length (steps, 1000 = no fall) 993.9297
+mean tilt (deg) 3.6989713
+time above 10 deg (%) 1.4494236
+trunk above ground (m) 0.26368847
+44.9525
+Lin vel 0.880095
+ang vel 0.78256184
+episode length (steps, 1000 = no fall) 978.21875
+mean tilt (deg) 3.688961
+time above 10 deg (%) 1.3025908
+trunk above ground (m) 0.26676193
+45.217354
+Lin vel 0.88670075
+ang vel 0.7847669
+episode length (steps, 1000 = no fall) 984.0
+mean tilt (deg) 3.7520523
+time above 10 deg (%) 1.735582
+trunk above ground (m) 0.26551062
+44.688606
+Lin vel 0.87676036
+ang vel 0.782729
+episode length (steps, 1000 = no fall) 983.6875
+mean tilt (deg) 3.8499355
+time above 10 deg (%) 2.172152
+trunk above ground (m) 0.26615
+45.602406
+Lin vel 0.8927689
+ang vel 0.7873416
+episode length (steps, 1000 = no fall) 989.5781
+mean tilt (deg) 3.6857753
+time above 10 deg (%) 1.7289563
+trunk above ground (m) 0.26664236
+45.431854
+Lin vel 0.88982135
+ang vel 0.786986
+episode length (steps, 1000 = no fall) 990.2031
+mean tilt (deg) 3.6796186
+time above 10 deg (%) 1.3625675
+trunk above ground (m) 0.2655749
+45.590225
+Lin vel 0.8902768
+ang vel 0.7880944
+episode length (steps, 1000 = no fall) 990.10156
+mean tilt (deg) 3.6800525
+time above 10 deg (%) 1.2838013
+trunk above ground (m) 0.26623008
+46.069527
+Lin vel 0.89820147
+ang vel 0.80054504
+episode length (steps, 1000 = no fall) 999.9922
+mean tilt (deg) 3.6523142
+time above 10 deg (%) 1.1711029
+trunk above ground (m) 0.26570117
+45.65231
+Lin vel 0.890193
+ang vel 0.792265
+episode length (steps, 1000 = no fall) 985.40625
+mean tilt (deg) 3.5953715
+time above 10 deg (%) 1.075857
+trunk above ground (m) 0.26619688
+45.386208
+Lin vel 0.88832265
+ang vel 0.7873946
+episode length (steps, 1000 = no fall) 989.9219
+mean tilt (deg) 3.6445696
+time above 10 deg (%) 1.5870886
+trunk above ground (m) 0.265535
+44.39173
+Lin vel 0.8670026
+ang vel 0.7755293
+episode length (steps, 1000 = no fall) 970.0
+mean tilt (deg) 3.55778
+time above 10 deg (%) 1.0011276
+trunk above ground (m) 0.26480544
+45.797638
+Lin vel 0.8967112
+ang vel 0.7933339
+episode length (steps, 1000 = no fall) 991.5078
+mean tilt (deg) 3.6956835
+time above 10 deg (%) 1.6365542
+trunk above ground (m) 0.2654813
+time to jit: 0:03:01.989022
+time to train: 1:28:47.224708
+=== go2_robust_nature10_run0 from go2_robust_level10_run0  level_robust  stairs  lr 1e-4  --discount 0.99  (Wed Dec  9 01:11:40 EET 2026) ===
+Wed Dec  9 01:11:40 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.85.01              KMD Version: 621.47        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0 Off |                  N/A |
+| 40%   42C    P0             20W /  250W |    1030MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Checking that the installation succeeded:
+Installation successful.
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+command range [-0.5, -0.3, -0.7] [0.5, 0.3, 0.7] gait freq [1.75, 2.5]
+114
+12
+/home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_robust_nature10_run0
+Restoring from checkpoint: /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_robust_level10_run0/216268800
+41.664295
+Lin vel 0.8478373
+ang vel 0.7479931
+episode length (steps, 1000 = no fall) 965.03906
+mean tilt (deg) 4.2440343
+time above 10 deg (%) 3.5199351
+trunk above ground (m) 0.25891358
+41.47436
+Lin vel 0.84977067
+ang vel 0.7380897
+episode length (steps, 1000 = no fall) 962.27344
+mean tilt (deg) 4.2835193
+time above 10 deg (%) 3.9749618
+trunk above ground (m) 0.26107404
+40.278954
+Lin vel 0.8343481
+ang vel 0.7265697
+episode length (steps, 1000 = no fall) 958.1719
+mean tilt (deg) 4.3141246
+time above 10 deg (%) 3.5761461
+trunk above ground (m) 0.25950393
+41.464455
+Lin vel 0.8565882
+ang vel 0.73668206
+episode length (steps, 1000 = no fall) 964.1875
+mean tilt (deg) 4.2010794
+time above 10 deg (%) 2.8561938
+trunk above ground (m) 0.26265317
+40.982986
+Lin vel 0.8566519
+ang vel 0.7460075
+episode length (steps, 1000 = no fall) 991.46875
+mean tilt (deg) 4.5736885
+time above 10 deg (%) 5.8105083
+trunk above ground (m) 0.25683126
+40.448116
+Lin vel 0.84135
+ang vel 0.7263261
+episode length (steps, 1000 = no fall) 963.28125
+mean tilt (deg) 4.3851013
+time above 10 deg (%) 3.681265
+trunk above ground (m) 0.26058584
+38.48838
+Lin vel 0.8072852
+ang vel 0.6974777
+episode length (steps, 1000 = no fall) 925.83594
+mean tilt (deg) 4.340466
+time above 10 deg (%) 3.8048384
+trunk above ground (m) 0.25904626
+40.42492
+Lin vel 0.84308237
+ang vel 0.7237427
+episode length (steps, 1000 = no fall) 965.4922
+mean tilt (deg) 4.328008
+time above 10 deg (%) 3.3596854
+trunk above ground (m) 0.26092902
+39.720245
+Lin vel 0.8325213
+ang vel 0.7145825
+episode length (steps, 1000 = no fall) 954.2578
+mean tilt (deg) 4.3643856
+time above 10 deg (%) 3.5515168
+trunk above ground (m) 0.25972643
+39.868362
+Lin vel 0.838261
+ang vel 0.7157348
+episode length (steps, 1000 = no fall) 956.34375
+mean tilt (deg) 4.4707947
+time above 10 deg (%) 4.037186
+trunk above ground (m) 0.2589593
+39.942825
+Lin vel 0.846574
+ang vel 0.7216879
+episode length (steps, 1000 = no fall) 976.7031
+mean tilt (deg) 4.616563
+time above 10 deg (%) 4.6633286
+trunk above ground (m) 0.25622088
+38.750984
+Lin vel 0.8143031
+ang vel 0.7031596
+episode length (steps, 1000 = no fall) 940.77344
+mean tilt (deg) 4.3462315
+time above 10 deg (%) 3.5957782
+trunk above ground (m) 0.2567307
+40.11727
+Lin vel 0.8400797
+ang vel 0.7352989
+episode length (steps, 1000 = no fall) 974.27344
+mean tilt (deg) 4.6712337
+time above 10 deg (%) 6.6732426
+trunk above ground (m) 0.25369596
+40.2508
+Lin vel 0.838704
+ang vel 0.7222366
+episode length (steps, 1000 = no fall) 960.77344
+mean tilt (deg) 4.3452654
+time above 10 deg (%) 3.2290065
+trunk above ground (m) 0.2601741
+39.65815
+Lin vel 0.8309869
+ang vel 0.72010446
+episode length (steps, 1000 = no fall) 970.8594
+mean tilt (deg) 4.595296
+time above 10 deg (%) 5.417237
+trunk above ground (m) 0.25723585
+40.805435
+Lin vel 0.85890174
+ang vel 0.7339661
+episode length (steps, 1000 = no fall) 979.65625
+mean tilt (deg) 4.4954834
+time above 10 deg (%) 4.8502345
+trunk above ground (m) 0.25703526
+40.303406
+Lin vel 0.8353722
+ang vel 0.7209979
+episode length (steps, 1000 = no fall) 952.0781
+mean tilt (deg) 4.1840396
+time above 10 deg (%) 3.5744178
+trunk above ground (m) 0.25926355
+40.42443
+Lin vel 0.850687
+ang vel 0.7280548
+episode length (steps, 1000 = no fall) 970.1953
+mean tilt (deg) 4.5947685
+time above 10 deg (%) 5.520796
+trunk above ground (m) 0.25520918
+41.081993
+Lin vel 0.8551357
+ang vel 0.7278052
+episode length (steps, 1000 = no fall) 967.4297
+mean tilt (deg) 4.276632
+time above 10 deg (%) 3.037204
+trunk above ground (m) 0.26049653
+40.485077
+Lin vel 0.8476217
+ang vel 0.7286957
+episode length (steps, 1000 = no fall) 968.1719
+mean tilt (deg) 4.436068
+time above 10 deg (%) 4.032245
+trunk above ground (m) 0.2574154
+40.062187
+Lin vel 0.834762
+ang vel 0.7183259
+episode length (steps, 1000 = no fall) 953.6797
+mean tilt (deg) 4.2410407
+time above 10 deg (%) 3.0023513
+trunk above ground (m) 0.25688472
+41.389214
+Lin vel 0.8594603
+ang vel 0.7377735
+episode length (steps, 1000 = no fall) 979.28125
+mean tilt (deg) 4.2652726
+time above 10 deg (%) 3.7535503
+trunk above ground (m) 0.25755307
+40.485584
+Lin vel 0.8482161
+ang vel 0.72600967
+episode length (steps, 1000 = no fall) 966.21875
+mean tilt (deg) 4.3685675
+time above 10 deg (%) 4.057376
+trunk above ground (m) 0.25835198
+40.922287
+Lin vel 0.85595393
+ang vel 0.73822904
+episode length (steps, 1000 = no fall) 982.7344
+mean tilt (deg) 4.321691
+time above 10 deg (%) 3.7697752
+trunk above ground (m) 0.2534571
+40.768734
+Lin vel 0.8499724
+ang vel 0.7236508
+episode length (steps, 1000 = no fall) 965.22656
+mean tilt (deg) 4.275082
+time above 10 deg (%) 3.2246315
+trunk above ground (m) 0.25734434
+40.284378
+Lin vel 0.837369
+ang vel 0.71868855
+episode length (steps, 1000 = no fall) 947.21875
+mean tilt (deg) 4.1910543
+time above 10 deg (%) 3.0673683
+trunk above ground (m) 0.25866532
+41.304398
+Lin vel 0.8613877
+ang vel 0.7346537
+episode length (steps, 1000 = no fall) 979.02344
+mean tilt (deg) 4.3398905
+time above 10 deg (%) 4.23812
+trunk above ground (m) 0.2560221
+41.639885
+Lin vel 0.8584995
+ang vel 0.74428654
+episode length (steps, 1000 = no fall) 975.64844
+mean tilt (deg) 4.169658
+time above 10 deg (%) 2.8050256
+trunk above ground (m) 0.25796634
+41.55333
+Lin vel 0.8605342
+ang vel 0.7351416
+episode length (steps, 1000 = no fall) 981.60156
+mean tilt (deg) 4.248414
+time above 10 deg (%) 2.9615185
+trunk above ground (m) 0.26005015
+39.589073
+Lin vel 0.8331401
+ang vel 0.7143577
+episode length (steps, 1000 = no fall) 958.08594
+mean tilt (deg) 4.5097246
+time above 10 deg (%) 4.753945
+trunk above ground (m) 0.25750172
+41.355453
+Lin vel 0.8616611
+ang vel 0.73910064
+episode length (steps, 1000 = no fall) 978.7422
+mean tilt (deg) 4.2569337
+time above 10 deg (%) 3.2543364
+trunk above ground (m) 0.25654525
+time to jit: 0:02:54.972418
+time to train: 1:28:35.475172
+=== finished Wed Dec  9 02:43:18 EET 2026 ===
+=== 2/3 go2_real run1 (seed 1) ===
+=== go2_real_level10_run1 from go2_d99_nature10_run0  level_real  stairs  lr 1e-4  --discount 0.99 --seed 1  (Wed Dec  9 02:43:18 EET 2026) ===
+Wed Dec  9 02:43:18 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.85.01              KMD Version: 621.47        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0 Off |                  N/A |
+| 39%   43C    P0             21W /  250W |    1030MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Checking that the installation succeeded:
+Installation successful.
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+command range [-0.5, -0.3, -0.7] [0.5, 0.3, 0.7] gait freq [1.75, 2.5]
+114
+12
+/home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_real_level10_run1
+Restoring from checkpoint: /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_d99_nature10_run0/216268800
+38.386368
+Lin vel 0.81112844
+ang vel 0.70205206
+episode length (steps, 1000 = no fall) 947.52344
+mean tilt (deg) 3.985627
+time above 10 deg (%) 1.9301964
+trunk above ground (m) 0.27017054
+40.92123
+Lin vel 0.8459729
+ang vel 0.73272866
+episode length (steps, 1000 = no fall) 972.1406
+mean tilt (deg) 4.08639
+time above 10 deg (%) 2.381182
+trunk above ground (m) 0.26409647
+40.039448
+Lin vel 0.8306705
+ang vel 0.71182793
+episode length (steps, 1000 = no fall) 943.7344
+mean tilt (deg) 4.1443233
+time above 10 deg (%) 2.158976
+trunk above ground (m) 0.26363346
+42.74272
+Lin vel 0.8650137
+ang vel 0.7505775
+episode length (steps, 1000 = no fall) 986.8047
+mean tilt (deg) 4.037326
+time above 10 deg (%) 1.5651844
+trunk above ground (m) 0.26166534
+42.7198
+Lin vel 0.87345624
+ang vel 0.74593633
+episode length (steps, 1000 = no fall) 988.53125
+mean tilt (deg) 4.0906434
+time above 10 deg (%) 2.0184617
+trunk above ground (m) 0.2606247
+42.48739
+Lin vel 0.86109406
+ang vel 0.7366763
+episode length (steps, 1000 = no fall) 967.6328
+mean tilt (deg) 3.8907874
+time above 10 deg (%) 1.3572104
+trunk above ground (m) 0.26247644
+41.83164
+Lin vel 0.8441
+ang vel 0.73708254
+episode length (steps, 1000 = no fall) 951.5781
+mean tilt (deg) 3.9251974
+time above 10 deg (%) 1.8447974
+trunk above ground (m) 0.26177967
+43.645775
+Lin vel 0.8705902
+ang vel 0.75881684
+episode length (steps, 1000 = no fall) 969.71875
+mean tilt (deg) 3.7960696
+time above 10 deg (%) 1.1512681
+trunk above ground (m) 0.26255262
+43.743877
+Lin vel 0.87642205
+ang vel 0.7565139
+episode length (steps, 1000 = no fall) 984.375
+mean tilt (deg) 3.887444
+time above 10 deg (%) 1.5801588
+trunk above ground (m) 0.26186395
+44.094196
+Lin vel 0.879161
+ang vel 0.7574129
+episode length (steps, 1000 = no fall) 977.3594
+mean tilt (deg) 3.7594042
+time above 10 deg (%) 0.98239833
+trunk above ground (m) 0.26359782
+44.47666
+Lin vel 0.88119197
+ang vel 0.7694069
+episode length (steps, 1000 = no fall) 985.14844
+mean tilt (deg) 3.7140265
+time above 10 deg (%) 1.0991365
+trunk above ground (m) 0.26405674
+45.38868
+Lin vel 0.8922984
+ang vel 0.7888348
+episode length (steps, 1000 = no fall) 998.6406
+mean tilt (deg) 3.7513957
+time above 10 deg (%) 0.7377216
+trunk above ground (m) 0.26335752
+45.74623
+Lin vel 0.8935345
+ang vel 0.785832
+episode length (steps, 1000 = no fall) 987.1406
+mean tilt (deg) 3.6283774
+time above 10 deg (%) 1.0098612
+trunk above ground (m) 0.26448753
+44.155746
+Lin vel 0.87315863
+ang vel 0.7654413
+episode length (steps, 1000 = no fall) 973.28906
+mean tilt (deg) 3.6158018
+time above 10 deg (%) 0.6999462
+trunk above ground (m) 0.26398215
+45.586246
+Lin vel 0.89489275
+ang vel 0.7870411
+episode length (steps, 1000 = no fall) 995.0781
+mean tilt (deg) 3.707256
+time above 10 deg (%) 1.0771767
+trunk above ground (m) 0.2650502
+44.71371
+Lin vel 0.87999225
+ang vel 0.773152
+episode length (steps, 1000 = no fall) 981.4922
+mean tilt (deg) 3.7484758
+time above 10 deg (%) 1.1995447
+trunk above ground (m) 0.26519075
+44.715816
+Lin vel 0.87891334
+ang vel 0.77483296
+episode length (steps, 1000 = no fall) 977.8125
+mean tilt (deg) 3.70292
+time above 10 deg (%) 0.88846284
+trunk above ground (m) 0.26687202
+45.50701
+Lin vel 0.89002454
+ang vel 0.7875185
+episode length (steps, 1000 = no fall) 991.58594
+mean tilt (deg) 3.7507603
+time above 10 deg (%) 1.6915767
+trunk above ground (m) 0.26579228
+45.600433
+Lin vel 0.891646
+ang vel 0.78446174
+episode length (steps, 1000 = no fall) 982.02344
+mean tilt (deg) 3.6204405
+time above 10 deg (%) 0.6054145
+trunk above ground (m) 0.2659518
+46.06597
+Lin vel 0.8991076
+ang vel 0.7916089
+episode length (steps, 1000 = no fall) 991.46875
+mean tilt (deg) 3.5930443
+time above 10 deg (%) 0.6689885
+trunk above ground (m) 0.26708445
+45.650154
+Lin vel 0.8910665
+ang vel 0.7896678
+episode length (steps, 1000 = no fall) 988.8047
+mean tilt (deg) 3.7404919
+time above 10 deg (%) 0.9654965
+trunk above ground (m) 0.26685575
+45.9709
+Lin vel 0.8987827
+ang vel 0.79279584
+episode length (steps, 1000 = no fall) 994.8594
+mean tilt (deg) 3.6936622
+time above 10 deg (%) 0.89130056
+trunk above ground (m) 0.26621488
+45.015984
+Lin vel 0.88671225
+ang vel 0.77441055
+episode length (steps, 1000 = no fall) 976.78125
+mean tilt (deg) 3.6960716
+time above 10 deg (%) 1.0485651
+trunk above ground (m) 0.26623756
+44.98494
+Lin vel 0.88083
+ang vel 0.78070223
+episode length (steps, 1000 = no fall) 986.4453
+mean tilt (deg) 3.7934263
+time above 10 deg (%) 1.2655921
+trunk above ground (m) 0.26556438
+45.448746
+Lin vel 0.8900993
+ang vel 0.7837418
+episode length (steps, 1000 = no fall) 984.7422
+mean tilt (deg) 3.627448
+time above 10 deg (%) 0.5315478
+trunk above ground (m) 0.2650757
+44.3746
+Lin vel 0.87573427
+ang vel 0.77022135
+episode length (steps, 1000 = no fall) 975.59375
+mean tilt (deg) 3.8494291
+time above 10 deg (%) 1.5319196
+trunk above ground (m) 0.26527512
+45.342766
+Lin vel 0.88786614
+ang vel 0.7859915
+episode length (steps, 1000 = no fall) 991.72656
+mean tilt (deg) 3.747881
+time above 10 deg (%) 1.009918
+trunk above ground (m) 0.26331165
+45.203094
+Lin vel 0.886575
+ang vel 0.7785843
+episode length (steps, 1000 = no fall) 981.7656
+mean tilt (deg) 3.6541924
+time above 10 deg (%) 0.9899257
+trunk above ground (m) 0.26643014
+45.30024
+Lin vel 0.885648
+ang vel 0.78013474
+episode length (steps, 1000 = no fall) 984.77344
+mean tilt (deg) 3.622501
+time above 10 deg (%) 0.9924554
+trunk above ground (m) 0.26614568
+45.989258
+Lin vel 0.894954
+ang vel 0.7889932
+episode length (steps, 1000 = no fall) 986.4531
+mean tilt (deg) 3.6891122
+time above 10 deg (%) 1.4627849
+trunk above ground (m) 0.26648918
+45.43049
+Lin vel 0.8867023
+ang vel 0.7846486
+episode length (steps, 1000 = no fall) 983.2578
+mean tilt (deg) 3.6417003
+time above 10 deg (%) 0.98047787
+trunk above ground (m) 0.26591337
+time to jit: 0:02:58.281475
+time to train: 1:28:35.299301
+=== go2_real_nature10_run1 from go2_real_level10_run1  level_real  stairs  lr 1e-4  --discount 0.99 --seed 1  (Wed Dec  9 04:14:58 EET 2026) ===
+Wed Dec  9 04:14:58 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 620.85.01              KMD Version: 621.47        CUDA UMD Version: 13.5     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5070        On  |   00000000:01:00.0 Off |                  N/A |
+| 40%   43C    P0             21W /  250W |    1048MiB /  12227MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Checking that the installation succeeded:
+Installation successful.
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+command range [-0.5, -0.3, -0.7] [0.5, 0.3, 0.7] gait freq [1.75, 2.5]
+114
+12
+/home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_real_nature10_run1
+Restoring from checkpoint: /home/ilias/thesis/phase_guided_terrain_traversal/checks_stairs/checkpoint_go2_real_level10_run1/216268800
+42.933033
+Lin vel 0.86125225
+ang vel 0.7583556
+episode length (steps, 1000 = no fall) 969.27344
+mean tilt (deg) 4.0949135
+time above 10 deg (%) 2.8138022
+trunk above ground (m) 0.26276767
+42.247047
+Lin vel 0.86213726
+ang vel 0.75006485
+episode length (steps, 1000 = no fall) 979.1719
+mean tilt (deg) 4.2350764
+time above 10 deg (%) 3.3534398
+trunk above ground (m) 0.26109612
+40.404175
+Lin vel 0.8436023
+ang vel 0.72316366
+episode length (steps, 1000 = no fall) 962.6406
+mean tilt (deg) 4.511274
+time above 10 deg (%) 5.4188514
+trunk above ground (m) 0.25766042
+42.614723
+Lin vel 0.8779567
+ang vel 0.75647295
+episode length (steps, 1000 = no fall) 997.8047
+mean tilt (deg) 4.255828
+time above 10 deg (%) 2.994856
+trunk above ground (m) 0.26024008
+41.487366
+Lin vel 0.8629973
+ang vel 0.7346828
+episode length (steps, 1000 = no fall) 986.21875
+mean tilt (deg) 4.4211063
+time above 10 deg (%) 3.4681075
+trunk above ground (m) 0.26086533
+40.07377
+Lin vel 0.8354125
+ang vel 0.7165337
+episode length (steps, 1000 = no fall) 958.47656
+mean tilt (deg) 4.4466715
+time above 10 deg (%) 4.211599
+trunk above ground (m) 0.2610861
+39.68837
+Lin vel 0.8275628
+ang vel 0.7152564
+episode length (steps, 1000 = no fall) 955.4375
+mean tilt (deg) 4.463188
+time above 10 deg (%) 3.9829593
+trunk above ground (m) 0.2587211
+41.477478
+Lin vel 0.85868156
+ang vel 0.7346324
+episode length (steps, 1000 = no fall) 972.75
+mean tilt (deg) 4.166332
+time above 10 deg (%) 2.0728927
+trunk above ground (m) 0.26072642
+41.14164
+Lin vel 0.8611896
+ang vel 0.73354226
+episode length (steps, 1000 = no fall) 986.25
+mean tilt (deg) 4.4383073
+time above 10 deg (%) 4.017744
+trunk above ground (m) 0.25899446
+40.163956
+Lin vel 0.8394803
+ang vel 0.7191588
+episode length (steps, 1000 = no fall) 965.375
+mean tilt (deg) 4.474876
+time above 10 deg (%) 3.4863396
+trunk above ground (m) 0.2603706
+40.525078
+Lin vel 0.8467852
+ang vel 0.71321416
+episode length (steps, 1000 = no fall) 960.65625
+mean tilt (deg) 4.2885036
+time above 10 deg (%) 3.2627435
+trunk above ground (m) 0.26015347
+41.053356
+Lin vel 0.84995884
+ang vel 0.72765756
+episode length (steps, 1000 = no fall) 969.78906
+mean tilt (deg) 4.2299094
+time above 10 deg (%) 2.6793842
+trunk above ground (m) 0.26077276
+40.477905
+Lin vel 0.84176147
+ang vel 0.7260628
+episode length (steps, 1000 = no fall) 967.9531
+mean tilt (deg) 4.293344
+time above 10 deg (%) 2.5738914
+trunk above ground (m) 0.25864196
+39.028976
+Lin vel 0.82955796
+ang vel 0.7045685
+episode length (steps, 1000 = no fall) 959.5469
+mean tilt (deg) 4.619362
+time above 10 deg (%) 4.9795637
+trunk above ground (m) 0.25540707
+39.76316
+Lin vel 0.83660513
+ang vel 0.7088072
+episode length (steps, 1000 = no fall) 957.03906
+mean tilt (deg) 4.4409494
+time above 10 deg (%) 3.786908
+trunk above ground (m) 0.2599988
+41.266113
+Lin vel 0.86049885
+ang vel 0.72974944
+episode length (steps, 1000 = no fall) 981.4297
+mean tilt (deg) 4.330255
+time above 10 deg (%) 3.4460251
+trunk above ground (m) 0.26038972
+40.01378
+Lin vel 0.8386911
+ang vel 0.7114207
+episode length (steps, 1000 = no fall) 963.0
+mean tilt (deg) 4.4614
+time above 10 deg (%) 3.9954896
+trunk above ground (m) 0.25848925
+41.051834
+Lin vel 0.85734695
+ang vel 0.7321906
+episode length (steps, 1000 = no fall) 978.10156
+mean tilt (deg) 4.363851
+time above 10 deg (%) 3.4881027
+trunk above ground (m) 0.2570046
+39.682182
+Lin vel 0.8388217
+ang vel 0.70669335
+episode length (steps, 1000 = no fall) 956.02344
+mean tilt (deg) 4.5111647
+time above 10 deg (%) 3.7762215
+trunk above ground (m) 0.2567322
+40.365623
+Lin vel 0.84675866
+ang vel 0.7147889
+episode length (steps, 1000 = no fall) 963.9375
+mean tilt (deg) 4.322186
+time above 10 deg (%) 2.8974583
+trunk above ground (m) 0.2591543
+41.852646
+Lin vel 0.86486346
+ang vel 0.7351334
+episode length (steps, 1000 = no fall) 981.3594
+mean tilt (deg) 4.114448
+time above 10 deg (%) 2.1088414
+trunk above ground (m) 0.26146188
+40.368004
+Lin vel 0.84404624
+ang vel 0.72232604
+episode length (steps, 1000 = no fall) 972.0547
+mean tilt (deg) 4.5292983
+time above 10 deg (%) 5.2361703
+trunk above ground (m) 0.25705954
+40.787178
+Lin vel 0.8551576
+ang vel 0.72216535
+episode length (steps, 1000 = no fall) 975.9844
+mean tilt (deg) 4.397363
+time above 10 deg (%) 3.9911625
+trunk above ground (m) 0.25808772
+39.99215
+Lin vel 0.83647454
+ang vel 0.716422
+episode length (steps, 1000 = no fall) 963.5
+mean tilt (deg) 4.394798
+time above 10 deg (%) 3.8158407
+trunk above ground (m) 0.25913814
+41.220795
+Lin vel 0.8578238
+ang vel 0.73115677
+episode length (steps, 1000 = no fall) 978.5
+mean tilt (deg) 4.3357153
+time above 10 deg (%) 3.2695131
+trunk above ground (m) 0.25984937
+40.13471
+Lin vel 0.8369684
+ang vel 0.7119985
+episode length (steps, 1000 = no fall) 951.7969
+mean tilt (deg) 4.288269
+time above 10 deg (%) 3.3128128
+trunk above ground (m) 0.25900164
+40.32612
+Lin vel 0.8445743
+ang vel 0.7146364
+episode length (steps, 1000 = no fall) 956.3906
+mean tilt (deg) 4.3003774
+time above 10 deg (%) 3.8393044
+trunk above ground (m) 0.25898328
+40.6502
+Lin vel 0.8538401
+ang vel 0.72272354
+episode length (steps, 1000 = no fall) 983.9844
+mean tilt (deg) 4.500208
+time above 10 deg (%) 4.0651054
+trunk above ground (m) 0.25532603
+41.58219
+Lin vel 0.8631532
+ang vel 0.73337454
+episode length (steps, 1000 = no fall) 989.09375
+mean tilt (deg) 4.2231417
+time above 10 deg (%) 2.6184006
+trunk above ground (m) 0.25788394
+41.88089
+Lin vel 0.8628897
+ang vel 0.7356972
+episode length (steps, 1000 = no fall) 981.4375
+mean tilt (deg) 4.203103
+time above 10 deg (%) 2.2670827
+trunk above ground (m) 0.25934812
+41.71602
+Lin vel 0.8602984
+ang vel 0.73015594
+episode length (steps, 1000 = no fall) 975.78906
+mean tilt (deg) 4.1203523
+time above 10 deg (%) 2.2337692
+trunk above ground (m) 0.25928086
+time to jit: 0:02:56.007151
+time to train: 1:28:47.902264
+=== finished Wed Dec  9 05:46:48 EET 2026 ===
+=== 3/3 tests Wed Dec  9 05:46:48 EET 2026 ===
+168 runs, 6 in parallel, logs in /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_stairs
+[1/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[2/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[3/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[4/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[5/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[6/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[7/168     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[8/168     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: FELL
+[9/168     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: FELL
+[10/168     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[11/168     26 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[12/168     26 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[13/168     30 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[14/168     33 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[15/168     33 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: FELL
+[16/168     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[17/168     38 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[18/168     38 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: FELL
+[19/168     42 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[20/168     43 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[21/168     45 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[22/168     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[23/168     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[24/168     50 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[25/168     54 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[26/168     56 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[27/168     57 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[28/168     60 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[29/168     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[30/168     62 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[31/168     66 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[32/168     68 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[33/168     69 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[34/168     72 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[35/168     74 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[36/168     74 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[37/168     78 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[38/168     79 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[39/168     81 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[40/168     84 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[41/168     85 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[42/168     87 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[43/168     90 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[44/168     91 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[45/168     93 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[46/168     96 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: FELL
+[47/168     97 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[48/168     97 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: FELL
+[49/168    101 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[50/168    103 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[51/168    105 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[52/168    106 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[53/168    107 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[54/168    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[55/168    113 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[56/168    115 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[57/168    117 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[58/168    117 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[59/168    119 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[60/168    121 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[61/168    125 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[62/168    127 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[63/168    128 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[64/168    128 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 7: FELL
+[65/168    130 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[66/168    133 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[67/168    135 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[68/168    137 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[69/168    139 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[70/168    140 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[71/168    142 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[72/168    145 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[73/168    147 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[74/168    149 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[75/168    150 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[76/168    152 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[77/168    154 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[78/168    156 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[79/168    159 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[80/168    161 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[81/168    163 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[82/168    164 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[83/168    166 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[84/168    168 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[85/168    171 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 28: FELL
+[86/168    171 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 29: FELL
+[87/168    174 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[88/168    176 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[89/168    178 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[90/168    179 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[91/168    181 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[92/168    182 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[93/168    186 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[94/168    188 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[95/168    190 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[96/168    191 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[97/168    193 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[98/168    193 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 41: FELL
+[99/168    193 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 42: FELL
+[100/168    200 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[101/168    201 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[102/168    202 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[103/168    203 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[104/168    205 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[105/168    205 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[106/168    211 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[107/168    213 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[108/168    214 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[109/168    215 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[110/168    216 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[111/168    217 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[112/168    217 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 55: FELL
+[113/168    225 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[114/168    226 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[115/168    227 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[116/168    228 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[117/168    229 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[118/168    229 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[119/168    237 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[120/168    237 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: FELL
+[121/168    238 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[122/168    240 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[123/168    241 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[124/168    241 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[125/168    243 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[126/168    249 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[127/168    250 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[128/168    250 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: FELL
+[129/168    250 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: FELL
+[130/168    253 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[131/168    255 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[132/168    258 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[133/168    261 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[134/168    261 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[135/168    262 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[136/168    265 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[137/168    267 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[138/168    270 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[139/168    272 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[140/168    273 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[141/168    274 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[142/168    276 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: FELL
+[143/168    279 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[144/168    282 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[145/168    284 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[146/168    284 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[147/168    286 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[148/168    288 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[149/168    291 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[150/168    294 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[151/168    296 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[152/168    296 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: FELL
+[153/168    298 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[154/168    300 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[155/168    303 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[156/168    303 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[157/168    305 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[158/168    308 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[159/168    310 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[160/168    311 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[161/168    315 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[162/168    315 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[163/168    317 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[164/168    320 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[165/168    321 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[166/168    323 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[167/168    326 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[168/168    326 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: ok
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 7.59 | 10 | 11.9 | 2.02 | 7.4 | 0.2 | 0.255 | 0.332 | 7 8 14 17 45 47 |
+| go2_real_nature10_run1 | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 7.55 | 9 | 11.5 | 1.91 | 6.3 | 0.09 | 0.259 | 0.324 | 7 28 29 41 42 55 |
+| go2_robust_nature10_run0 | 0.4 | 0.0 | default | 56 | 5 | 0.037 | 8.28 | 3 | 5.5 | 1.68 | 6.4 | 0.17 | 0.258 | 0.351 | 7 15 16 29 39 |
+
+written /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_stairs/stairs.csv and stairs.md
+168 runs, 6 in parallel, logs in /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_stairs
+[1/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[2/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[3/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: FELL
+[4/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[5/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[6/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[7/168     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[8/168     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: ok
+[9/168     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[10/168     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[11/168     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[12/168     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[13/168     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[14/168     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[15/168     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[16/168     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[17/168     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[18/168     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[19/168     48 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[20/168     48 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[21/168     48 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[22/168     48 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[23/168     48 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: FELL
+[24/168     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[25/168     56 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[26/168     60 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[27/168     60 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[28/168     60 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[29/168     60 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: FELL
+[30/168     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[31/168     64 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[32/168     68 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[33/168     72 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[34/168     72 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[35/168     72 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[36/168     74 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[37/168     76 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[38/168     81 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[39/168     84 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[40/168     84 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[41/168     85 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[42/168     86 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[43/168     88 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[44/168     93 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[45/168     96 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[46/168     96 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[47/168     96 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[48/168     98 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[49/168     98 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: FELL
+[50/168    104 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[51/168    105 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[52/168    108 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[53/168    108 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[54/168    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[55/168    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: FELL
+[56/168    116 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[57/168    116 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[58/168    117 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[59/168    120 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[60/168    120 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[61/168    120 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[62/168    128 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[63/168    128 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[64/168    130 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 7: ok
+[65/168    132 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[66/168    132 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[67/168    133 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[68/168    140 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[69/168    140 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[70/168    141 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[71/168    143 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[72/168    144 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[73/168    144 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[74/168    152 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[75/168    152 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 18: FELL
+[76/168    154 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[77/168    155 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[78/168    156 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[79/168    157 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[80/168    162 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[81/168    165 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[82/168    166 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[83/168    168 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[84/168    168 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[85/168    169 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[86/168    169 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 29: FELL
+[87/168    177 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[88/168    178 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[89/168    178 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[90/168    180 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[91/168    180 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[92/168    181 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[93/168    188 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[94/168    190 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[95/168    190 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[96/168    192 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[97/168    192 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[98/168    193 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[99/168    200 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[100/168    202 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[101/168    202 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[102/168    204 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[103/168    204 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[104/168    205 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[105/168    212 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[106/168    213 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[107/168    213 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[108/168    216 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[109/168    216 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[110/168    217 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[111/168    222 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 54: FELL
+[112/168    225 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[113/168    225 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[114/168    228 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[115/168    228 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[116/168    229 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[117/168    232 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: FELL
+[118/168    237 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[119/168    237 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[120/168    240 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: ok
+[121/168    240 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[122/168    241 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[123/168    241 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: FELL
+[124/168    249 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[125/168    249 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[126/168    251 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[127/168    252 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[128/168    253 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[129/168    253 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: FELL
+[130/168    257 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[131/168    261 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[132/168    261 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: FELL
+[133/168    263 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[134/168    264 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[135/168    265 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[136/168    269 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[137/168    272 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[138/168    273 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[139/168    275 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[140/168    275 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[141/168    277 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[142/168    277 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: FELL
+[143/168    284 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[144/168    285 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[145/168    286 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[146/168    287 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[147/168    289 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[148/168    289 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[149/168    296 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[150/168    297 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[151/168    298 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[152/168    299 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[153/168    301 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[154/168    301 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[155/168    307 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[156/168    309 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[157/168    310 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[158/168    311 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[159/168    313 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[160/168    313 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[161/168    319 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[162/168    321 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[163/168    322 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[164/168    323 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[165/168    324 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[166/168    324 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[167/168    328 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: FELL
+[168/168    332 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: ok
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 [stress] | 0.4 | 0.0 | default | 56 | 5 | 0.038 | 8.14 | 3 | 5.8 | 2.16 | 9.0 | 0.43 | 0.259 | 0.35 | 2 22 28 48 54 |
+| go2_real_nature10_run1 [stress] | 0.4 | 0.0 | default | 56 | 3 | 0.022 | 8.17 | 2 | 4.3 | 2.15 | 8.8 | 0.33 | 0.257 | 0.349 | 18 29 54 |
+| go2_robust_nature10_run0 [stress] | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 8.27 | 4 | 5.2 | 1.94 | 8.3 | 0.29 | 0.259 | 0.355 | 4 10 16 19 29 54 |
+
+written /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_stairs/stairs_stress.csv and stairs_stress.md
+168 runs, 6 in parallel, logs in /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_stairs
+[1/168     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[2/168     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[3/168     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[4/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[5/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: FELL
+[6/168     13 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[7/168     20 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[8/168     20 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: FELL
+[9/168     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[10/168     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[11/168     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[12/168     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[13/168     30 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[14/168     32 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[15/168     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[16/168     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[17/168     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[18/168     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[19/168     42 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[20/168     45 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[21/168     48 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[22/168     48 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[23/168     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[24/168     50 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[25/168     55 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[26/168     57 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[27/168     60 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[28/168     60 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[29/168     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[30/168     62 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[31/168     66 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[32/168     69 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[33/168     72 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[34/168     72 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[35/168     73 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[36/168     74 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[37/168     74 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: FELL
+[38/168     81 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[39/168     83 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[40/168     85 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[41/168     85 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[42/168     85 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[43/168     86 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[44/168     93 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[45/168     95 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[46/168     97 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[47/168     97 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[48/168     97 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[49/168     98 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[50/168    104 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[51/168    107 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[52/168    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[53/168    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[54/168    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[55/168    110 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[56/168    116 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[57/168    119 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[58/168    120 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[59/168    121 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[60/168    121 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[61/168    121 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 4: FELL
+[62/168    128 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[63/168    131 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[64/168    131 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 7: FELL
+[65/168    133 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[66/168    133 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[67/168    133 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[68/168    138 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[69/168    140 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[70/168    143 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[71/168    143 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 14: FELL
+[72/168    145 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[73/168    145 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 16: FELL
+[74/168    150 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[75/168    153 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[76/168    153 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[77/168    156 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[78/168    156 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[79/168    156 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 22: FELL
+[80/168    163 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[81/168    164 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[82/168    165 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[83/168    166 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[84/168    168 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[85/168    169 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[86/168    174 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[87/168    176 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[88/168    178 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[89/168    178 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[90/168    180 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[91/168    182 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[92/168    186 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[93/168    188 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[94/168    190 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[95/168    190 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[96/168    192 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[97/168    194 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[98/168    198 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[99/168    201 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[100/168    202 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[101/168    202 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[102/168    202 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 45: FELL
+[103/168    206 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[104/168    210 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[105/168    212 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[106/168    212 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[107/168    214 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[108/168    214 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[109/168    218 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[110/168    222 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[111/168    225 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[112/168    225 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[113/168    226 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[114/168    226 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[115/168    229 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[116/168    234 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[117/168    236 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[118/168    236 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[119/168    238 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[120/168    238 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: FELL
+[121/168    241 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[122/168    243 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[123/168    246 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[124/168    248 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[125/168    249 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[126/168    250 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[127/168    253 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[128/168    255 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[129/168    258 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[130/168    260 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[131/168    261 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[132/168    262 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[133/168    265 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[134/168    267 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[135/168    269 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: FELL
+[136/168    272 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[137/168    273 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[138/168    274 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[139/168    274 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: FELL
+[140/168    278 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[141/168    281 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[142/168    284 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[143/168    284 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[144/168    285 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[145/168    286 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[146/168    290 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[147/168    293 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[148/168    296 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[149/168    296 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[150/168    297 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[151/168    298 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[152/168    302 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[153/168    305 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[154/168    305 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: FELL
+[155/168    308 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[156/168    309 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[157/168    310 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[158/168    314 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[159/168    317 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[160/168    317 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[161/168    320 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[162/168    321 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[163/168    322 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[164/168    324 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: FELL
+[165/168    328 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[166/168    329 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[167/168    329 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: FELL
+[168/168    332 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: ok
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 [low] | 0.4 | 0.0 | default | 56 | 3 | 0.022 | 8.26 | 3 | 4.4 | 2.09 | 10.0 | 0.55 | 0.26 | 0.356 | 4 7 36 |
+| go2_real_nature10_run1 [low] | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 8.49 | 0 | 1.3 | 2.09 | 8.8 | 0.15 | 0.262 | 0.36 | 4 7 14 16 22 45 |
+| go2_robust_nature10_run0 [low] | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 8.34 | 1 | 1.8 | 1.92 | 8.7 | 0.2 | 0.259 | 0.361 | 7 22 26 41 51 54 |
+
+written /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_stairs/stairs_low.csv and stairs_low.md
+300 runs, 6 in parallel, logs in /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_nature
+[1/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[2/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[3/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[4/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: FELL
+[5/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[6/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[7/300     16 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[8/300     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: ok
+[9/300     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[10/300     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[11/300     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[12/300     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[13/300     28 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[14/300     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[15/300     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[16/300     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[17/300     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[18/300     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[19/300     40 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[20/300     48 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[21/300     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[22/300     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: FELL
+[23/300     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[24/300     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[25/300     52 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[26/300     54 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: FELL
+[27/300     58 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: FELL
+[28/300     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[29/300     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: FELL
+[30/300     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[31/300     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: FELL
+[32/300     62 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: FELL
+[33/300     64 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: FELL
+[34/300     69 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: FELL
+[35/300     71 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[36/300     73 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[37/300     73 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: FELL
+[38/300     74 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[39/300     76 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[40/300     78 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[41/300     81 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[42/300     83 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[43/300     85 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[44/300     86 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[45/300     89 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[46/300     89 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: FELL
+[47/300     92 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[48/300     94 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[49/300     95 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: FELL
+[50/300     99 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[51/300     99 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: FELL
+[52/300    101 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[53/300    104 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[54/300    104 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[55/300    107 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[56/300    107 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: FELL
+[57/300    110 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 56: ok
+[58/300    113 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 57: ok
+[59/300    115 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 58: ok
+[60/300    116 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 59: ok
+[61/300    117 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 60: ok
+[62/300    119 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 61: ok
+[63/300    122 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 62: ok
+[64/300    125 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 63: ok
+[65/300    127 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 64: ok
+[66/300    128 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 65: ok
+[67/300    128 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 66: FELL
+[68/300    131 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 67: ok
+[69/300    134 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 68: ok
+[70/300    134 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 69: FELL
+[71/300    137 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 70: ok
+[72/300    139 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 71: ok
+[73/300    140 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 72: ok
+[74/300    140 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 73: ok
+[75/300    143 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 74: ok
+[76/300    146 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 75: ok
+[77/300    148 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 76: FELL
+[78/300    150 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 77: ok
+[79/300    152 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 78: ok
+[80/300    153 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 79: ok
+[81/300    154 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 80: ok
+[82/300    158 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 81: ok
+[83/300    161 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 82: ok
+[84/300    162 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 83: ok
+[85/300    162 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 84: ??
+[86/300    165 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 85: ok
+[87/300    167 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 86: ok
+[88/300    167 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 87: ok
+[89/300    170 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 88: ok
+[90/300    172 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 89: ok
+[91/300    175 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 90: ok
+[92/300    177 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 91: ok
+[93/300    178 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 92: FELL
+[94/300    179 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 93: ok
+[95/300    181 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 94: ok
+[96/300    184 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 95: ok
+[97/300    187 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 96: ok
+[98/300    187 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 97: FELL
+[99/300    190 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 98: ok
+[100/300    191 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 99: ok
+[101/300    192 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[102/300    193 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[103/300    196 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[104/300    196 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 3: FELL
+[105/300    202 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[106/300    203 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[107/300    204 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[108/300    204 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 7: FELL
+[109/300    204 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 8: FELL
+[110/300    208 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[111/300    211 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[112/300    212 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[113/300    212 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 12: FELL
+[114/300    215 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[115/300    216 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[116/300    216 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 15: FELL
+[117/300    220 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[118/300    222 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[119/300    224 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[120/300    225 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[121/300    225 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 20: FELL
+[122/300    228 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[123/300    232 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[124/300    235 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[125/300    236 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[126/300    236 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[127/300    237 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[128/300    240 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[129/300    244 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[130/300    246 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[131/300    248 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[132/300    248 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[133/300    249 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[134/300    252 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[135/300    255 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[136/300    258 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[137/300    260 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[138/300    260 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[139/300    262 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[140/300    264 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[141/300    267 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[142/300    270 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[143/300    271 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[144/300    271 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[145/300    274 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[146/300    276 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[147/300    279 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[148/300    282 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[149/300    282 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 48: FELL
+[150/300    283 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[151/300    286 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[152/300    286 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 51: FELL
+[153/300    291 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[154/300    291 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 53: FELL
+[155/300    294 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[156/300    295 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[157/300    296 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 56: ok
+[158/300    298 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 57: ok
+[159/300    302 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 58: ok
+[160/300    303 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 59: ok
+[161/300    306 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 60: ok
+[162/300    307 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 61: ok
+[163/300    308 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 62: ok
+[164/300    310 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 63: ok
+[165/300    314 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 64: ok
+[166/300    315 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 65: ok
+[167/300    318 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 66: ok
+[168/300    319 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 67: ok
+[169/300    319 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 68: ok
+[170/300    322 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 69: ok
+[171/300    326 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 70: FELL
+[172/300    327 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 71: ok
+[173/300    327 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 72: FELL
+[174/300    330 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 73: ok
+[175/300    331 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 74: ok
+[176/300    334 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 75: ok
+[177/300    334 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 76: FELL
+[178/300    338 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 77: ok
+[179/300    338 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 78: ok
+[180/300    342 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 79: ok
+[181/300    342 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 80: FELL
+[182/300    343 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 81: ok
+[183/300    345 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 82: ok
+[184/300    349 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 83: ok
+[185/300    350 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 84: ok
+[186/300    353 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 85: ok
+[187/300    354 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 86: ok
+[188/300    355 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 87: ok
+[189/300    357 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 88: ok
+[190/300    361 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 89: ok
+[191/300    362 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 90: FELL
+[192/300    365 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 91: ok
+[193/300    365 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 92: ok
+[194/300    366 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 93: ok
+[195/300    366 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 94: FELL
+[196/300    372 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 95: ok
+[197/300    373 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 96: ok
+[198/300    374 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 97: ok
+[199/300    377 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 98: ok
+[200/300    378 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 99: ok
+[201/300    378 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[202/300    384 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[203/300    385 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[204/300    386 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[205/300    389 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[206/300    389 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[207/300    390 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[208/300    395 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: ok
+[209/300    397 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[210/300    398 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[211/300    401 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[212/300    401 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[213/300    402 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[214/300    408 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[215/300    409 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[216/300    410 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[217/300    413 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[218/300    413 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[219/300    413 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[220/300    419 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[221/300    420 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[222/300    422 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[223/300    425 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[224/300    425 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: FELL
+[225/300    425 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[226/300    429 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[227/300    431 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[228/300    432 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[229/300    434 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[230/300    437 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[231/300    437 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[232/300    440 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[233/300    443 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[234/300    444 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[235/300    445 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[236/300    449 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[237/300    449 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[238/300    452 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[239/300    455 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[240/300    455 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[241/300    457 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[242/300    460 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[243/300    461 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[244/300    464 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[245/300    467 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[246/300    467 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[247/300    469 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[248/300    472 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[249/300    472 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[250/300    475 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[251/300    478 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[252/300    479 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[253/300    481 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[254/300    481 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: FELL
+[255/300    484 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[256/300    487 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[257/300    490 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 56: ok
+[258/300    490 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 57: ok
+[259/300    491 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 58: ok
+[260/300    493 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 59: ok
+[261/300    496 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 60: ok
+[262/300    499 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 61: ok
+[263/300    502 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 62: ok
+[264/300    502 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 63: ok
+[265/300    503 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 64: ok
+[266/300    504 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 65: ok
+[267/300    504 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 66: FELL
+[268/300    509 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 67: FELL
+[269/300    514 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 68: ok
+[270/300    514 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 69: ok
+[271/300    515 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 70: ok
+[272/300    515 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 71: ok
+[273/300    517 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 72: ok
+[274/300    521 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 73: ok
+[275/300    521 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 74: FELL
+[276/300    526 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 75: ok
+[277/300    527 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 76: ok
+[278/300    527 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 77: ok
+[279/300    528 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 78: ok
+[280/300    532 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 79: ok
+[281/300    533 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 80: ok
+[282/300    537 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 81: ok
+[283/300    537 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 82: FELL
+[284/300    539 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 83: ok
+[285/300    539 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 84: FELL
+[286/300    540 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 85: FELL
+[287/300    544 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 86: ok
+[288/300    545 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 87: ok
+[289/300    549 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 88: ok
+[290/300    551 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 89: ok
+[291/300    551 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 90: ok
+[292/300    552 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 91: ok
+[293/300    552 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 92: FELL
+[294/300    557 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 93: ok
+[295/300    561 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 94: ok
+[296/300    562 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 95: ok
+[297/300    563 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 96: ok
+[298/300    563 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 97: FELL
+[299/300    564 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 98: ok
+[300/300    567 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 99: ok
+1 runs without results: running them again one at a time
+  go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 84: ??
+WARNING: 1 runs without results (see their logs), e.g. ('go2_real_nature10_run0', 0.4, 0.0, 0.0, 84)
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 | 0.4 | 0.0 | default | 99 | 19 | 0.085 | 7.3 | 14 | 11.1 | 2.23 | 9.6 | 0.14 | 0.256 | 0.326 | 3 21 25 26 28 30 31 32 33 36 45 48 50 55 66 69 76 92 97 |
+| go2_real_nature10_run1 | 0.4 | 0.0 | default | 100 | 15 | 0.064 | 7.0 | 19 | 13.9 | 2.33 | 9.4 | 0.21 | 0.255 | 0.309 | 3 7 8 12 15 20 48 51 53 70 72 76 80 90 94 |
+| go2_robust_nature10_run0 | 0.4 | 0.0 | default | 100 | 10 | 0.042 | 8.16 | 6 | 5.0 | 1.93 | 8.6 | 0.1 | 0.258 | 0.351 | 23 53 66 67 74 82 84 85 92 97 |
+
+written /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_nature/nature.csv and nature.md
+300 runs, 6 in parallel, logs in /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_nature
+[1/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[2/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[3/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[4/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[5/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[6/300     12 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[7/300     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[8/300     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: ok
+[9/300     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[10/300     24 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[11/300     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[12/300     25 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[13/300     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[14/300     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[15/300     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[16/300     36 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[17/300     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[18/300     37 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[19/300     48 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[20/300     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[21/300     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: FELL
+[22/300     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[23/300     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[24/300     49 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[25/300     55 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[26/300     60 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[27/300     60 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[28/300     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[29/300     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[30/300     61 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[31/300     67 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[32/300     72 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[33/300     73 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[34/300     73 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[35/300     73 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[36/300     74 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[37/300     79 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[38/300     84 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[39/300     85 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[40/300     85 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[41/300     85 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[42/300     86 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[43/300     91 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[44/300     96 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[45/300     97 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[46/300     97 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[47/300     97 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[48/300     98 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[49/300    103 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[50/300    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[51/300    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[52/300    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[53/300    109 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[54/300    110 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[55/300    115 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[56/300    121 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[57/300    121 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 56: ok
+[58/300    121 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 57: ok
+[59/300    122 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 58: ok
+[60/300    122 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 59: ok
+[61/300    127 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 60: ok
+[62/300    133 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 61: ok
+[63/300    133 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 62: ok
+[64/300    134 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 63: ok
+[65/300    134 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 64: ok
+[66/300    134 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 65: ok
+[67/300    139 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 66: ok
+[68/300    145 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 67: ok
+[69/300    145 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 68: ok
+[70/300    146 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 69: ok
+[71/300    146 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 70: FELL
+[72/300    146 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 71: ok
+[73/300    151 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 72: ok
+[74/300    155 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 73: ok
+[75/300    157 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 74: ok
+[76/300    157 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 75: FELL
+[77/300    158 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 76: ok
+[78/300    159 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 77: ok
+[79/300    163 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 78: ok
+[80/300    165 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 79: ok
+[81/300    167 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 80: ok
+[82/300    169 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 81: ok
+[83/300    170 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 82: ok
+[84/300    171 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 83: ok
+[85/300    175 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 84: ok
+[86/300    177 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 85: ok
+[87/300    179 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 86: ok
+[88/300    181 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 87: ok
+[89/300    181 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 88: FELL
+[90/300    184 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 89: ok
+[91/300    187 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 90: ok
+[92/300    187 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 91: FELL
+[93/300    189 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 92: ok
+[94/300    191 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 93: ok
+[95/300    193 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 94: ok
+[96/300    196 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 95: ok
+[97/300    196 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 96: ok
+[98/300    199 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 97: ok
+[99/300    202 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 98: ok
+[100/300    203 s] go2_real_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 99: ok
+[101/300    205 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[102/300    207 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[103/300    207 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 2: FELL
+[104/300    211 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[105/300    213 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[106/300    215 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[107/300    216 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[108/300    217 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 7: ok
+[109/300    217 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 8: FELL
+[110/300    223 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[111/300    225 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[112/300    225 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 11: FELL
+[113/300    227 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[114/300    228 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[115/300    229 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[116/300    230 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[117/300    235 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[118/300    237 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[119/300    239 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[120/300    240 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[121/300    241 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[122/300    243 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[123/300    247 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[124/300    247 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 23: FELL
+[125/300    251 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[126/300    252 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[127/300    253 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[128/300    255 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[129/300    257 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[130/300    259 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[131/300    263 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[132/300    263 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[133/300    265 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[134/300    266 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[135/300    268 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[136/300    271 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[137/300    275 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[138/300    275 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[139/300    277 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[140/300    278 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[141/300    280 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[142/300    283 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[143/300    287 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[144/300    287 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[145/300    289 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[146/300    290 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[147/300    292 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[148/300    295 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[149/300    299 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[150/300    299 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[151/300    301 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[152/300    301 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 51: FELL
+[153/300    304 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[154/300    306 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[155/300    307 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[156/300    310 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[157/300    311 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 56: ok
+[158/300    313 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 57: ok
+[159/300    316 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 58: ok
+[160/300    318 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 59: ok
+[161/300    319 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 60: ok
+[162/300    322 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 61: ok
+[163/300    323 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 62: ok
+[164/300    325 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 63: ok
+[165/300    328 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 64: ok
+[166/300    330 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 65: ok
+[167/300    331 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 66: ok
+[168/300    334 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 67: ok
+[169/300    335 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 68: ok
+[170/300    336 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 69: ok
+[171/300    340 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 70: ok
+[172/300    342 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 71: ok
+[173/300    343 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 72: ok
+[174/300    346 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 73: ok
+[175/300    346 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 74: ok
+[176/300    348 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 75: ok
+[177/300    352 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 76: ok
+[178/300    354 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 77: ok
+[179/300    355 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 78: ok
+[180/300    359 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 79: ok
+[181/300    359 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 80: ok
+[182/300    361 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 81: ok
+[183/300    364 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 82: ok
+[184/300    366 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 83: ok
+[185/300    368 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 84: ok
+[186/300    371 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 85: ok
+[187/300    371 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 86: ok
+[188/300    373 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 87: ok
+[189/300    377 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 88: ok
+[190/300    379 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 89: ok
+[191/300    381 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 90: ok
+[192/300    385 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 91: ok
+[193/300    385 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 92: ok
+[194/300    387 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 93: ok
+[195/300    390 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 94: ok
+[196/300    392 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 95: ok
+[197/300    394 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 96: ok
+[198/300    397 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 97: ok
+[199/300    398 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 98: FELL
+[200/300    401 s] go2_real_nature10_run1 v=0.4 m=0.0 w=0.0 terrain 99: ok
+[201/300    403 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 0: ok
+[202/300    406 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 1: ok
+[203/300    408 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 2: ok
+[204/300    411 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 3: ok
+[205/300    412 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 4: ok
+[206/300    415 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 5: ok
+[207/300    417 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 6: ok
+[208/300    419 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 7: ok
+[209/300    421 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 8: ok
+[210/300    424 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 9: ok
+[211/300    425 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 10: ok
+[212/300    428 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 11: ok
+[213/300    430 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 12: ok
+[214/300    432 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 13: ok
+[215/300    435 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 14: ok
+[216/300    437 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 15: ok
+[217/300    438 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 16: ok
+[218/300    441 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 17: ok
+[219/300    444 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 18: ok
+[220/300    446 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 19: ok
+[221/300    448 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 20: ok
+[222/300    450 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 21: ok
+[223/300    452 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 22: ok
+[224/300    454 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 23: ok
+[225/300    456 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 24: ok
+[226/300    459 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 25: ok
+[227/300    461 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 26: ok
+[228/300    463 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 27: ok
+[229/300    465 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 28: ok
+[230/300    468 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 29: ok
+[231/300    470 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 30: ok
+[232/300    472 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 31: ok
+[233/300    475 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 32: ok
+[234/300    477 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 33: ok
+[235/300    478 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 34: ok
+[236/300    481 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 35: ok
+[237/300    483 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 36: ok
+[238/300    485 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 37: ok
+[239/300    488 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 38: ok
+[240/300    490 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 39: ok
+[241/300    491 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 40: ok
+[242/300    493 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 41: ok
+[243/300    495 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 42: ok
+[244/300    498 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 43: ok
+[245/300    500 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 44: ok
+[246/300    502 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 45: ok
+[247/300    503 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 46: ok
+[248/300    505 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 47: ok
+[249/300    507 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 48: ok
+[250/300    510 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 49: ok
+[251/300    512 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 50: ok
+[252/300    515 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 51: ok
+[253/300    516 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 52: ok
+[254/300    518 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 53: ok
+[255/300    520 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 54: ok
+[256/300    522 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 55: ok
+[257/300    525 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 56: ok
+[258/300    527 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 57: ok
+[259/300    529 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 58: ok
+[260/300    530 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 59: ok
+[261/300    533 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 60: ok
+[262/300    535 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 61: ok
+[263/300    538 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 62: ok
+[264/300    540 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 63: ok
+[265/300    542 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 64: ok
+[266/300    543 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 65: ok
+[267/300    546 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 66: ok
+[268/300    548 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 67: ok
+[269/300    551 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 68: ok
+[270/300    552 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 69: ok
+[271/300    554 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 70: ok
+[272/300    556 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 71: ok
+[273/300    558 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 72: ok
+[274/300    559 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 73: FELL
+[275/300    563 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 74: ok
+[276/300    564 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 75: ok
+[277/300    566 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 76: ok
+[278/300    568 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 77: ok
+[279/300    570 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 78: ok
+[280/300    571 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 79: ok
+[281/300    575 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 80: ok
+[282/300    576 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 81: ok
+[283/300    578 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 82: ok
+[284/300    580 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 83: ok
+[285/300    582 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 84: ok
+[286/300    583 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 85: ok
+[287/300    586 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 86: ok
+[288/300    588 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 87: ok
+[289/300    590 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 88: ok
+[290/300    592 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 89: ok
+[291/300    594 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 90: ok
+[292/300    595 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 91: ok
+[293/300    598 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 92: ok
+[294/300    600 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 93: ok
+[295/300    602 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 94: ok
+[296/300    604 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 95: ok
+[297/300    606 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 96: ok
+[298/300    606 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 97: ok
+[299/300    610 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 98: ok
+[300/300    611 s] go2_robust_nature10_run0 v=0.4 m=0.0 w=0.0 terrain 99: ok
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 [stress] | 0.4 | 0.0 | default | 100 | 5 | 0.021 | 8.42 | 2 | 2.3 | 2.28 | 11.7 | 0.27 | 0.259 | 0.362 | 20 70 75 88 91 |
+| go2_real_nature10_run1 [stress] | 0.4 | 0.0 | default | 100 | 6 | 0.025 | 8.49 | 0 | 1.1 | 2.24 | 11.3 | 0.11 | 0.258 | 0.363 | 2 8 11 23 51 98 |
+| go2_robust_nature10_run0 [stress] | 0.4 | 0.0 | default | 100 | 1 | 0.004 | 8.59 | 1 | 1.8 | 2.07 | 11.6 | 0.12 | 0.259 | 0.367 | 73 |
+
+written /home/ilias/thesis/phase_guided_terrain_traversal/evals/night_nature/nature_stress.csv and nature_stress.md
+=== overnight finished Wed Dec  9 06:22:59 EET 2026 ===
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 7.59 | 10 | 11.9 | 2.02 | 7.4 | 0.2 | 0.255 | 0.332 | 7 8 14 17 45 47 |
+| go2_real_nature10_run1 | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 7.55 | 9 | 11.5 | 1.91 | 6.3 | 0.09 | 0.259 | 0.324 | 7 28 29 41 42 55 |
+| go2_robust_nature10_run0 | 0.4 | 0.0 | default | 56 | 5 | 0.037 | 8.28 | 3 | 5.5 | 1.68 | 6.4 | 0.17 | 0.258 | 0.351 | 7 15 16 29 39 |
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 [stress] | 0.4 | 0.0 | default | 56 | 5 | 0.038 | 8.14 | 3 | 5.8 | 2.16 | 9.0 | 0.43 | 0.259 | 0.35 | 2 22 28 48 54 |
+| go2_real_nature10_run1 [stress] | 0.4 | 0.0 | default | 56 | 3 | 0.022 | 8.17 | 2 | 4.3 | 2.15 | 8.8 | 0.33 | 0.257 | 0.349 | 18 29 54 |
+| go2_robust_nature10_run0 [stress] | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 8.27 | 4 | 5.2 | 1.94 | 8.3 | 0.29 | 0.259 | 0.355 | 4 10 16 19 29 54 |
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 [low] | 0.4 | 0.0 | default | 56 | 3 | 0.022 | 8.26 | 3 | 4.4 | 2.09 | 10.0 | 0.55 | 0.26 | 0.356 | 4 7 36 |
+| go2_real_nature10_run1 [low] | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 8.49 | 0 | 1.3 | 2.09 | 8.8 | 0.15 | 0.262 | 0.36 | 4 7 14 16 22 45 |
+| go2_robust_nature10_run0 [low] | 0.4 | 0.0 | default | 56 | 6 | 0.045 | 8.34 | 1 | 1.8 | 1.92 | 8.7 | 0.2 | 0.259 | 0.361 | 7 22 26 41 51 54 |
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 | 0.4 | 0.0 | default | 99 | 19 | 0.085 | 7.3 | 14 | 11.1 | 2.23 | 9.6 | 0.14 | 0.256 | 0.326 | 3 21 25 26 28 30 31 32 33 36 45 48 50 55 66 69 76 92 97 |
+| go2_real_nature10_run1 | 0.4 | 0.0 | default | 100 | 15 | 0.064 | 7.0 | 19 | 13.9 | 2.33 | 9.4 | 0.21 | 0.255 | 0.309 | 3 7 8 12 15 20 48 51 53 70 72 76 80 90 94 |
+| go2_robust_nature10_run0 | 0.4 | 0.0 | default | 100 | 10 | 0.042 | 8.16 | 6 | 5.0 | 1.93 | 8.6 | 0.1 | 0.258 | 0.351 | 23 53 66 67 74 82 84 85 92 97 |
+| policy | speed | payload_kg | wz_max | runs | falls | falls_per_min | checkpoints_per_min | stuck_gt30 | stuck_mean_% | tilt_mean_deg | tilt_max_median_deg | above10_% | trunk_m | speed_m_s | fell_on |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| go2_real_nature10_run0 [stress] | 0.4 | 0.0 | default | 100 | 5 | 0.021 | 8.42 | 2 | 2.3 | 2.28 | 11.7 | 0.27 | 0.259 | 0.362 | 20 70 75 88 91 |
+| go2_real_nature10_run1 [stress] | 0.4 | 0.0 | default | 100 | 6 | 0.025 | 8.49 | 0 | 1.1 | 2.24 | 11.3 | 0.11 | 0.258 | 0.363 | 2 8 11 23 51 98 |
+| go2_robust_nature10_run0 [stress] | 0.4 | 0.0 | default | 100 | 1 | 0.004 | 8.59 | 1 | 1.8 | 2.07 | 11.6 | 0.12 | 0.259 | 0.367 | 73 |
