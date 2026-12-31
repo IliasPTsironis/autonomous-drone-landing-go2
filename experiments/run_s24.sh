@@ -1,5 +1,5 @@
 #!/bin/bash
-# s24 (overnight): 1) LEVEL BACK WITHOUT ROBUST TRAINING: go2_d99 under stress, same terrains and seeds as run_s22.sh
+# s24: 1) LEVEL BACK WITHOUT ROBUST TRAINING: go2_d99 under stress, same terrains and seeds as run_s22.sh
 #                  2) WHAT IF THE SIMULATOR IS WRONG: one error at a time that the drone's software does not know about.
 # Drone v6.7 frozen: no file of it is changed (mc_perturb.py puts the errors around it).
 # GO2: recordings of s22, robust policy under stress. 100 flights per point, seeds 15000-15099, compared with s22_robustS_normal.

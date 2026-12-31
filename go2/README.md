@@ -42,7 +42,7 @@ python -m deploy.test_safety
 
 # τελική εκπαίδευση, περίπου 3 ώρες σε RTX 5070
 METHOD=level_robust TASK=stairs PREFIX=go2_robust FROM=go2_real_nature10_run0 \
-  LEVELS="level10 nature10" EXTRA="--discount 0.99" bash train_full2.sh
+  LEVELS="level10 nature10" EXTRA="--discount 0.99" bash experiments/finetune.sh
 ```
 
-Το `train_full2.sh` αντικαθιστά υπάρχον σημείο ελέγχου με το ίδιο όνομα. Για νέα εκπαίδευση ορίζεται `RUN` ή `PREFIX`.
+Το `experiments/finetune.sh` αντικαθιστά υπάρχον σημείο ελέγχου με το ίδιο όνομα. Για νέα εκπαίδευση ορίζεται `RUN` ή `PREFIX`.
