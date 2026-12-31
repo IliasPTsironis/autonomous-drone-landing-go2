@@ -1,0 +1,27 @@
+Failed to import warp: No module named 'warp'
+Failed to import mujoco_warp: No module named 'warp'
+commands level_fast: u_max [0.5, 0.3, 0.7]
+terrain terrains/nature10.npy #43: 40 boxes, step 8.8 cm, highest 0.26 m
+stress test: latency 20 ms, heightmap 0.1 s old, offset [ 0.007 -0.029] m, noise +-2 cm, friction x0.7, Kp/Kd x0.9, pushes 0.3 m/s every 3-6 s
+
+FULL collision model
+policy go2_robust_nature10_run0  scenario nature  150.0 s  walked 29.4 m
+  highest ground under the body: 0.26 m
+  back tilt: mean 2.6 deg, max 13.6 deg, above 10 deg 0.4 % of the time
+  fell: no
+  trunk above the ground under it: mean 0.23 m, lowest 0.15 m (standing ~0.27 m), below 0.20 m 39 % of the time
+  route: 10 legs finished (checkpoints reached)
+  asked to walk: mean command 0.36 m/s, real speed 0.20 m/s, stuck (< 0.05 m/s) 40 %
+  where stuck (level under the body): floor 6 %, step 1 94 %
+
+exit code 0
+ERROR:2026-12-09 06:20:55,925:jax._src.xla_bridge:473: Jax plugin configuration error: Exception when calling jax_plugins.xla_cuda12.initialize()
+Traceback (most recent call last):
+  File "/home/ilias/thesis/phase_guided_terrain_traversal/.venv/lib/python3.12/site-packages/jax/_src/xla_bridge.py", line 471, in discover_pjrt_plugins
+    plugin_module.initialize()
+  File "/home/ilias/thesis/phase_guided_terrain_traversal/.venv/lib/python3.12/site-packages/jax_plugins/xla_cuda12/__init__.py", line 328, in initialize
+    _check_cuda_versions(raise_on_first_error=True)
+  File "/home/ilias/thesis/phase_guided_terrain_traversal/.venv/lib/python3.12/site-packages/jax_plugins/xla_cuda12/__init__.py", line 285, in _check_cuda_versions
+    local_device_count = cuda_versions.cuda_device_count()
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: jaxlib/cuda/versions_helpers.cc:113: operation cuInit(0) failed: CUDA_ERROR_NO_DEVICE
